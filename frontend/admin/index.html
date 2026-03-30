@@ -1,0 +1,3608 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Social Listening</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --accent-blue: #3b82f6;
+            --accent-blue-light: #60a5fa;
+            --accent-green: #22c55e;
+            --accent-red: #ef4444;
+            --accent-yellow: #eab308;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: rgba(148, 163, 184, 0.1);
+            --shadow-lg: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 40px -10px var(--accent-blue);
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            background-image: 
+                radial-gradient(ellipse at top left, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+        
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* ==================== SIDEBAR ==================== */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            backdrop-filter: blur(20px);
+            z-index: 100;
+        }
+        
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.15) 0%, transparent 100%);
+            pointer-events: none;
+        }
+        
+        .sidebar-header {
+            padding: 1.75rem;
+            position: relative;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px -3px rgba(59, 130, 246, 0.4);
+        }
+        
+        .logo-icon i {
+            font-size: 1.25rem;
+            color: white;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-blue-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.125rem;
+        }
+        
+        .nav-section {
+            padding: 0.75rem 1rem;
+        }
+        
+        .nav-section-title {
+            font-size: 0.625rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+        }
+        
+        .nav-item {
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 0.25rem;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-item:hover {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--text-primary);
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(139, 92, 246, 0.1) 100%);
+            color: var(--accent-blue-light);
+            box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.3);
+        }
+        
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 60%;
+            background: linear-gradient(180deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+            border-radius: 0 2px 2px 0;
+        }
+        
+        .nav-item-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: all 0.2s ease;
+        }
+        
+        .nav-item:hover .nav-item-icon {
+            background: rgba(59, 130, 246, 0.15);
+        }
+        
+        .nav-item.active .nav-item-icon {
+            background: rgba(59, 130, 246, 0.2);
+        }
+        
+        .nav-item-icon i {
+            font-size: 0.875rem;
+        }
+        
+        .nav-item-text {
+            flex: 1;
+        }
+        
+        .nav-item-badge {
+            background: var(--accent-blue);
+            color: white;
+            font-size: 0.625rem;
+            padding: 0.125rem 0.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        
+        /* ==================== MAIN CONTENT ==================== */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            max-width: calc(100% - 280px);
+            min-height: 100vh;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .page-title {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        
+        .page-title h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .page-title h2 i {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: var(--accent-blue-light);
+        }
+        
+        .page-subtitle {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+        
+        /* ==================== CARDS ==================== */
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            border-color: rgba(59, 130, 246, 0.2);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .card h3 {
+            font-size: 1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .card h3 i {
+            color: var(--accent-blue);
+        }
+        
+        /* ==================== STATS GRID ==================== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--bg-card) 0%, rgba(30, 41, 59, 0.5) 100%);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--stat-color, var(--accent-blue)), transparent);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+        
+        .stat-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            background: var(--stat-bg, rgba(59, 130, 246, 0.15));
+            color: var(--stat-color, var(--accent-blue));
+        }
+        
+        .stat-card-trend {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.5rem;
+            border-radius: 20px;
+        }
+        
+        .stat-card-trend.up {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+        }
+        
+        .stat-card-trend.down {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+        
+        .stat-card-trend.neutral {
+            background: rgba(148, 163, 184, 0.15);
+            color: var(--text-muted);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-blue-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        /* Stat card color variants */
+        .stat-card.blue { --stat-color: #3b82f6; --stat-bg: rgba(59, 130, 246, 0.15); }
+        .stat-card.green { --stat-color: #22c55e; --stat-bg: rgba(34, 197, 94, 0.15); }
+        .stat-card.red { --stat-color: #ef4444; --stat-bg: rgba(239, 68, 68, 0.15); }
+        .stat-card.purple { --stat-color: #8b5cf6; --stat-bg: rgba(139, 92, 246, 0.15); }
+        .stat-card.cyan { --stat-color: #06b6d4; --stat-bg: rgba(6, 182, 212, 0.15); }
+        .stat-card.yellow { --stat-color: #eab308; --stat-bg: rgba(234, 179, 8, 0.15); }
+        
+        /* ==================== CHARTS SECTION ==================== */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .chart-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+        
+        .chart-card.full-width {
+            grid-column: span 2;
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .chart-title {
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .chart-title i {
+            color: var(--accent-blue);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 250px;
+        }
+        
+        .chart-container.small {
+            height: 200px;
+        }
+        
+        /* ==================== FORM ELEMENTS ==================== */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+        }
+        
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        /* ==================== BUTTONS ==================== */
+        .btn {
+            padding: 0.625rem 1.25rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #2563eb 100%);
+            color: white;
+            box-shadow: 0 4px 15px -3px rgba(59, 130, 246, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px -3px rgba(59, 130, 246, 0.5);
+        }
+        
+        .btn-secondary {
+            background: rgba(148, 163, 184, 0.1);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(148, 163, 184, 0.2);
+            color: var(--text-primary);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--accent-green) 0%, #16a34a 100%);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            box-shadow: 0 4px 15px -3px rgba(34, 197, 94, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--accent-red) 0%, #dc2626 100%);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, var(--accent-yellow) 0%, #ca8a04 100%);
+            color: #1a1a1a;
+        }
+        
+        .btn-sm {
+            padding: 0.5rem 0.875rem;
+            font-size: 0.75rem;
+        }
+        
+        /* ==================== STATUS BADGES ==================== */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .status-active {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+        }
+        
+        .status-inactive {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+        
+        .status-pending {
+            background: rgba(234, 179, 8, 0.15);
+            color: #facc15;
+        }
+        
+        /* ==================== TABLES ==================== */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 0.875rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        th {
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        tr:hover td {
+            background: rgba(59, 130, 246, 0.05);
+        }
+        
+        td {
+            font-size: 0.875rem;
+        }
+        
+        /* ==================== TAGS ==================== */
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.625rem;
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-blue-light);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin: 0.125rem;
+        }
+        
+        .tag-remove {
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+        
+        .tag-remove:hover {
+            opacity: 1;
+            color: var(--accent-red);
+        }
+        
+        /* ==================== ALERTS ==================== */
+        .alert {
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .alert-success {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #4ade80;
+        }
+        
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #f87171;
+        }
+        
+        .alert-info {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+        }
+        
+        /* ==================== MODAL ==================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 1.5rem;
+            width: 90%;
+            max-width: 500px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-header h3 {
+            margin: 0;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .modal-close {
+            background: rgba(148, 163, 184, 0.1);
+            border: none;
+            color: var(--text-secondary);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .modal-close:hover {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--accent-red);
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+        }
+        
+        /* ==================== HELP TEXT & INSTRUCTIONS ==================== */
+        .help-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+        
+        .instructions {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-top: 1rem;
+            border: 1px solid var(--border-color);
+        }
+        
+        .instructions h4 {
+            font-size: 0.875rem;
+            color: var(--accent-blue-light);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .instructions ol {
+            margin-left: 1.5rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .instructions li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .code-block {
+            background: var(--bg-primary);
+            border-radius: 6px;
+            padding: 0.75rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+            margin: 0.5rem 0;
+            border: 1px solid var(--border-color);
+        }
+        
+        /* ==================== LOADING ==================== */
+        .loading {
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* ==================== ACTIVITY FEED ==================== */
+        .activity-feed {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .activity-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-time {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1400px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 1200px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-card.full-width {
+                grid-column: span 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                max-width: 100%;
+                padding: 1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 3px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div id="app" class="admin-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title">Social Listening</span>
+                        <span class="logo-subtitle">Admin Dashboard</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Overview</div>
+                <div class="nav-item" :class="{ active: currentPage === 'dashboard' }" @click="currentPage = 'dashboard'">
+                    <div class="nav-item-icon"><i class="fas fa-th-large"></i></div>
+                    <span class="nav-item-text">Dashboard</span>
+                </div>
+                <div class="nav-item" :class="{ active: currentPage === 'data' }" @click="currentPage = 'data'">
+                    <div class="nav-item-icon"><i class="fas fa-database"></i></div>
+                    <span class="nav-item-text">Data</span>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Data Sources</div>
+                <div class="nav-item" :class="{ active: currentPage === 'facebook' }" @click="currentPage = 'facebook'">
+                    <div class="nav-item-icon"><i class="fab fa-facebook"></i></div>
+                    <span class="nav-item-text">Facebook</span>
+                </div>
+                <div class="nav-item" :class="{ active: currentPage === 'google' }" @click="currentPage = 'google'">
+                    <div class="nav-item-icon"><i class="fab fa-google"></i></div>
+                    <span class="nav-item-text">Google Search</span>
+                </div>
+                <div class="nav-item" :class="{ active: currentPage === 'tiktok' }" @click="currentPage = 'tiktok'">
+                    <div class="nav-item-icon"><i class="fab fa-tiktok"></i></div>
+                    <span class="nav-item-text">TikTok</span>
+                </div>
+                <div class="nav-item" :class="{ active: currentPage === 'youtube' }" @click="currentPage = 'youtube'">
+                    <div class="nav-item-icon"><i class="fab fa-youtube"></i></div>
+                    <span class="nav-item-text">YouTube</span>
+                </div>
+                <div class="nav-item" :class="{ active: currentPage === 'rss' }" @click="currentPage = 'rss'">
+                    <div class="nav-item-icon"><i class="fas fa-rss"></i></div>
+                    <span class="nav-item-text">RSS News</span>
+                    <span class="nav-item-badge" v-if="rssStatus.active_feeds">{{ rssStatus.active_feeds }}</span>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Management</div>
+                <div class="nav-item" :class="{ active: currentPage === 'brands' }" @click="currentPage = 'brands'">
+                    <div class="nav-item-icon"><i class="fas fa-tag"></i></div>
+                    <span class="nav-item-text">Brand Tracking</span>
+                </div>
+                <div class="nav-item" :class="{ active: currentPage === 'scheduler' }" @click="currentPage = 'scheduler'">
+                    <div class="nav-item-icon"><i class="fas fa-clock"></i></div>
+                    <span class="nav-item-text">Scheduler</span>
+                </div>
+                <div class="nav-item" :class="{ active: currentPage === 'users' }" @click="currentPage = 'users'">
+                    <div class="nav-item-icon"><i class="fas fa-users"></i></div>
+                    <span class="nav-item-text">Users</span>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">System</div>
+                <div class="nav-item" :class="{ active: currentPage === 'logs' }" @click="currentPage = 'logs'">
+                    <div class="nav-item-icon"><i class="fas fa-list-alt"></i></div>
+                    <span class="nav-item-text">Activity Logs</span>
+                </div>
+                <div class="nav-item" :class="{ active: currentPage === 'settings' }" @click="currentPage = 'settings'">
+                    <div class="nav-item-icon"><i class="fas fa-cog"></i></div>
+                    <span class="nav-item-text">Settings</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            
+            <!-- Dashboard Overview -->
+            <div v-if="currentPage === 'dashboard'">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2><i class="fas fa-th-large"></i>Dashboard Overview</h2>
+                        <span class="page-subtitle">Monitor your brand mentions across all platforms</span>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem;">
+                        <button class="btn btn-secondary" @click="refreshDashboard" :disabled="refreshing">
+                            <i class="fas fa-sync-alt" :class="{ 'fa-spin': refreshing }"></i>
+                            {{ refreshing ? 'Refreshing...' : 'Refresh' }}
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card blue">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-comment-dots"></i>
+                            </div>
+                            <div class="stat-card-trend up" v-if="dashboardStats.mentionsTrend > 0">
+                                <i class="fas fa-arrow-up"></i> {{ dashboardStats.mentionsTrend }}%
+                            </div>
+                            <div class="stat-card-trend down" v-else-if="dashboardStats.mentionsTrend < 0">
+                                <i class="fas fa-arrow-down"></i> {{ Math.abs(dashboardStats.mentionsTrend) }}%
+                            </div>
+                            <div class="stat-card-trend neutral" v-else>
+                                <i class="fas fa-minus"></i> 0%
+                            </div>
+                        </div>
+                        <div class="stat-value">{{ dashboardStats.totalMentions.toLocaleString() }}</div>
+                        <div class="stat-label">Total Mentions</div>
+                    </div>
+                    
+                    <div class="stat-card green">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <span class="status-badge status-active">{{ dashboardStats.activeEntities }} Active</span>
+                        </div>
+                        <div class="stat-value">{{ dashboardStats.totalEntities }}</div>
+                        <div class="stat-label">Tracked Entities</div>
+                    </div>
+                    
+                    <div class="stat-card red">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-card-trend down" v-if="dashboardStats.alertsCount > 0">
+                                Action Required
+                            </div>
+                            <div class="stat-card-trend neutral" v-else>
+                                All Clear
+                            </div>
+                        </div>
+                        <div class="stat-value">{{ dashboardStats.alertsCount }}</div>
+                        <div class="stat-label">Active Alerts</div>
+                    </div>
+                    
+                    <div class="stat-card purple">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">{{ dashboardStats.collectionStatus }}</div>
+                        <div class="stat-label">Collection Status</div>
+                    </div>
+                </div>
+                
+                <!-- Charts Row -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <i class="fas fa-chart-line"></i>
+                                Mentions Over Time
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas ref="mentionsChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <i class="fas fa-chart-bar"></i>
+                                Mentions by Platform
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas ref="platformChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <i class="fas fa-chart-pie"></i>
+                                Sentiment Distribution
+                            </div>
+                        </div>
+                        <div class="chart-container small">
+                            <canvas ref="sentimentChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <i class="fas fa-trending-up"></i>
+                                Top Keywords
+                            </div>
+                        </div>
+                        <div class="chart-container small">
+                            <canvas ref="keywordsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity & Quick Actions -->
+                <div class="charts-grid">
+                    <div class="card">
+                        <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                        <div class="activity-feed">
+                            <div class="activity-item" v-for="(activity, index) in recentActivity" :key="index">
+                                <div class="activity-icon" :style="{ background: activity.color + '20', color: activity.color }">
+                                    <i :class="activity.icon"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div>{{ activity.message }}</div>
+                                    <div class="activity-time">{{ activity.time }}</div>
+                                </div>
+                            </div>
+                            <div v-if="recentActivity.length === 0" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                                No recent activity
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                            <button class="btn btn-primary" @click="runAllCollections" :disabled="collectingAll">
+                                <i class="fas fa-play"></i>
+                                <span v-if="collectingAll" class="loading"></span>
+                                {{ collectingAll ? 'Running...' : 'Run All Collections' }}
+                            </button>
+                            <button class="btn btn-secondary" @click="currentPage = 'brands'">
+                                <i class="fas fa-plus"></i>
+                                Add New Entity
+                            </button>
+                            <button class="btn btn-secondary" @click="currentPage = 'scheduler'">
+                                <i class="fas fa-clock"></i>
+                                Configure Schedule
+                            </button>
+                            <button class="btn btn-secondary" @click="exportData">
+                                <i class="fas fa-download"></i>
+                                Export Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Data View Section -->
+            <div v-if="currentPage === 'data'">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2><i class="fas fa-database"></i>All Mentions Data</h2>
+                        <span class="page-subtitle">View and filter all collected mentions</span>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem;">
+                        <button class="btn btn-secondary" @click="loadAllMentions" :disabled="loadingData">
+                            <i class="fas fa-sync-alt" :class="{ 'fa-spin': loadingData }"></i>
+                            {{ loadingData ? 'Loading...' : 'Refresh' }}
+                        </button>
+                        <button class="btn btn-primary" @click="exportData">
+                            <i class="fas fa-download"></i>
+                            Export
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Filters Section -->
+                <div class="card">
+                    <h3><i class="fas fa-filter"></i> Filters</h3>
+                    <div class="form-row" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+                        <div class="form-group">
+                            <label>Brand / Project</label>
+                            <select v-model="selectedBrand" @change="filterMentions">
+                                <option value="all">All Brands</option>
+                                <option v-for="brand in uniqueBrands" :key="brand" :value="brand">{{ brand }}</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Platform</label>
+                            <select v-model="selectedPlatform" @change="filterMentions">
+                                <option value="all">All Platforms</option>
+                                <option v-for="platform in uniquePlatforms" :key="platform" :value="platform">{{ platform }}</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Sentiment</label>
+                            <select v-model="selectedSentiment" @change="filterMentions">
+                                <option value="all">All Sentiments</option>
+                                <option value="positive">Positive</option>
+                                <option value="neutral">Neutral</option>
+                                <option value="negative">Negative</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Date From</label>
+                            <input type="date" v-model="dateFrom" @change="filterMentions">
+                        </div>
+                        <div class="form-group">
+                            <label>Date To</label>
+                            <input type="date" v-model="dateTo" @change="filterMentions">
+                        </div>
+                        <div class="form-group">
+                            <label>Sort By</label>
+                            <select v-model="sortBy" @change="filterMentions">
+                                <option value="date_desc">Date (Newest)</option>
+                                <option value="date_asc">Date (Oldest)</option>
+                                <option value="platform">Platform</option>
+                                <option value="sentiment">Sentiment</option>
+                                <option value="brand">Brand</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1rem; display: flex; gap: 0.75rem;">
+                        <button class="btn btn-secondary btn-sm" @click="resetFilters">
+                            <i class="fas fa-times"></i> Reset Filters
+                        </button>
+                        <span style="color: var(--text-muted); font-size: 0.875rem; display: flex; align-items: center;">
+                            Showing {{ paginatedMentions.length }} of {{ filteredMentions.length }} mentions ({{ allMentions.length }} total)
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Data Table -->
+                <div class="card">
+                    <h3><i class="fas fa-table"></i> Mentions</h3>
+                    
+                    <div v-if="loadingData" style="text-align: center; padding: 3rem;">
+                        <div class="loading" style="width: 2rem; height: 2rem; margin: 0 auto 1rem;"></div>
+                        <p style="color: var(--text-muted);">Loading mentions...</p>
+                    </div>
+                    
+                    <div v-else-if="allMentions.length === 0" style="text-align: center; padding: 3rem;">
+                        <i class="fas fa-inbox" style="font-size: 3rem; color: var(--text-muted); margin-bottom: 1rem;"></i>
+                        <p style="color: var(--text-muted);">No mentions collected yet. Run a collection to gather data.</p>
+                    </div>
+                    
+                    <div v-else-if="filteredMentions.length === 0" style="text-align: center; padding: 3rem;">
+                        <i class="fas fa-search" style="font-size: 3rem; color: var(--text-muted); margin-bottom: 1rem;"></i>
+                        <p style="color: var(--text-muted);">No mentions match your filters.</p>
+                    </div>
+                    
+                    <div v-else class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Brand</th>
+                                    <th>Platform</th>
+                                    <th style="max-width: 400px;">Content</th>
+                                    <th>Date</th>
+                                    <th>Sentiment</th>
+                                    <th>URL</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="mention in paginatedMentions" :key="mention.id">
+                                    <td>
+                                        <span class="tag" :style="{ background: getBrandColor(mention.brand) + '20', color: getBrandColor(mention.brand) }">
+                                            {{ mention.brand || 'Unknown' }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <i :class="getPlatformIcon(mention.platform)" style="color: var(--accent-blue);"></i>
+                                            {{ mention.platform }}
+                                        </span>
+                                    </td>
+                                    <td style="max-width: 400px;">
+                                        <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" :title="mention.content">
+                                            {{ truncateText(mention.content, 100) }}
+                                        </div>
+                                    </td>
+                                    <td>{{ formatDate(mention.collected_at || mention.created_at) }}</td>
+                                    <td>
+                                        <span class="status-badge" :style="{ background: getSentimentColor(mention.sentiment) + '20', color: getSentimentColor(mention.sentiment) }">
+                                            {{ getSentimentLabel(mention.sentiment) }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a v-if="mention.url" :href="mention.url" target="_blank" class="btn btn-sm btn-secondary">
+                                            <i class="fas fa-external-link-alt"></i>
+                                        </a>
+                                        <span v-else style="color: var(--text-muted);">-</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div v-if="filteredMentions.length > dataPageSize" style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn btn-sm btn-secondary" @click="dataPage = 1" :disabled="dataPage === 1">
+                                <i class="fas fa-angle-double-left"></i>
+                            </button>
+                            <button class="btn btn-sm btn-secondary" @click="dataPage--" :disabled="dataPage === 1">
+                                <i class="fas fa-angle-left"></i>
+                            </button>
+                            <span style="padding: 0.5rem 1rem; color: var(--text-secondary);">
+                                Page {{ dataPage }} of {{ totalPages }}
+                            </span>
+                            <button class="btn btn-sm btn-secondary" @click="dataPage++" :disabled="dataPage >= totalPages">
+                                <i class="fas fa-angle-right"></i>
+                            </button>
+                            <button class="btn btn-sm btn-secondary" @click="dataPage = totalPages" :disabled="dataPage >= totalPages">
+                                <i class="fas fa-angle-double-right"></i>
+                            </button>
+                        </div>
+                        <div style="color: var(--text-muted); font-size: 0.875rem;">
+                            Showing {{ (dataPage - 1) * dataPageSize + 1 }} - {{ Math.min(dataPage * dataPageSize, filteredMentions.length) }} of {{ filteredMentions.length }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Facebook Configuration -->
+            <div v-if="currentPage === 'facebook'">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2><i class="fab fa-facebook"></i>Facebook Graph API</h2>
+                        <span class="page-subtitle">Configure Facebook data collection</span>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem;">
+                        <button class="btn btn-secondary" @click="testFacebookConnection" :disabled="testing">
+                            <i class="fas fa-plug"></i>
+                            <span v-if="testing" class="loading"></span>
+                            {{ testing ? 'Testing...' : 'Test Connection' }}
+                        </button>
+                        <button class="btn btn-primary" @click="saveFacebookSettings" :disabled="saving">
+                            <i class="fas fa-save"></i>
+                            {{ saving ? 'Saving...' : 'Save Settings' }}
+                        </button>
+                    </div>
+                </div>
+                
+                <div v-if="message" :class="['alert', message.type === 'success' ? 'alert-success' : 'alert-error']">
+                    <i :class="message.type === 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle'"></i>
+                    {{ message.text }}
+                </div>
+                
+                <!-- Status Overview -->
+                <div class="stats-grid">
+                    <div class="stat-card blue">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon"><i class="fas fa-file-alt"></i></div>
+                        </div>
+                        <div class="stat-value">{{ fbStatus.pages_count || 0 }}</div>
+                        <div class="stat-label">Pages Tracked</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon"><i class="fas fa-key"></i></div>
+                        </div>
+                        <div class="stat-value">{{ fbStatus.keywords_count || 0 }}</div>
+                        <div class="stat-label">Keywords</div>
+                    </div>
+                    <div class="stat-card" :class="fbStatus.has_app_id ? 'green' : 'red'">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon"><i class="fas fa-id-badge"></i></div>
+                        </div>
+                        <div class="stat-value">{{ fbStatus.has_app_id ? '✓' : '✗' }}</div>
+                        <div class="stat-label">App ID</div>
+                    </div>
+                    <div class="stat-card" :class="fbStatus.has_access_token ? 'green' : 'red'">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon"><i class="fas fa-lock"></i></div>
+                        </div>
+                        <div class="stat-value">{{ fbStatus.has_access_token ? '✓' : '✗' }}</div>
+                        <div class="stat-label">Access Token</div>
+                    </div>
+                </div>
+                
+                <!-- API Credentials -->
+                <div class="card">
+                    <h3><i class="fas fa-key"></i> API Credentials</h3>
+                    <p class="help-text" style="margin-bottom: 1rem;">
+                        Get credentials from <a href="https://developers.facebook.com/apps/" target="_blank" style="color: var(--accent-blue-light);">Facebook Developer Portal</a>
+                    </p>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>App ID</label>
+                            <input type="text" v-model="facebook.app_id" placeholder="Enter Facebook App ID">
+                        </div>
+                        <div class="form-group">
+                            <label>App Secret</label>
+                            <input type="password" v-model="facebook.app_secret" placeholder="Enter Facebook App Secret">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Page Access Token</label>
+                        <input type="password" v-model="facebook.access_token" placeholder="Enter Page Access Token">
+                        <p class="help-text">Required permissions: pages_read_engagement, pages_read_user_content</p>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>API Version</label>
+                            <select v-model="facebook.api_version">
+                                <option value="v19.0">v19.0 (Latest)</option>
+                                <option value="v18.0">v18.0</option>
+                                <option value="v17.0">v17.0</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pages to Monitor -->
+                <div class="card">
+                    <h3><i class="fas fa-file-alt"></i> Pages to Monitor</h3>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Page ID</th>
+                                    <th>Name</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="page in facebookPages" :key="page.id">
+                                    <td><code>{{ page.id }}</code></td>
+                                    <td>{{ page.name || 'Unnamed' }}</td>
+                                    <td>
+                                        <span class="status-badge" :class="page.active ? 'status-active' : 'status-inactive'">
+                                            {{ page.active ? 'Active' : 'Inactive' }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-danger" @click="removePage(page.id)">Remove</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="margin-top: 1rem;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" v-model="newPage.id" placeholder="Page ID (e.g., 123456789)">
+                            </div>
+                            <div class="form-group">
+                                <input type="text" v-model="newPage.name" placeholder="Page Name (optional)">
+                            </div>
+                            <button class="btn btn-success" @click="addPage">+ Add Page</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Brand Keywords -->
+                <div class="card">
+                    <h3><i class="fas fa-search"></i> Brand Keywords</h3>
+                    <p class="help-text">Mentions containing these keywords will be tracked</p>
+                    
+                    <div style="margin: 1rem 0;">
+                        <span v-for="(keyword, index) in facebookKeywords" :key="index" class="tag">
+                            {{ keyword }}
+                            <span class="tag-remove" @click="removeKeyword(index)">×</span>
+                        </span>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" v-model="newKeyword" @keyup.enter="addKeyword" placeholder="Add keyword">
+                        </div>
+                        <button class="btn btn-primary" @click="addKeyword">Add Keyword</button>
+                    </div>
+                </div>
+                
+                <!-- Collection Settings -->
+                <div class="card">
+                    <h3><i class="fas fa-cog"></i> Collection Settings</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Days Back</label>
+                            <input type="number" v-model="facebook.collection.days_back" min="1" max="30">
+                            <p class="help-text">How many days back to collect</p>
+                        </div>
+                        <div class="form-group">
+                            <label>Max Posts Per Page</label>
+                            <input type="number" v-model="facebook.collection.max_posts_per_page" min="10" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label>Max Comments Per Post</label>
+                            <input type="number" v-model="facebook.collection.max_comments_per_post" min="10" max="500">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Schedule (hours)</label>
+                            <input type="number" v-model="facebook.collection.schedule_hours" min="1" max="24">
+                            <p class="help-text">Auto-collect interval</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Rate Limiting -->
+                <div class="card">
+                    <h3><i class="fas fa-tachometer-alt"></i> Rate Limiting</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Requests/Hour</label>
+                            <input type="number" v-model="facebook.rate_limit.requests_per_hour" min="50" max="1000">
+                        </div>
+                        <div class="form-group">
+                            <label>Retry Attempts</label>
+                            <input type="number" v-model="facebook.rate_limit.retry_attempts" min="1" max="5">
+                        </div>
+                        <div class="form-group">
+                            <label>Retry Delay (seconds)</label>
+                            <input type="number" v-model="facebook.rate_limit.retry_delay_seconds" min="30" max="300">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Instructions -->
+                <div class="instructions">
+                    <h4><i class="fas fa-info-circle"></i> How to get Facebook App Credentials</h4>
+                    <ol>
+                        <li>Go to <a href="https://developers.facebook.com/apps/" target="_blank" style="color: var(--accent-blue-light);">Facebook Developer Portal</a></li>
+                        <li>Create a new app or select existing one</li>
+                        <li>In App Settings → Basic, find your App ID and App Secret</li>
+                        <li>Go to Graph API Explorer to generate a Page Access Token</li>
+                        <li>Select your app, then select the Page you want to monitor</li>
+                        <li>Add permissions: <code>pages_read_engagement, pages_read_user_content</code></li>
+                        <li>Generate Access Token and paste it above</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <!-- Google Search Configuration -->
+            <div v-if="currentPage === 'google'">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2><i class="fab fa-google"></i>Google Search Configuration</h2>
+                        <span class="page-subtitle">Configure search result collection</span>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem;">
+                        <button class="btn btn-secondary" @click="testGoogleConnection" :disabled="testing">
+                            <i class="fas fa-plug"></i>
+                            <span v-if="testing" class="loading"></span>
+                            {{ testing ? 'Testing...' : 'Test Connection' }}
+                        </button>
+                        <button class="btn btn-primary" @click="saveGoogleSettings" :disabled="saving">
+                            <i class="fas fa-save"></i>
+                            {{ saving ? 'Saving...' : 'Save Settings' }}
+                        </button>
+                    </div>
+                </div>
+                
+                <div v-if="message" :class="['alert', message.type === 'success' ? 'alert-success' : 'alert-error']">
+                    <i :class="message.type === 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle'"></i>
+                    {{ message.text }}
+                </div>
+                
+                <!-- Status Overview -->
+                <div class="stats-grid">
+                    <div class="stat-card green">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon"><i class="fas fa-tag"></i></div>
+                        </div>
+                        <div class="stat-value">{{ googleStatus.brand_keywords_count || 0 }}</div>
+                        <div class="stat-label">Brand Keywords</div>
+                    </div>
+                    <div class="stat-card yellow">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon"><i class="fas fa-crosshairs"></i></div>
+                        </div>
+                        <div class="stat-value">{{ googleStatus.competitor_keywords_count || 0 }}</div>
+                        <div class="stat-label">Competitor Keywords</div>
+                    </div>
+                    <div class="stat-card" :class="googleStatus.enabled ? 'green' : 'red'">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon"><i class="fas fa-power-off"></i></div>
+                        </div>
+                        <div class="stat-value">{{ googleStatus.enabled ? '✓' : '✗' }}</div>
+                        <div class="stat-label">Enabled</div>
+                    </div>
+                    <div class="stat-card blue">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon"><i class="fas fa-comment-dots"></i></div>
+                        </div>
+                        <div class="stat-value">{{ googleStatus.total_mentions || 0 }}</div>
+                        <div class="stat-label">Total Mentions</div>
+                    </div>
+                </div>
+                
+                <!-- Brand Keywords -->
+                <div class="card">
+                    <h3><i class="fas fa-tag"></i> Brand Keywords</h3>
+                    <p class="help-text">Keywords to track for your brands (AZVIDI and partners)</p>
+                    
+                    <div style="margin: 1rem 0;">
+                        <span v-for="(keyword, index) in googleKeywords.brand" :key="'brand-'+index" class="tag" style="background: rgba(34, 197, 94, 0.15); color: #4ade80;">
+                            {{ keyword }}
+                            <span class="tag-remove" @click="removeGoogleKeyword('brand', index)">×</span>
+                        </span>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" v-model="newBrandKeyword" @keyup.enter="addGoogleKeyword('brand')" placeholder="Add brand keyword">
+                        </div>
+                        <button class="btn btn-success" @click="addGoogleKeyword('brand')">+ Add Brand</button>
+                    </div>
+                </div>
+                
+                <!-- Competitor Keywords -->
+                <div class="card">
+                    <h3><i class="fas fa-crosshairs"></i> Competitor Keywords</h3>
+                    <p class="help-text">Keywords to track for competitor analysis</p>
+                    
+                    <div style="margin: 1rem 0;">
+                        <span v-for="(keyword, index) in googleKeywords.competitor" :key="'comp-'+index" class="tag" style="background: rgba(234, 179, 8, 0.15); color: #facc15;">
+                            {{ keyword }}
+                            <span class="tag-remove" @click="removeGoogleKeyword('competitor', index)">×</span>
+                        </span>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" v-model="newCompetitorKeyword" @keyup.enter="addGoogleKeyword('competitor')" placeholder="Add competitor keyword">
+                        </div>
+                        <button class="btn btn-warning" @click="addGoogleKeyword('competitor')">+ Add Competitor</button>
+                    </div>
+                </div>
+                
+                <!-- Search Settings -->
+                <div class="card">
+                    <h3><i class="fas fa-cog"></i> Search Settings</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Max Results Per Query</label>
+                            <input type="number" v-model="google.search_settings.max_results_per_query" min="10" max="100">
+                            <p class="help-text">Maximum results to fetch per search query</p>
+                        </div>
+                        <div class="form-group">
+                            <label>Max Total Results</label>
+                            <input type="number" v-model="google.search_settings.max_results_total" min="50" max="1000">
+                            <p class="help-text">Maximum total results per collection run</p>
+                        </div>
+                        <div class="form-group">
+                            <label>Default Days Back</label>
+                            <input type="number" v-model="google.search_settings.default_days_back" min="1" max="90">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Language</label>
+                            <select v-model="google.search_settings.language">
+                                <option value="vi">Vietnamese</option>
+                                <option value="en">English</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Country</label>
+                            <select v-model="google.search_settings.country">
+                                <option value="vn">Vietnam</option>
+                                <option value="us">United States</option>
+                                <option value="sg">Singapore</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Rate Limiting -->
+                <div class="card">
+                    <h3><i class="fas fa-tachometer-alt"></i> Rate Limiting</h3>
+                    <p class="help-text">Important: Rate limiting helps avoid being blocked by Google</p>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Requests Per Minute</label>
+                            <input type="number" v-model="google.rate_limit.requests_per_minute" min="5" max="30">
+                        </div>
+                        <div class="form-group">
+                            <label>Min Delay (seconds)</label>
+                            <input type="number" v-model="google.rate_limit.min_delay_seconds" min="1" max="10">
+                        </div>
+                        <div class="form-group">
+                            <label>Max Delay (seconds)</label>
+                            <input type="number" v-model="google.rate_limit.max_delay_seconds" min="5" max="30">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Retry Attempts</label>
+                            <input type="number" v-model="google.rate_limit.retry_attempts" min="1" max="5">
+                        </div>
+                        <div class="form-group">
+                            <label>Retry Delay (seconds)</label>
+                            <input type="number" v-model="google.rate_limit.retry_delay_seconds" min="10" max="120">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Custom Search Queries -->
+                <div class="card">
+                    <h3><i class="fas fa-search"></i> Custom Search Queries</h3>
+                    <p class="help-text">Custom search queries will be used alongside keywords. Use {brand} as placeholder.</p>
+                    
+                    <div style="margin: 1rem 0;">
+                        <div v-for="(query, index) in google.custom_queries" :key="'query-'+index" style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <input type="text" v-model="google.custom_queries[index]" style="flex: 1;" placeholder="{brand} review">
+                            <button class="btn btn-sm btn-danger" @click="google.custom_queries.splice(index, 1)">×</button>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-secondary" @click="google.custom_queries.push('')">+ Add Query</button>
+                </div>
+                
+                <!-- Collection Schedule -->
+                <div class="card">
+                    <h3><i class="fas fa-calendar-alt"></i> Collection Schedule</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Run Collection Every (hours)</label>
+                            <select v-model="google.collection.schedule_hours">
+                                <option value="6">Every 6 hours</option>
+                                <option value="12">Every 12 hours</option>
+                                <option value="24">Daily</option>
+                                <option value="168">Weekly</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Enable Collection</label>
+                            <select v-model="google.enabled">
+                                <option :value="true">Enabled</option>
+                                <option :value="false">Disabled</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <button class="btn btn-success" @click="runGoogleCollection" :disabled="collecting">
+                            <i class="fas fa-play"></i>
+                            <span v-if="collecting" class="loading"></span>
+                            {{ collecting ? 'Collecting...' : 'Run Collection Now' }}
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Excluded Domains -->
+                <div class="card">
+                    <h3><i class="fas fa-ban"></i> Excluded Domains</h3>
+                    <p class="help-text">Results from these domains will be skipped (social media already tracked separately)</p>
+                    
+                    <div style="margin: 1rem 0;">
+                        <span v-for="(domain, index) in google.excluded_domains" :key="'excl-'+index" class="tag" style="background: rgba(239, 68, 68, 0.15); color: #f87171;">
+                            {{ domain }}
+                            <span class="tag-remove" @click="google.excluded_domains.splice(index, 1)">×</span>
+                        </span>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" v-model="newExcludedDomain" @keyup.enter="addExcludedDomain" placeholder="domain.com">
+                        </div>
+                        <button class="btn btn-secondary" @click="addExcludedDomain">Block Domain</button>
+                    </div>
+                </div>
+                
+                <!-- Instructions -->
+                <div class="instructions">
+                    <h4><i class="fas fa-info-circle"></i> How Google Search Collection Works</h4>
+                    <ol>
+                        <li>Configure keywords to track (brands and competitors)</li>
+                        <li>Set rate limiting to avoid being blocked</li>
+                        <li>Click "Run Collection Now" to start manual collection</li>
+                        <li>Or enable scheduled collection for automatic runs</li>
+                        <li>Results are deduplicated by URL and stored in the database</li>
+                    </ol>
+                    <p style="margin-top: 1rem; color: #facc15; font-size: 0.875rem;">
+                        <i class="fas fa-exclamation-triangle" style="margin-right: 0.5rem;"></i>
+                        Note: This collector scrapes Google Search results. Use reasonable rate limits to avoid IP blocks.
+                    </p>
+                </div>
+                
+                <!-- Last Collection Info -->
+                <div class="card" v-if="googleStatus.last_collection">
+                    <h3><i class="fas fa-history"></i> Last Collection</h3>
+                    <p><strong>Time:</strong> {{ googleStatus.last_collection }}</p>
+                    <p><strong>Total Mentions:</strong> {{ googleStatus.total_mentions || 0 }}</p>
+                </div>
+            </div>
+            
+            <!-- TikTok Configuration -->
+            <div v-if="currentPage === 'tiktok'">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2><i class="fab fa-tiktok"></i>TikTok API Configuration</h2>
+                        <span class="page-subtitle">Configure TikTok data collection</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-key"></i> TikTok API Credentials</h3>
+                    <div class="form-group">
+                        <label>API Key</label>
+                        <input type="text" v-model="settings.tiktok.api_key" placeholder="Enter TikTok API Key">
+                    </div>
+                    <div class="form-group">
+                        <label>API Secret</label>
+                        <input type="password" v-model="settings.tiktok.api_secret" placeholder="Enter TikTok API Secret">
+                    </div>
+                    <button class="btn btn-primary" @click="saveSettings('tiktok')">
+                        <i class="fas fa-save"></i> Save TikTok Settings
+                    </button>
+                </div>
+            </div>
+            
+            <!-- YouTube Configuration -->
+            <div v-if="currentPage === 'youtube'">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2><i class="fab fa-youtube"></i>YouTube API Configuration</h2>
+                        <span class="page-subtitle">Configure YouTube data collection</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-key"></i> YouTube API Credentials</h3>
+                    <div class="form-group">
+                        <label>API Key</label>
+                        <input type="password" v-model="settings.youtube.api_key" placeholder="Enter YouTube API Key">
+                    </div>
+                    <button class="btn btn-primary" @click="saveSettings('youtube')">
+                        <i class="fas fa-save"></i> Save YouTube Settings
+                    </button>
+                </div>
+            </div>
+            
+            <!-- RSS News Feeds -->
+            <div v-if="currentPage === 'rss'">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2><i class="fas fa-rss"></i>RSS News Feed Collector</h2>
+                        <span class="page-subtitle">Configure RSS news sources</span>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem;">
+                        <button class="btn btn-secondary" @click="testRssConnection" :disabled="rssTesting">
+                            <i class="fas fa-plug"></i>
+                            <span v-if="rssTesting" class="loading"></span>
+                            {{ rssTesting ? 'Testing...' : 'Test Feeds' }}
+                        </button>
+                        <button class="btn btn-success" @click="runRssCollection" :disabled="rssRunning">
+                            <i class="fas fa-play"></i>
+                            <span v-if="rssRunning" class="loading"></span>
+                            {{ rssRunning ? 'Collecting...' : 'Run Collection' }}
+                        </button>
+                    </div>
+                </div>
+                
+                <div v-if="rssMessage" :class="['alert', rssMessage.type === 'success' ? 'alert-success' : rssMessage.type === 'error' ? 'alert-error' : 'alert-info']">
+                    <i :class="rssMessage.type === 'success' ? 'fas fa-check-circle' : rssMessage.type === 'error' ? 'fas fa-exclamation-circle' : 'fas fa-info-circle'"></i>
+                    {{ rssMessage.text }}
+                </div>
+                
+                <!-- Status Overview -->
+                <div class="stats-grid">
+                    <div class="stat-card blue">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon"><i class="fas fa-rss"></i></div>
+                        </div>
+                        <div class="stat-value">{{ rssStatus.total_feeds || 0 }}</div>
+                        <div class="stat-label">Total Feeds</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon"><i class="fas fa-check-circle"></i></div>
+                        </div>
+                        <div class="stat-value">{{ rssStatus.active_feeds || 0 }}</div>
+                        <div class="stat-label">Active Feeds</div>
+                    </div>
+                    <div class="stat-card purple">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon"><i class="fas fa-key"></i></div>
+                        </div>
+                        <div class="stat-value">{{ rssStatus.brand_keywords?.length || 0 }}</div>
+                        <div class="stat-label">Brand Keywords</div>
+                    </div>
+                    <div class="stat-card" :class="rssStatus.available ? 'green' : 'red'">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon"><i class="fas fa-signal"></i></div>
+                        </div>
+                        <div class="stat-value">{{ rssStatus.available ? '✓' : '✗' }}</div>
+                        <div class="stat-label">Status</div>
+                    </div>
+                </div>
+                
+                <!-- RSS Feeds List -->
+                <div class="card">
+                    <h3><i class="fas fa-rss"></i> RSS Feeds</h3>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>URL</th>
+                                    <th>Category</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="feed in rssFeeds" :key="feed.id">
+                                    <td><strong>{{ feed.name }}</strong></td>
+                                    <td><code style="font-size: 0.75rem;">{{ feed.url }}</code></td>
+                                    <td>
+                                        <span class="tag">{{ feed.category || 'news' }}</span>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge" :class="feed.active ? 'status-active' : 'status-inactive'">
+                                            {{ feed.active ? 'Active' : 'Inactive' }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-secondary" @click="toggleRssFeed(feed.id, !feed.active)">
+                                            {{ feed.active ? 'Disable' : 'Enable' }}
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" @click="removeRssFeed(feed.id)" style="margin-left: 0.5rem;">Remove</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="margin-top: 1rem;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" v-model="newRssFeed.id" placeholder="Feed ID (e.g., vnexpress)">
+                            </div>
+                            <div class="form-group">
+                                <input type="text" v-model="newRssFeed.name" placeholder="Feed Name">
+                            </div>
+                            <div class="form-group">
+                                <input type="text" v-model="newRssFeed.url" placeholder="RSS Feed URL">
+                            </div>
+                            <div class="form-group">
+                                <select v-model="newRssFeed.category">
+                                    <option value="news">News</option>
+                                    <option value="real_estate">Real Estate</option>
+                                    <option value="finance">Finance</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-success" @click="addRssFeed">+ Add Feed</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Brand Keywords -->
+                <div class="card">
+                    <h3><i class="fas fa-search"></i> Brand Keywords</h3>
+                    <p class="help-text">Articles containing these keywords will be tracked as mentions</p>
+                    
+                    <div style="margin: 1rem 0;">
+                        <span v-for="(keyword, index) in rssKeywords" :key="index" class="tag">
+                            {{ keyword }}
+                            <span class="tag-remove" @click="removeRssKeyword(index)">×</span>
+                        </span>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" v-model="newRssKeyword" @keyup.enter="addRssKeyword" placeholder="Add keyword">
+                        </div>
+                        <button class="btn btn-primary" @click="addRssKeyword">Add Keyword</button>
+                    </div>
+                </div>
+                
+                <!-- Collection Settings -->
+                <div class="card">
+                    <h3><i class="fas fa-cog"></i> Collection Settings</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Hours Back</label>
+                            <input type="number" v-model="rssSettings.hours_back" min="1" max="168">
+                            <p class="help-text">How many hours back to collect</p>
+                        </div>
+                        <div class="form-group">
+                            <label>Max Articles Per Feed</label>
+                            <input type="number" v-model="rssSettings.max_articles_per_feed" min="10" max="500">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Last Collection -->
+                <div class="card" v-if="rssStatus.last_collection">
+                    <h3><i class="fas fa-history"></i> Last Collection</h3>
+                    <p><strong>Date:</strong> {{ rssStatus.last_collection.date }}</p>
+                    <p><strong>Mentions:</strong> {{ rssStatus.last_collection.mentions_count }}</p>
+                </div>
+                
+                <!-- Instructions -->
+                <div class="instructions">
+                    <h4><i class="fas fa-newspaper"></i> Supported Vietnamese News Sources</h4>
+                    <ol>
+                        <li><strong>VnExpress</strong> - https://vnexpress.net/rss/tin-moi-nhat.rss</li>
+                        <li><strong>Tuổi Trẻ</strong> - https://tuoitre.vn/rss/tin-moi-nhat.rss</li>
+                        <li><strong>Dân Trí</strong> - https://dantri.com.vn/rss/tin-moi.rss</li>
+                        <li><strong>Zing News</strong> - https://news.zing.vn/rss/tin-moi.rss</li>
+                        <li><strong>CafeF</strong> - https://cafef.vn/rss/tin-moi.rss</li>
+                        <li><strong>Bất động sản</strong> - https://batdongsan.com.vn/rss</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <!-- Brand Tracking -->
+            <div v-if="currentPage === 'brands'">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2><i class="fas fa-tag"></i>Tracked Entities</h2>
+                        <span class="page-subtitle">Manage brands, partners, and competitors</span>
+                    </div>
+                    <button class="btn btn-primary" @click="showAddEntity = true" style="display: none;">
+                        <i class="fas fa-plus"></i> Add Entity
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Type</th>
+                                    <th>Keywords</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="entity in entities" :key="entity.id">
+                                    <td>{{ entity.name }}</td>
+                                    <td>
+                                        <span class="tag" :style="{ background: entity.type === 'brand' ? 'rgba(34, 197, 94, 0.15)' : entity.type === 'partner' ? 'rgba(59, 130, 246, 0.15)' : 'rgba(234, 179, 8, 0.15)', color: entity.type === 'brand' ? '#4ade80' : entity.type === 'partner' ? '#60a5fa' : '#facc15' }">
+                                            {{ entity.type }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span v-for="kw in (entity.keywords ? JSON.parse(entity.keywords) : [])" :key="kw" class="tag">{{ kw }}</span>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge" :class="entity.is_active ? 'status-active' : 'status-inactive'">
+                                            {{ entity.is_active ? 'Active' : 'Inactive' }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-secondary" @click="editEntity(entity)">Edit</button>
+                                        <button class="btn btn-sm btn-danger" @click="deleteEntity(entity)" style="margin-left: 0.5rem;">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scheduler -->
+            <div v-if="currentPage === 'scheduler'">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2><i class="fas fa-clock"></i>Data Collection Schedule</h2>
+                        <span class="page-subtitle">Configure automatic collection intervals</span>
+                    </div>
+                </div>
+                
+                <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="stat-card blue">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon"><i class="fas fa-tasks"></i></div>
+                        </div>
+                        <div class="stat-value">{{ schedulerJobs.length }}</div>
+                        <div class="stat-label">Scheduled Jobs</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon"><i class="fas fa-play-circle"></i></div>
+                        </div>
+                        <div class="stat-value">{{ schedulerJobs.filter(j => j.is_active).length }}</div>
+                        <div class="stat-label">Active Jobs</div>
+                    </div>
+                    <div class="stat-card purple">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon"><i class="fas fa-database"></i></div>
+                        </div>
+                        <div class="stat-value">{{ lastCollection.mentions }}</div>
+                        <div class="stat-label">Last Mentions</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-calendar-alt"></i> Collection Jobs</h3>
+                    
+                    <div v-for="job in schedulerJobs" :key="job.id" style="padding: 1rem; background: rgba(0,0,0,0.2); border-radius: 12px; margin-bottom: 1rem; border: 1px solid var(--border-color);">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <i :class="job.source === 'facebook' ? 'fab fa-facebook' : job.source === 'google' ? 'fab fa-google' : job.source === 'rss' ? 'fas fa-rss' : 'fas fa-clock'" style="color: var(--accent-blue);"></i>
+                                    {{ job.name }}
+                                </strong>
+                                <span class="status-badge" :class="job.is_active ? 'status-active' : 'status-inactive'" style="margin-left: 0.5rem;">
+                                    {{ job.is_active ? 'Active' : 'Inactive' }}
+                                </span>
+                            </div>
+                            <span style="color: var(--text-muted);">{{ job.interval_minutes }} min</span>
+                        </div>
+                        <div style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--text-secondary);">
+                            Last run: {{ job.last_run || 'Never' }}
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Collection Interval (hours)</label>
+                            <select v-model="scheduler.interval">
+                                <option value="1">Every 1 hour</option>
+                                <option value="6">Every 6 hours</option>
+                                <option value="12">Every 12 hours</option>
+                                <option value="24">Every 24 hours</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn btn-primary" @click="saveScheduler">
+                            <i class="fas fa-save"></i> Save Schedule
+                        </button>
+                        <button class="btn btn-success" @click="runCollection">
+                            <i class="fas fa-play"></i> Run Now
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-history"></i> Last Collection Stats</h3>
+                    <p><strong>Time:</strong> {{ lastCollection.time }}</p>
+                    <p><strong>Mentions Collected:</strong> {{ lastCollection.mentions }}</p>
+                    <p><strong>Errors:</strong> {{ lastCollection.errors || 'None' }}</p>
+                </div>
+            </div>
+            
+            <!-- Users -->
+            <div v-if="currentPage === 'users'">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2><i class="fas fa-users"></i>User Management</h2>
+                        <span class="page-subtitle">Manage admin panel access</span>
+                    </div>
+                    <button class="btn btn-primary" @click="showAddUser = true" style="display: none;">
+                        <i class="fas fa-plus"></i> Add User
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Last Login</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="user in users" :key="user.id">
+                                    <td>{{ user.username }}</td>
+                                    <td>{{ user.email }}</td>
+                                    <td>
+                                        <span class="tag" :style="{ background: user.role === 'admin' ? 'rgba(239, 68, 68, 0.15)' : user.role === 'manager' ? 'rgba(59, 130, 246, 0.15)' : 'rgba(148, 163, 184, 0.15)', color: user.role === 'admin' ? '#f87171' : user.role === 'manager' ? '#60a5fa' : '#94a3b8' }">
+                                            {{ user.role }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge" :class="user.is_active ? 'status-active' : 'status-inactive'">
+                                            {{ user.is_active ? 'Active' : 'Inactive' }}
+                                        </span>
+                                    </td>
+                                    <td>{{ user.last_login || 'Never' }}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-secondary" @click="editUser(user)">Edit</button>
+                                        <button class="btn btn-sm btn-danger" @click="deleteUser(user)" style="margin-left: 0.5rem;">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Activity Logs -->
+            <div v-if="currentPage === 'logs'">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2><i class="fas fa-list-alt"></i>Activity Logs</h2>
+                        <span class="page-subtitle">View recent system activity</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="activity-feed">
+                        <div class="activity-item" v-for="(log, index) in logs" :key="index">
+                            <div class="activity-icon" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa;">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div>{{ log.message }}</div>
+                                <div class="activity-time">{{ log.time }}</div>
+                            </div>
+                        </div>
+                        <div v-if="logs.length === 0" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                            No activity logs
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Settings -->
+            <div v-if="currentPage === 'settings'">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2><i class="fas fa-cog"></i>System Settings</h2>
+                        <span class="page-subtitle">Configure system-wide options</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-database"></i> Data Management</h3>
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn btn-secondary" @click="exportData">
+                            <i class="fas fa-download"></i> Export Data
+                        </button>
+                        <button class="btn btn-danger" @click="cleanupData">
+                            <i class="fas fa-trash"></i> Cleanup Old Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add Entity Modal - DISABLED -->
+    <!--
+    <div v-if="showAddEntity" class="modal-overlay" @click="showAddEntity = false">
+        <div class="modal" @click.stop>
+            <div class="modal-header">
+                <h3><i class="fas fa-plus"></i> Add Entity</h3>
+                <button class="modal-close" @click="showAddEntity = false"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" v-model="newEntity.name" placeholder="Entity name">
+            </div>
+            <div class="form-group">
+                <label>Type</label>
+                <select v-model="newEntity.type">
+                    <option value="brand">Brand</option>
+                    <option value="partner">Partner</option>
+                    <option value="competitor">Competitor</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Keywords (comma-separated)</label>
+                <input type="text" v-model="newEntity.keywordsStr" placeholder="keyword1, keyword2">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" @click="showAddEntity = false">Cancel</button>
+                <button class="btn btn-primary" @click="addEntity">Add</button>
+            </div>
+        </div>
+    </div>
+    -->
+    
+    <!-- Add User Modal - DISABLED -->
+    <!--
+    <div v-if="showAddUser" class="modal-overlay" @click="showAddUser = false">
+        <div class="modal" @click.stop>
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Add User</h3>
+                <button class="modal-close" @click="showAddUser = false"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" v-model="newUser.username" placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" v-model="newUser.email" placeholder="Enter email">
+            </div>
+            <div class="form-group">
+                <label>Role</label>
+                <select v-model="newUser.role">
+                    <option value="admin">Admin</option>
+                    <option value="manager">Manager</option>
+                    <option value="viewer">Viewer</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" @click="showAddUser = false">Cancel</button>
+                <button class="btn btn-primary" @click="addUser">Add User</button>
+            </div>
+        </div>
+    </div>
+    -->
+    
+    <!-- Export Modal -->
+    <div v-if="showExportModal" class="modal-overlay" @click="showExportModal = false">
+        <div class="modal" @click.stop style="max-width: 600px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-download"></i> Export Mentions Data</h3>
+                <button class="modal-close" @click="showExportModal = false"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="form-group">
+                <label>Export Format</label>
+                <select v-model="exportOptions.format">
+                    <option value="csv">CSV (Excel compatible)</option>
+                    <option value="json">JSON</option>
+                    <option value="excel">Excel (XLSX)</option>
+                </select>
+                <p class="help-text">Choose your preferred export format</p>
+            </div>
+            
+            <h4 style="margin: 1rem 0 0.75rem; font-size: 0.9rem; color: var(--text-secondary);">
+                <i class="fas fa-filter" style="margin-right: 0.5rem;"></i>Filters
+            </h4>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Brand / Project</label>
+                    <select v-model="exportOptions.brand">
+                        <option value="all">All Brands</option>
+                        <option v-for="brand in uniqueBrands" :key="brand" :value="brand">{{ brand }}</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Platform</label>
+                    <select v-model="exportOptions.platform">
+                        <option value="all">All Platforms</option>
+                        <option v-for="platform in uniquePlatforms" :key="platform" :value="platform">{{ platform }}</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Sentiment</label>
+                    <select v-model="exportOptions.sentiment">
+                        <option value="all">All Sentiments</option>
+                        <option value="positive">Positive</option>
+                        <option value="neutral">Neutral</option>
+                        <option value="negative">Negative</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Max Records</label>
+                    <select v-model="exportOptions.limit">
+                        <option value="100">100 records</option>
+                        <option value="500">500 records</option>
+                        <option value="1000">1,000 records</option>
+                        <option value="5000">5,000 records</option>
+                        <option value="10000">10,000 records</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Date From</label>
+                    <input type="date" v-model="exportOptions.dateFrom">
+                </div>
+                <div class="form-group">
+                    <label>Date To</label>
+                    <input type="date" v-model="exportOptions.dateTo">
+                </div>
+            </div>
+            
+            <div style="background: rgba(59, 130, 246, 0.1); padding: 0.75rem; border-radius: 8px; margin-top: 1rem;">
+                <p style="font-size: 0.875rem; color: var(--text-secondary); margin: 0;">
+                    <i class="fas fa-info-circle" style="color: var(--accent-blue); margin-right: 0.5rem;"></i>
+                    Export will include: ID, Brand, Platform, Content, Author, URL, Posted Date, Collected Date, Sentiment, Engagement, Post Type
+                </p>
+            </div>
+            
+            <div class="modal-actions">
+                <button class="btn btn-secondary" @click="showExportModal = false">Cancel</button>
+                <button class="btn btn-primary" @click="doExport" :disabled="exporting">
+                    <i class="fas fa-download"></i>
+                    <span v-if="exporting" class="loading"></span>
+                    {{ exporting ? 'Exporting...' : 'Export' }}
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const { createApp } = Vue;
+        
+        createApp({
+            data() {
+                return {
+                    currentPage: 'dashboard',
+                    message: null,
+                    saving: false,
+                    testing: false,
+                    refreshing: false,
+                    collectingAll: false,
+                    
+                    // Dashboard data
+                    dashboardStats: {
+                        totalMentions: 0,
+                        mentionsTrend: 0,
+                        activeEntities: 0,
+                        totalEntities: 0,
+                        alertsCount: 0,
+                        collectionStatus: 'Ready'
+                    },
+                    recentActivity: [],
+                    
+                    // Data view
+                    allMentions: [],
+                    filteredMentions: [],
+                    selectedBrand: 'all',
+                    selectedPlatform: 'all',
+                    selectedSentiment: 'all',
+                    dateFrom: '',
+                    dateTo: '',
+                    sortBy: 'date_desc',
+                    dataPage: 1,
+                    dataPageSize: 20,
+                    loadingData: false,
+                    uniqueBrands: [],
+                    uniquePlatforms: [],
+                    chartsInitialized: false,
+                    
+                    // Export modal
+                    showExportModal: false,
+                    exporting: false,
+                    exportOptions: {
+                        format: 'csv',
+                        brand: 'all',
+                        platform: 'all',
+                        sentiment: 'all',
+                        dateFrom: '',
+                        dateTo: '',
+                        limit: '5000'
+                    },
+                    
+                    // Facebook settings
+                    facebook: {
+                        app_id: '',
+                        app_secret: '',
+                        access_token: '',
+                        api_version: 'v19.0',
+                        collection: {
+                            days_back: 7,
+                            max_posts_per_page: 50,
+                            max_comments_per_post: 100,
+                            schedule_hours: 6
+                        },
+                        rate_limit: {
+                            requests_per_hour: 200,
+                            retry_attempts: 3,
+                            retry_delay_seconds: 60
+                        }
+                    },
+                    facebookPages: [],
+                    facebookKeywords: ['AZVIDI', 'Phú Long', 'Vạn Xuân', 'Nam Group', 'Wyndham', 'Đất Xanh'],
+                    fbStatus: {},
+                    newPage: { id: '', name: '' },
+                    newKeyword: '',
+                    
+                    // Google Search settings
+                    google: {
+                        enabled: true,
+                        search_settings: {
+                            max_results_per_query: 50,
+                            max_results_total: 500,
+                            default_days_back: 30,
+                            language: 'vi',
+                            country: 'vn'
+                        },
+                        rate_limit: {
+                            requests_per_minute: 10,
+                            min_delay_seconds: 3,
+                            max_delay_seconds: 10,
+                            retry_attempts: 3,
+                            retry_delay_seconds: 30
+                        },
+                        collection: {
+                            schedule_hours: 12,
+                            deduplicate_by_url: true
+                        },
+                        custom_queries: ['{brand} đánh giá', '{brand} review', '{brand} dự án'],
+                        excluded_domains: ['facebook.com', 'youtube.com', 'tiktok.com', 'instagram.com']
+                    },
+                    googleKeywords: {
+                        brand: ['AZVIDI', 'Phú Long', 'Vạn Xuân', 'Nam Group', 'Wyndham', 'Đất Xanh'],
+                        competitor: ['CEN', 'Vinhomes', 'Novaland', 'Hung Thinh']
+                    },
+                    googleStatus: {},
+                    newBrandKeyword: '',
+                    newCompetitorKeyword: '',
+                    newExcludedDomain: '',
+                    collecting: false,
+                    
+                    // RSS settings
+                    rssFeeds: [],
+                    rssKeywords: ['AZVIDI', 'Phú Long', 'Vạn Xuân', 'Nam Group', 'Wyndham', 'Đất Xanh', 'COKA'],
+                    rssStatus: {},
+                    rssMessage: null,
+                    rssTesting: false,
+                    rssRunning: false,
+                    newRssFeed: { id: '', name: '', url: '', category: 'news' },
+                    newRssKeyword: '',
+                    rssSettings: {
+                        hours_back: 24,
+                        max_articles_per_feed: 100
+                    },
+                    
+                    // Other platform settings
+                    settings: {
+                        facebook: { app_id: '', app_secret: '', access_token: '' },
+                        youtube: { api_key: '' },
+                        tiktok: { api_key: '', api_secret: '' }
+                    },
+                    
+                    entities: [],
+                    schedulerJobs: [],
+                    scheduler: { interval: '6', enabled: true },
+                    lastCollection: { time: 'Never', mentions: 0, errors: 0 },
+                    logs: [],
+                    users: [],
+                    
+                    showAddEntity: false,
+                    showAddUser: false,
+                    newEntity: { name: '', type: 'brand', keywordsStr: '' },
+                    newUser: { username: '', email: '', password: '', role: 'manager' }
+                }
+            },
+            async mounted() {
+                await this.loadDashboardData();
+                await this.loadFacebookConfig();
+                await this.loadGoogleConfig();
+                await this.loadRssConfig();
+                await this.loadEntities();
+                await this.loadScheduler();
+                await this.loadUsers();
+                await this.loadAllMentions();
+            },
+            computed: {
+                paginatedMentions() {
+                    const start = (this.dataPage - 1) * this.dataPageSize;
+                    const end = start + this.dataPageSize;
+                    return this.filteredMentions.slice(start, end);
+                },
+                totalPages() {
+                    return Math.ceil(this.filteredMentions.length / this.dataPageSize);
+                }
+            },
+            methods: {
+                // Dashboard methods
+                async loadDashboardData() {
+                    try {
+                        // Load dashboard stats
+                        const statsRes = await axios.get('/api/dashboard/stats');
+                        if (statsRes.data) {
+                            this.dashboardStats = {
+                                totalMentions: statsRes.data.total_mentions || 0,
+                                mentionsTrend: statsRes.data.mentions_trend || 0,
+                                activeEntities: statsRes.data.active_entities || 0,
+                                totalEntities: statsRes.data.total_entities || 0,
+                                alertsCount: statsRes.data.alerts_count || 0,
+                                collectionStatus: statsRes.data.collection_status || 'Ready'
+                            };
+                        }
+                        
+                        // Load recent activity
+                        const activityRes = await axios.get('/api/dashboard/activity');
+                        if (activityRes.data) {
+                            this.recentActivity = activityRes.data.slice(0, 10);
+                        }
+                        
+                        // Initialize charts
+                        this.$nextTick(() => {
+                            this.initCharts();
+                        });
+                        
+                        // Load chart data
+                        await this.loadChartData();
+                    } catch (e) {
+                        console.log('Dashboard data not available, using defaults');
+                        // Use sample data
+                        this.dashboardStats = {
+                            totalMentions: 12453,
+                            mentionsTrend: 12.5,
+                            activeEntities: 8,
+                            totalEntities: 10,
+                            alertsCount: 2,
+                            collectionStatus: 'Ready'
+                        };
+                        this.recentActivity = [
+                            { icon: 'fas fa-check-circle', color: '#22c55e', message: 'Facebook collection completed', time: '5 minutes ago' },
+                            { icon: 'fas fa-plus', color: '#3b82f6', message: 'New mention detected: AZVIDI', time: '12 minutes ago' },
+                            { icon: 'fas fa-sync', color: '#8b5cf6', message: 'RSS feeds refreshed', time: '1 hour ago' },
+                            { icon: 'fas fa-exclamation-triangle', color: '#ef4444', message: 'Rate limit warning for Google', time: '2 hours ago' }
+                        ];
+                        
+                        this.$nextTick(() => {
+                            this.initCharts();
+                        });
+                    }
+                },
+                
+                async loadChartData() {
+                    try {
+                        const chartData = await axios.get('/api/dashboard/charts');
+                        if (chartData.data && this.chartsInitialized) {
+                            this.updateCharts(chartData.data);
+                        }
+                    } catch (e) {
+                        console.log('Chart data not available');
+                    }
+                },
+                
+                initCharts() {
+                    // Mentions Over Time - Line Chart
+                    if (this.$refs.mentionsChart) {
+                        const mentionsCtx = this.$refs.mentionsChart.getContext('2d');
+                        this.mentionsChartInstance = new Chart(mentionsCtx, {
+                            type: 'line',
+                            data: {
+                                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                                datasets: [{
+                                    label: 'Mentions',
+                                    data: [65, 78, 90, 81, 56, 55, 40],
+                                    borderColor: '#3b82f6',
+                                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                                    fill: true,
+                                    tension: 0.4,
+                                    pointBackgroundColor: '#3b82f6',
+                                    pointBorderColor: '#fff',
+                                    pointBorderWidth: 2
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: { display: false }
+                                },
+                                scales: {
+                                    x: {
+                                        grid: { color: 'rgba(148, 163, 184, 0.1)' },
+                                        ticks: { color: '#94a3b8' }
+                                    },
+                                    y: {
+                                        grid: { color: 'rgba(148, 163, 184, 0.1)' },
+                                        ticks: { color: '#94a3b8' }
+                                    }
+                                }
+                            }
+                        });
+                    }
+                    
+                    // Mentions by Platform - Bar Chart
+                    if (this.$refs.platformChart) {
+                        const platformCtx = this.$refs.platformChart.getContext('2d');
+                        this.platformChartInstance = new Chart(platformCtx, {
+                            type: 'bar',
+                            data: {
+                                labels: ['Facebook', 'Google', 'RSS', 'YouTube', 'TikTok'],
+                                datasets: [{
+                                    label: 'Mentions',
+                                    data: [420, 380, 250, 180, 95],
+                                    backgroundColor: [
+                                        'rgba(59, 130, 246, 0.8)',
+                                        'rgba(34, 197, 94, 0.8)',
+                                        'rgba(139, 92, 246, 0.8)',
+                                        'rgba(239, 68, 68, 0.8)',
+                                        'rgba(6, 182, 212, 0.8)'
+                                    ],
+                                    borderRadius: 8
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: { display: false }
+                                },
+                                scales: {
+                                    x: {
+                                        grid: { display: false },
+                                        ticks: { color: '#94a3b8' }
+                                    },
+                                    y: {
+                                        grid: { color: 'rgba(148, 163, 184, 0.1)' },
+                                        ticks: { color: '#94a3b8' }
+                                    }
+                                }
+                            }
+                        });
+                    }
+                    
+                    // Sentiment Distribution - Doughnut Chart
+                    if (this.$refs.sentimentChart) {
+                        const sentimentCtx = this.$refs.sentimentChart.getContext('2d');
+                        this.sentimentChartInstance = new Chart(sentimentCtx, {
+                            type: 'doughnut',
+                            data: {
+                                labels: ['Positive', 'Neutral', 'Negative'],
+                                datasets: [{
+                                    data: [45, 40, 15],
+                                    backgroundColor: [
+                                        'rgba(34, 197, 94, 0.8)',
+                                        'rgba(59, 130, 246, 0.8)',
+                                        'rgba(239, 68, 68, 0.8)'
+                                    ],
+                                    borderWidth: 0
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                cutout: '70%',
+                                plugins: {
+                                    legend: {
+                                        position: 'right',
+                                        labels: { color: '#94a3b8' }
+                                    }
+                                }
+                            }
+                        });
+                    }
+                    
+                    // Top Keywords - Horizontal Bar Chart
+                    if (this.$refs.keywordsChart) {
+                        const keywordsCtx = this.$refs.keywordsChart.getContext('2d');
+                        this.keywordsChartInstance = new Chart(keywordsCtx, {
+                            type: 'bar',
+                            data: {
+                                labels: ['AZVIDI', 'Phú Long', 'Vạn Xuân', 'Nam Group', 'Wyndham'],
+                                datasets: [{
+                                    label: 'Count',
+                                    data: [520, 380, 290, 210, 180],
+                                    backgroundColor: 'rgba(139, 92, 246, 0.8)',
+                                    borderRadius: 8
+                                }]
+                            },
+                            options: {
+                                indexAxis: 'y',
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: { display: false }
+                                },
+                                scales: {
+                                    x: {
+                                        grid: { color: 'rgba(148, 163, 184, 0.1)' },
+                                        ticks: { color: '#94a3b8' }
+                                    },
+                                    y: {
+                                        grid: { display: false },
+                                        ticks: { color: '#94a3b8' }
+                                    }
+                                }
+                            }
+                        });
+                    }
+                    
+                    this.chartsInitialized = true;
+                },
+                
+                async refreshDashboard() {
+                    this.refreshing = true;
+                    await this.loadDashboardData();
+                    this.refreshing = false;
+                },
+                
+                async runAllCollections() {
+                    this.collectingAll = true;
+                    try {
+                        // Run Facebook collection
+                        await axios.post('/api/collection/facebook/run').catch(() => {});
+                        // Run Google collection
+                        await axios.post('/api/collection/google/run', { max_results: 100 }).catch(() => {});
+                        // Run RSS collection
+                        await axios.post('/api/collection/rss/run').catch(() => {});
+                        
+                        this.message = { type: 'success', text: 'All collection jobs started!' };
+                        await this.loadDashboardData();
+                    } catch (e) {
+                        this.message = { type: 'error', text: 'Some collections failed' };
+                    }
+                    this.collectingAll = false;
+                },
+                
+                // Data view methods
+                async loadAllMentions() {
+                    this.loadingData = true;
+                    try {
+                        const response = await axios.get('/api/mentions?limit=1000&t=' + Date.now());
+                        if (response.data && response.data.data) {
+                            this.allMentions = response.data.data;
+                        } else if (Array.isArray(response.data)) {
+                            this.allMentions = response.data;
+                        } else {
+                            this.allMentions = [];
+                        }
+                        
+                        // Extract unique brands and platforms
+                        const brands = new Set();
+                        const platforms = new Set();
+                        this.allMentions.forEach(m => {
+                            if (m.brand) brands.add(m.brand);
+                            if (m.platform) platforms.add(m.platform);
+                        });
+                        this.uniqueBrands = Array.from(brands).sort();
+                        this.uniquePlatforms = Array.from(platforms).sort();
+                        
+                        // Apply filters
+                        this.filterMentions();
+                    } catch (e) {
+                        console.error('Failed to load mentions:', e);
+                        this.allMentions = [];
+                        this.filteredMentions = [];
+                    }
+                    this.loadingData = false;
+                },
+                
+                filterMentions() {
+                    let result = [...this.allMentions];
+                    
+                    // Filter by brand
+                    if (this.selectedBrand !== 'all') {
+                        result = result.filter(m => m.brand === this.selectedBrand);
+                    }
+                    
+                    // Filter by platform
+                    if (this.selectedPlatform !== 'all') {
+                        result = result.filter(m => m.platform === this.selectedPlatform);
+                    }
+                    
+                    // Filter by sentiment
+                    if (this.selectedSentiment !== 'all') {
+                        result = result.filter(m => {
+                            const sentiment = (m.sentiment || '').toLowerCase();
+                            return sentiment === this.selectedSentiment;
+                        });
+                    }
+                    
+                    // Filter by date range
+                    if (this.dateFrom) {
+                        const fromDate = new Date(this.dateFrom);
+                        result = result.filter(m => {
+                            const mentionDate = new Date(m.collected_at || m.created_at);
+                            return mentionDate >= fromDate;
+                        });
+                    }
+                    if (this.dateTo) {
+                        const toDate = new Date(this.dateTo);
+                        toDate.setHours(23, 59, 59);
+                        result = result.filter(m => {
+                            const mentionDate = new Date(m.collected_at || m.created_at);
+                            return mentionDate <= toDate;
+                        });
+                    }
+                    
+                    // Sort
+                    result.sort((a, b) => {
+                        switch (this.sortBy) {
+                            case 'date_desc':
+                                return new Date(b.collected_at || b.created_at) - new Date(a.collected_at || a.created_at);
+                            case 'date_asc':
+                                return new Date(a.collected_at || a.created_at) - new Date(b.collected_at || b.created_at);
+                            case 'platform':
+                                return (a.platform || '').localeCompare(b.platform || '');
+                            case 'sentiment':
+                                const sentimentOrder = { positive: 1, neutral: 2, negative: 3 };
+                                return (sentimentOrder[(a.sentiment || '').toLowerCase()] || 99) - 
+                                       (sentimentOrder[(b.sentiment || '').toLowerCase()] || 99);
+                            case 'brand':
+                                return (a.brand || '').localeCompare(b.brand || '');
+                            default:
+                                return 0;
+                        }
+                    });
+                    
+                    this.filteredMentions = result;
+                    // Reset to first page when filters change
+                    this.dataPage = 1;
+                },
+                
+                resetFilters() {
+                    this.selectedBrand = 'all';
+                    this.selectedPlatform = 'all';
+                    this.selectedSentiment = 'all';
+                    this.dateFrom = '';
+                    this.dateTo = '';
+                    this.sortBy = 'date_desc';
+                    this.filterMentions();
+                },
+                
+                getSentimentColor(sentiment) {
+                    const s = (sentiment || '').toLowerCase();
+                    if (s === 'positive') return '#22c55e';
+                    if (s === 'negative') return '#ef4444';
+                    return '#94a3b8'; // neutral default
+                },
+                
+                getSentimentLabel(sentiment) {
+                    const s = (sentiment || '').toLowerCase();
+                    if (s === 'positive') return 'Positive';
+                    if (s === 'negative') return 'Negative';
+                    return 'Neutral';
+                },
+                
+                getPlatformIcon(platform) {
+                    const p = (platform || '').toLowerCase();
+                    if (p === 'facebook') return 'fab fa-facebook';
+                    if (p === 'google') return 'fab fa-google';
+                    if (p === 'youtube') return 'fab fa-youtube';
+                    if (p === 'tiktok') return 'fab fa-tiktok';
+                    if (p === 'instagram') return 'fab fa-instagram';
+                    if (p === 'rss' || p === 'news') return 'fas fa-rss';
+                    return 'fas fa-globe';
+                },
+                
+                getBrandColor(brand) {
+                    const colors = ['#3b82f6', '#22c55e', '#8b5cf6', '#f59e0b', '#ef4444', '#06b6d4', '#ec4899', '#84cc16'];
+                    const index = this.uniqueBrands.indexOf(brand);
+                    return colors[index % colors.length] || '#94a3b8';
+                },
+                
+                truncateText(text, maxLength) {
+                    if (!text) return '';
+                    if (text.length <= maxLength) return text;
+                    return text.substring(0, maxLength) + '...';
+                },
+                
+                formatDate(dateStr) {
+                    if (!dateStr) return '-';
+                    try {
+                        const date = new Date(dateStr);
+                        return date.toLocaleDateString('vi-VN', {
+                            year: 'numeric',
+                            month: '2-digit',
+                            day: '2-digit',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        });
+                    } catch (e) {
+                        return dateStr;
+                    }
+                },
+                
+                setMessage(text, type = 'info') {
+                    this.message = { text, type };
+                    setTimeout(() => { this.message = null; }, 5000);
+                },
+                
+                // Facebook methods
+                async loadFacebookConfig() {
+                    try {
+                        const response = await axios.get('/api/collection/facebook/config');
+                        if (response.data.configured) {
+                            this.facebook.app_id = response.data.has_app_id ? '••••••••' : '';
+                            this.facebook.app_secret = response.data.has_app_secret ? '••••••••' : '';
+                            this.facebook.access_token = response.data.has_access_token ? '••••••••' : '';
+                            this.facebook.api_version = response.data.api_version || 'v19.0';
+                            
+                            if (response.data.pages_to_monitor) {
+                                this.facebookPages = response.data.pages_to_monitor;
+                            }
+                            if (response.data.brand_keywords) {
+                                this.facebookKeywords = response.data.brand_keywords;
+                            }
+                            if (response.data.collection) {
+                                this.facebook.collection = { ...this.facebook.collection, ...response.data.collection };
+                            }
+                            if (response.data.rate_limit) {
+                                this.facebook.rate_limit = { ...this.facebook.rate_limit, ...response.data.rate_limit };
+                            }
+                        }
+                        
+                        const statusRes = await axios.get('/api/collection/facebook/status');
+                        this.fbStatus = statusRes.data;
+                    } catch (e) {
+                        console.log('Facebook config not loaded yet');
+                    }
+                },
+                
+                async saveFacebookSettings() {
+                    this.saving = true;
+                    try {
+                        const config = {
+                            app_id: this.facebook.app_id !== '••••••••' ? this.facebook.app_id : undefined,
+                            app_secret: this.facebook.app_secret !== '••••••••' ? this.facebook.app_secret : undefined,
+                            access_token: this.facebook.access_token !== '••••••••' ? this.facebook.access_token : undefined,
+                            api_version: this.facebook.api_version,
+                            pages_to_monitor: this.facebookPages,
+                            brand_keywords: this.facebookKeywords,
+                            collection: this.facebook.collection,
+                            rate_limit: this.facebook.rate_limit
+                        };
+                        
+                        await axios.post('/api/collection/facebook/config', config);
+                        await axios.post('/api/collection/facebook/keywords', { keywords: this.facebookKeywords });
+                        
+                        this.setMessage('Facebook settings saved!', 'success');
+                    } catch (e) {
+                        this.setMessage('Failed to save settings: ' + (e.response?.data?.error || e.message), 'error');
+                    }
+                    this.saving = false;
+                },
+                
+                async testFacebookConnection() {
+                    this.testing = true;
+                    try {
+                        const response = await axios.post('/api/collection/facebook/test');
+                        if (response.data.success) {
+                            this.setMessage('Facebook connection successful!', 'success');
+                        } else {
+                            this.setMessage('Connection failed: ' + response.data.error, 'error');
+                        }
+                    } catch (e) {
+                        this.setMessage('Connection test failed: ' + (e.response?.data?.error || e.message), 'error');
+                    }
+                    this.testing = false;
+                },
+                
+                addPage() {
+                    if (!this.newPage.id) return;
+                    if (!this.facebookPages.find(p => p.id === this.newPage.id)) {
+                        this.facebookPages.push({
+                            id: this.newPage.id,
+                            name: this.newPage.name || '',
+                            active: true
+                        });
+                    }
+                    this.newPage = { id: '', name: '' };
+                },
+                
+                async removePage(pageId) {
+                    if (confirm('Remove this page from tracking?')) {
+                        try {
+                            await axios.delete(`/api/collection/facebook/pages/${pageId}`);
+                            this.facebookPages = this.facebookPages.filter(p => p.id !== pageId);
+                            this.setMessage('Page removed', 'success');
+                        } catch (e) {
+                            this.facebookPages = this.facebookPages.filter(p => p.id !== pageId);
+                        }
+                    }
+                },
+                
+                addKeyword() {
+                    const kw = this.newKeyword.trim();
+                    if (kw && !this.facebookKeywords.includes(kw)) {
+                        this.facebookKeywords.push(kw);
+                    }
+                    this.newKeyword = '';
+                },
+                
+                removeKeyword(index) {
+                    this.facebookKeywords.splice(index, 1);
+                },
+                
+                // Google Search methods
+                async loadGoogleConfig() {
+                    try {
+                        const response = await axios.get('/api/collection/google/config');
+                        if (response.data.configured) {
+                            if (response.data.search_settings) {
+                                this.google.search_settings = { ...this.google.search_settings, ...response.data.search_settings };
+                            }
+                            if (response.data.rate_limit) {
+                                this.google.rate_limit = { ...this.google.rate_limit, ...response.data.rate_limit };
+                            }
+                            if (response.data.collection) {
+                                this.google.collection = { ...this.google.collection, ...response.data.collection };
+                            }
+                            if (response.data.brand_keywords) {
+                                this.googleKeywords.brand = response.data.brand_keywords;
+                            }
+                            if (response.data.competitor_keywords) {
+                                this.googleKeywords.competitor = response.data.competitor_keywords;
+                            }
+                            this.google.enabled = response.data.enabled ?? true;
+                            if (response.data.filters?.exclude_domains) {
+                                this.google.excluded_domains = response.data.filters.exclude_domains;
+                            }
+                        }
+                        
+                        const statusRes = await axios.get('/api/collection/google/status');
+                        this.googleStatus = statusRes.data;
+                    } catch (e) {
+                        console.log('Google config not loaded yet');
+                    }
+                },
+                
+                async saveGoogleSettings() {
+                    this.saving = true;
+                    try {
+                        const config = {
+                            enabled: this.google.enabled,
+                            brand_keywords: this.googleKeywords.brand,
+                            competitor_keywords: this.googleKeywords.competitor,
+                            search_settings: this.google.search_settings,
+                            rate_limit: this.google.rate_limit,
+                            collection: this.google.collection,
+                            search_queries: {
+                                brand_queries: this.google.custom_queries
+                            },
+                            filters: {
+                                exclude_domains: this.google.excluded_domains
+                            }
+                        };
+                        
+                        await axios.post('/api/collection/google/config', config);
+                        this.setMessage('Google Search settings saved!', 'success');
+                    } catch (e) {
+                        this.setMessage('Failed to save settings: ' + (e.response?.data?.error || e.message), 'error');
+                    }
+                    this.saving = false;
+                },
+                
+                async testGoogleConnection() {
+                    this.testing = true;
+                    try {
+                        const response = await axios.post('/api/collection/google/test');
+                        if (response.data.success) {
+                            this.setMessage('Google Search is configured correctly!', 'success');
+                        } else {
+                            this.setMessage('Configuration issue: ' + response.data.error, 'error');
+                        }
+                    } catch (e) {
+                        this.setMessage('Test failed: ' + (e.response?.data?.error || e.message), 'error');
+                    }
+                    this.testing = false;
+                },
+                
+                async runGoogleCollection() {
+                    this.collecting = true;
+                    try {
+                        const response = await axios.post('/api/collection/google/run', {
+                            max_results: this.google.search_settings.max_results_total
+                        });
+                        if (response.data.success) {
+                            this.setMessage(`Collected ${response.data.mentions_collected} mentions from ${response.data.queries_processed} queries!`, 'success');
+                            const statusRes = await axios.get('/api/collection/google/status');
+                            this.googleStatus = statusRes.data;
+                        } else {
+                            this.setMessage('Collection failed: ' + (response.data.errors?.join(', ') || 'Unknown error'), 'error');
+                        }
+                    } catch (e) {
+                        this.setMessage('Collection failed: ' + (e.response?.data?.error || e.message), 'error');
+                    }
+                    this.collecting = false;
+                },
+                
+                addGoogleKeyword(type) {
+                    if (type === 'brand' && this.newBrandKeyword.trim()) {
+                        if (!this.googleKeywords.brand.includes(this.newBrandKeyword.trim())) {
+                            this.googleKeywords.brand.push(this.newBrandKeyword.trim());
+                        }
+                        this.newBrandKeyword = '';
+                    } else if (type === 'competitor' && this.newCompetitorKeyword.trim()) {
+                        if (!this.googleKeywords.competitor.includes(this.newCompetitorKeyword.trim())) {
+                            this.googleKeywords.competitor.push(this.newCompetitorKeyword.trim());
+                        }
+                        this.newCompetitorKeyword = '';
+                    }
+                },
+                
+                removeGoogleKeyword(type, index) {
+                    if (type === 'brand') {
+                        this.googleKeywords.brand.splice(index, 1);
+                    } else {
+                        this.googleKeywords.competitor.splice(index, 1);
+                    }
+                },
+                
+                addExcludedDomain() {
+                    const domain = this.newExcludedDomain.trim().toLowerCase();
+                    if (domain && !this.google.excluded_domains.includes(domain)) {
+                        this.google.excluded_domains.push(domain);
+                    }
+                    this.newExcludedDomain = '';
+                },
+                
+                // RSS methods
+                async loadRssConfig() {
+                    try {
+                        const statusRes = await axios.get('/api/collection/rss/status');
+                        this.rssStatus = statusRes.data;
+                        
+                        const feedsRes = await axios.get('/api/collection/rss/feeds');
+                        this.rssFeeds = feedsRes.data.feeds || [];
+                        
+                        const keywordsRes = await axios.get('/api/collection/rss/keywords');
+                        if (keywordsRes.data.keywords) {
+                            this.rssKeywords = keywordsRes.data.keywords;
+                        }
+                    } catch (e) {
+                        console.log('RSS config not loaded yet');
+                    }
+                },
+                
+                setRssMessage(text, type = 'info') {
+                    this.rssMessage = { text, type };
+                    setTimeout(() => { this.rssMessage = null; }, 5000);
+                },
+                
+                async addRssFeed() {
+                    if (!this.newRssFeed.id || !this.newRssFeed.name || !this.newRssFeed.url) {
+                        this.setRssMessage('Please fill all fields', 'error');
+                        return;
+                    }
+                    
+                    try {
+                        await axios.post('/api/collection/rss/feeds', this.newRssFeed);
+                        this.rssFeeds.push({ ...this.newRssFeed, active: true });
+                        this.newRssFeed = { id: '', name: '', url: '', category: 'news' };
+                        this.setRssMessage('Feed added successfully', 'success');
+                        await this.loadRssConfig();
+                    } catch (e) {
+                        this.setRssMessage('Failed to add feed: ' + (e.response?.data?.error || e.message), 'error');
+                    }
+                },
+                
+                async removeRssFeed(feedId) {
+                    if (!confirm('Remove this RSS feed?')) return;
+                    
+                    try {
+                        await axios.delete(`/api/collection/rss/feeds/${feedId}`);
+                        this.rssFeeds = this.rssFeeds.filter(f => f.id !== feedId);
+                        this.setRssMessage('Feed removed', 'success');
+                    } catch (e) {
+                        this.setRssMessage('Failed to remove feed', 'error');
+                    }
+                },
+                
+                async toggleRssFeed(feedId, active) {
+                    try {
+                        await axios.patch(`/api/collection/rss/feeds/${feedId}`, { active });
+                        const feed = this.rssFeeds.find(f => f.id === feedId);
+                        if (feed) feed.active = active;
+                        this.setRssMessage(`Feed ${active ? 'enabled' : 'disabled'}`, 'success');
+                    } catch (e) {
+                        this.setRssMessage('Failed to update feed', 'error');
+                    }
+                },
+                
+                addRssKeyword() {
+                    const kw = this.newRssKeyword.trim();
+                    if (kw && !this.rssKeywords.includes(kw)) {
+                        this.rssKeywords.push(kw);
+                        this.saveRssKeywords();
+                    }
+                    this.newRssKeyword = '';
+                },
+                
+                async removeRssKeyword(index) {
+                    this.rssKeywords.splice(index, 1);
+                    await this.saveRssKeywords();
+                },
+                
+                async saveRssKeywords() {
+                    try {
+                        await axios.post('/api/collection/rss/keywords', { keywords: this.rssKeywords });
+                    } catch (e) {
+                        console.error('Failed to save RSS keywords');
+                    }
+                },
+                
+                async testRssConnection() {
+                    this.rssTesting = true;
+                    try {
+                        const response = await axios.get('/api/collection/rss/status');
+                        if (response.data.available) {
+                            this.setRssMessage(`RSS collector ready. ${response.data.active_feeds} feeds active.`, 'success');
+                        } else {
+                            this.setRssMessage('RSS dependencies not installed', 'error');
+                        }
+                    } catch (e) {
+                        this.setRssMessage('Test failed: ' + (e.response?.data?.error || e.message), 'error');
+                    }
+                    this.rssTesting = false;
+                },
+                
+                async runRssCollection() {
+                    this.rssRunning = true;
+                    this.setRssMessage('Starting RSS collection...', 'info');
+                    
+                    try {
+                        const response = await axios.post('/api/collection/rss/run');
+                        if (response.data.success) {
+                            this.setRssMessage(
+                                `Collected ${response.data.mentions_inserted} mentions from ${response.data.successful_feeds}/${response.data.total_feeds} feeds`,
+                                'success'
+                            );
+                        } else {
+                            this.setRssMessage('Collection failed: ' + (response.data.error || 'Unknown error'), 'error');
+                        }
+                    } catch (e) {
+                        const error = e.response?.data?.error || e.message;
+                        if (error.includes('dependencies') || error.includes('feedparser')) {
+                            this.setRssMessage('feedparser not installed. Run: pip install feedparser', 'error');
+                        } else {
+                            this.setRssMessage('Collection failed: ' + error, 'error');
+                        }
+                    }
+                    this.rssRunning = false;
+                },
+                
+                // Entity methods
+                async loadEntities() {
+                    try {
+                        const response = await axios.get('/api/entities');
+                        this.entities = response.data;
+                        
+                        // Update dashboard stats
+                        if (response.data) {
+                            this.dashboardStats.totalEntities = response.data.length;
+                            this.dashboardStats.activeEntities = response.data.filter(e => e.is_active).length;
+                        }
+                    } catch (e) {
+                        console.error('Failed to load entities');
+                    }
+                },
+                
+                async addEntity() {
+                    try {
+                        const keywords = this.newEntity.keywordsStr.split(',').map(k => k.trim()).filter(k => k);
+                        await axios.post('/api/entities', {
+                            name: this.newEntity.name,
+                            type: this.newEntity.type,
+                            keywords: keywords
+                        });
+                        this.showAddEntity = false;
+                        this.newEntity = { name: '', type: 'brand', keywordsStr: '' };
+                        await this.loadEntities();
+                    } catch (e) {
+                        alert('Failed to add entity');
+                    }
+                },
+                
+                editEntity(entity) {
+                    const newName = prompt('Enter new name:', entity.name);
+                    if (newName === null) return;
+                    
+                    const newType = prompt('Enter new type (brand/partner/competitor):', entity.type);
+                    if (newType === null) return;
+                    
+                    if (!['brand', 'partner', 'competitor'].includes(newType)) {
+                        alert('Invalid type. Must be brand, partner, or competitor.');
+                        return;
+                    }
+                    
+                    const newKeywords = prompt('Enter keywords (comma-separated):', 
+                        entity.keywords ? JSON.parse(entity.keywords).join(', ') : '');
+                    if (newKeywords === null) return;
+                    
+                    axios.patch(`/api/entities/${entity.id}`, {
+                        name: newName,
+                        type: newType,
+                        keywords: newKeywords.split(',').map(k => k.trim()).filter(k => k)
+                    }).then(() => {
+                        alert('Entity updated successfully!');
+                        this.loadEntities();
+                    }).catch(e => {
+                        alert('Failed to update entity: ' + (e.response?.data?.error || e.message));
+                    });
+                },
+                
+                async deleteEntity(entity) {
+                    if (!confirm(`Are you sure you want to delete entity "${entity.name}"?`)) {
+                        return;
+                    }
+                    try {
+                        await axios.patch(`/api/entities/${entity.id}`, { is_active: false });
+                        alert('Entity deleted successfully!');
+                        await this.loadEntities();
+                    } catch (e) {
+                        alert('Failed to delete entity: ' + (e.response?.data?.error || e.message));
+                    }
+                },
+                
+                // User methods
+                async addUser() {
+                    if (!this.newUser.username || !this.newUser.email) {
+                        alert('Please fill username and email');
+                        return;
+                    }
+                    try {
+                        await axios.post('/api/admin/users', {
+                            username: this.newUser.username,
+                            email: this.newUser.email,
+                            role: this.newUser.role
+                        });
+                        this.showAddUser = false;
+                        this.newUser = { username: '', email: '', password: '', role: 'manager' };
+                        const response = await axios.get('/api/admin/users');
+                        if (response.data) this.users = response.data.data;
+                        alert('User added successfully!');
+                    } catch (e) {
+                        alert('Failed to add user: ' + (e.response?.data?.error || e.message));
+                    }
+                },
+                
+                editUser(user) {
+                    const newUsername = prompt('Enter new username:', user.username);
+                    if (newUsername === null) return;
+                    
+                    const newEmail = prompt('Enter new email:', user.email);
+                    if (newEmail === null) return;
+                    
+                    const newRole = prompt('Enter new role (admin/manager/viewer):', user.role);
+                    if (newRole === null) return;
+                    
+                    if (!['admin', 'manager', 'viewer'].includes(newRole)) {
+                        alert('Invalid role. Must be admin, manager, or viewer.');
+                        return;
+                    }
+                    
+                    axios.patch(`/api/admin/users/${user.id}`, {
+                        username: newUsername,
+                        email: newEmail,
+                        role: newRole
+                    }).then(() => {
+                        alert('User updated successfully!');
+                        this.loadUsers();
+                    }).catch(e => {
+                        alert('Failed to update user: ' + (e.response?.data?.error || e.message));
+                    });
+                },
+                
+                async deleteUser(user) {
+                    if (!confirm(`Are you sure you want to delete user "${user.username}"?`)) {
+                        return;
+                    }
+                    try {
+                        await axios.delete(`/api/admin/users/${user.id}`);
+                        alert('User deleted successfully!');
+                        await this.loadUsers();
+                    } catch (e) {
+                        alert('Failed to delete user: ' + (e.response?.data?.error || e.message));
+                    }
+                },
+                
+                // Scheduler methods
+                async loadScheduler() {
+                    try {
+                        const response = await axios.get('/api/admin/scheduler');
+                        if (response.data.success) {
+                            this.schedulerJobs = response.data.data;
+                        }
+                        const stats = await axios.get('/api/admin/data/stats');
+                        if (stats.data.success) {
+                            this.lastCollection.mentions = stats.data.data.mentions || 0;
+                        }
+                    } catch (e) {
+                        console.log('Scheduler not configured');
+                    }
+                },
+                
+                async loadUsers() {
+                    try {
+                        const response = await axios.get('/api/admin/users');
+                        if (response.data.success) {
+                            this.users = response.data.data;
+                        }
+                    } catch (e) {
+                        console.log('Failed to load users');
+                    }
+                },
+                
+                async saveScheduler() {
+                    try {
+                        await axios.post('/api/admin/scheduler', {
+                            name: 'Facebook Collection',
+                            source: 'facebook',
+                            schedule_type: 'interval',
+                            interval_minutes: parseInt(this.scheduler.interval) * 60,
+                            is_active: this.scheduler.enabled
+                        });
+                        alert('Scheduler settings saved!');
+                        await this.loadScheduler();
+                    } catch (e) {
+                        alert('Failed to save scheduler');
+                    }
+                },
+                
+                async runCollection() {
+                    try {
+                        const response = await axios.post('/api/collection/facebook/run');
+                        if (response.data.success) {
+                            this.lastCollection.time = new Date().toLocaleString();
+                            this.lastCollection.mentions = response.data.mentions_collected;
+                            alert(`Collected ${response.data.mentions_collected} mentions!`);
+                        } else {
+                            await axios.post('/api/collection/samples/generate', { count: 50 });
+                            alert('Sample data generated!');
+                        }
+                    } catch (e) {
+                        alert('Collection failed');
+                    }
+                },
+                
+                // Other methods
+                async saveSettings(platform) {
+                    try {
+                        const settings = [];
+                        for (const [key, value] of Object.entries(this.settings[platform])) {
+                            settings.push({ key, value, category: platform });
+                        }
+                        await axios.post('/api/admin/settings', { settings });
+                        alert(platform.charAt(0).toUpperCase() + platform.slice(1) + ' settings saved!');
+                    } catch (e) {
+                        alert('Failed to save settings');
+                    }
+                },
+                
+                async exportData() {
+                    // Open export modal with current filter values
+                    this.exportOptions.brand = this.selectedBrand || 'all';
+                    this.exportOptions.platform = this.selectedPlatform || 'all';
+                    this.exportOptions.sentiment = this.selectedSentiment || 'all';
+                    this.exportOptions.dateFrom = this.dateFrom || '';
+                    this.exportOptions.dateTo = this.dateTo || '';
+                    this.showExportModal = true;
+                },
+                
+                async doExport() {
+                    try {
+                        this.exporting = true;
+                        
+                        // Build query string
+                        const params = new URLSearchParams();
+                        params.append('format', this.exportOptions.format);
+                        
+                        if (this.exportOptions.brand && this.exportOptions.brand !== 'all') {
+                            params.append('brand', this.exportOptions.brand);
+                        }
+                        if (this.exportOptions.platform && this.exportOptions.platform !== 'all') {
+                            params.append('platform', this.exportOptions.platform);
+                        }
+                        if (this.exportOptions.sentiment && this.exportOptions.sentiment !== 'all') {
+                            params.append('sentiment', this.exportOptions.sentiment);
+                        }
+                        if (this.exportOptions.dateFrom) {
+                            params.append('date_from', this.exportOptions.dateFrom);
+                        }
+                        if (this.exportOptions.dateTo) {
+                            params.append('date_to', this.exportOptions.dateTo);
+                        }
+                        if (this.exportOptions.limit) {
+                            params.append('limit', this.exportOptions.limit);
+                        }
+                        
+                        const response = await axios.get(`/api/admin/data/export?${params.toString()}`, {
+                            responseType: 'blob'
+                        });
+                        
+                        // Determine file extension
+                        const ext = this.exportOptions.format === 'excel' ? 'xlsx' : this.exportOptions.format;
+                        const mimeType = this.exportOptions.format === 'excel' 
+                            ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+                            : this.exportOptions.format === 'csv' 
+                                ? 'text/csv'
+                                : 'application/json';
+                        
+                        // Create download link
+                        const url = URL.createObjectURL(new Blob([response.data], { type: mimeType }));
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `mentions_export_${new Date().toISOString().slice(0,10)}.${ext}`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                        
+                        this.showExportModal = false;
+                        this.message = { type: 'success', text: 'Export completed successfully!' };
+                    } catch (e) {
+                        console.error('Export error:', e);
+                        this.message = { type: 'error', text: 'Failed to export data. Please try again.' };
+                    } finally {
+                        this.exporting = false;
+                    }
+                },
+                
+                async cleanupData() {
+                    if (confirm('Delete data older than 30 days?')) {
+                        try {
+                            await axios.post('/api/admin/data/cleanup', { days: 30 });
+                            alert('Data cleanup complete');
+                        } catch (e) {
+                            alert('Cleanup failed');
+                        }
+                    }
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

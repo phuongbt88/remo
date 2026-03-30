@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard - AZVIDI Social Listening</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card {
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .health-excellent { background: linear-gradient(135deg, #10b981 0%, #34d399 100%); }
+        .health-good { background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%); }
+        .health-fair { background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%); }
+        .health-poor { background: linear-gradient(135deg, #ef4444 0%, #f87171 100%); }
+        .health-critical { background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%); }
+        .anomaly-critical { border-left: 4px solid #ef4444; }
+        .anomaly-high { border-left: 4px solid #f97316; }
+        .anomaly-medium { border-left: 4px solid #eab308; }
+        .tab-active {
+            background: #3b82f6;
+            color: white;
+        }
+        .loading-spinner {
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-bold">Analytics Dashboard</h1>
+                    <p class="text-purple-200 text-sm">Enhanced Competitor Analysis & Brand Health</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <nav class="flex items-center gap-2">
+                        <a href="index.html" class="px-3 py-2 rounded-lg hover:bg-white/20 transition">Dashboard</a>
+                        <a href="analytics.html" class="px-3 py-2 rounded-lg bg-white/20">Analytics</a>
+                    </nav>
+                    <div class="flex items-center gap-2">
+                        <select id="timeRange" class="bg-white/20 text-white rounded-lg px-3 py-2 text-sm border-0 outline-none">
+                            <option value="7">7 ngày</option>
+                            <option value="14">14 ngày</option>
+                            <option value="30">30 ngày</option>
+                        </select>
+                        <button onclick="refreshAllData()" class="bg-white/20 hover:bg-white/30 rounded-lg px-4 py-2 flex items-center gap-2 transition">
+                            <svg id="refreshIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                            Refresh
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <div class="max-w-7xl mx-auto px-4 py-4">
+        <div class="flex flex-wrap gap-2 mb-6">
+            <button onclick="switchTab('competitors')" id="tab-competitors" class="tab-btn tab-active px-4 py-2 rounded-lg font-medium transition">
+                📊 Competitor Analysis
+            </button>
+            <button onclick="switchTab('sentiment')" id="tab-sentiment" class="tab-btn px-4 py-2 rounded-lg font-medium bg-gray-200 hover:bg-gray-300 transition">
+                😊 Sentiment Trends
+            </button>
+            <button onclick="switchTab('health')" id="tab-health" class="tab-btn px-4 py-2 rounded-lg font-medium bg-gray-200 hover:bg-gray-300 transition">
+                ❤️ Brand Health
+            </button>
+            <button onclick="switchTab('reports')" id="tab-reports" class="tab-btn px-4 py-2 rounded-lg font-medium bg-gray-200 hover:bg-gray-300 transition">
+                📄 Reports & Exports
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 pb-8">
+        <!-- Competitor Analysis Tab -->
+        <div id="content-competitors" class="tab-content">
+            <!-- Multi-metric Comparison -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <div class="card bg-white rounded-xl shadow p-6">
+                    <h2 class="text-lg font-semibold text-gray-800 mb-4">Share of Voice</h2>
+                    <canvas id="shareOfVoiceChart" height="200"></canvas>
+                </div>
+                <div class="card bg-white rounded-xl shadow p-6">
+                    <h2 class="text-lg font-semibold text-gray-800 mb-4">Sentiment Comparison</h2>
+                    <canvas id="sentimentComparisonChart" height="200"></canvas>
+                </div>
+            </div>
+
+            <!-- Competitor Table -->
+            <div class="card bg-white rounded-xl shadow p-6 mb-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-semibold text-gray-800">Competitor Metrics</h2>
+                    <button onclick="exportCompetitorData()" class="px-3 py-2 bg-blue-500 text-white rounded-lg text-sm hover:bg-blue-600 transition">
+                        Export Data
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="text-left text-gray-500 text-sm border-b">
+                                <th class="pb-3 font-medium">Entity</th>
+                                <th class="pb-3 font-medium">Type</th>
+                                <th class="pb-3 font-medium text-right">Mentions</th>
+                                <th class="pb-3 font-medium text-right">Sentiment</th>
+                                <th class="pb-3 font-medium text-right">Engagement</th>
+                                <th class="pb-3 font-medium text-right">Growth %</th>
+                                <th class="pb-3 font-medium text-right">Velocity</th>
+                            </tr>
+                        </thead>
+                        <tbody id="competitorTable">
+                            <tr><td colspan="7" class="text-center py-8 text-gray-400">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Head-to-Head Comparison -->
+            <div class="card bg-white rounded-xl shadow p-6">
+                <h2 class="text-lg font-semibold text-gray-800 mb-4">Head-to-Head Comparison</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <div>
+                        <label class="block text-sm text-gray-600 mb-1">Entity 1</label>
+                        <select id="entity1" class="w-full border rounded-lg px-3 py-2">
+                            <option value="">Select...</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end justify-center">
+                        <span class="text-2xl">⚡</span>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-600 mb-1">Entity 2</label>
+                        <select id="entity2" class="w-full border rounded-lg px-3 py-2">
+                            <option value="">Select...</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="runHeadToHead()" class="w-full bg-purple-500 text-white rounded-lg py-2 hover:bg-purple-600 transition">Compare</button>
+                <div id="headToHeadResult" class="mt-4 hidden">
+                    <!-- Results will be displayed here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Sentiment Trends Tab -->
+        <div id="content-sentiment" class="tab-content hidden">
+            <!-- Filters -->
+            <div class="card bg-white rounded-xl shadow p-4 mb-6">
+                <div class="flex flex-wrap gap-4 items-end">
+                    <div>
+                        <label class="block text-sm text-gray-600 mb-1">Brand</label>
+                        <select id="sentimentEntity" class="border rounded-lg px-3 py-2">
+                            <option value="">All Brands</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-600 mb-1">Granularity</label>
+                        <select id="sentimentGranularity" class="border rounded-lg px-3 py-2">
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                        </select>
+                    </div>
+                    <button onclick="loadSentimentTrends()" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">Apply</button>
+                </div>
+            </div>
+
+            <!-- Sentiment Trend Chart -->
+            <div class="card bg-white rounded-xl shadow p-6 mb-6">
+                <h2 class="text-lg font-semibold text-gray-800 mb-4">Sentiment Over Time</h2>
+                <canvas id="sentimentTrendChart" height="100"></canvas>
+            </div>
+
+            <!-- Sentiment Anomalies -->
+            <div class="card bg-white rounded-xl shadow p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-semibold text-gray-800">Sentiment Anomalies</h2>
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm text-gray-500">Threshold:</span>
+                        <input type="number" id="anomalyThreshold" value="2.0" step="0.5" min="1" max="5" class="w-20 border rounded-lg px-2 py-1 text-sm">
+                        <button onclick="detectAnomalies()" class="px-3 py-1 bg-orange-500 text-white rounded-lg text-sm hover:bg-orange-600 transition">Detect</button>
+                    </div>
+                </div>
+                <div id="anomaliesList" class="space-y-3">
+                    <div class="text-center py-8 text-gray-400">Click "Detect" to find anomalies</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Brand Health Tab -->
+        <div id="content-health" class="tab-content hidden">
+            <!-- Health Score Overview -->
+            <div class="card bg-white rounded-xl shadow p-6 mb-6">
+                <h2 class="text-lg font-semibold text-gray-800 mb-4">Brand Health Scores</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="healthCards">
+                    <div class="col-span-full text-center py-8 text-gray-400">Loading...</div>
+                </div>
+            </div>
+
+            <!-- Selected Brand Detail -->
+            <div id="selectedBrandDetail" class="card bg-white rounded-xl shadow p-6 mb-6 hidden">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-semibold text-gray-800" id="selectedBrandName">Brand Details</h2>
+                    <button onclick="closeBrandDetail()" class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6" id="healthComponents">
+                    <!-- Components will be displayed here -->
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4" id="healthAlerts">
+                    <!-- Alerts will be displayed here -->
+                </div>
+            </div>
+
+            <!-- Health Score Trend -->
+            <div class="card bg-white rounded-xl shadow p-6">
+                <h2 class="text-lg font-semibold text-gray-800 mb-4">Health Score Trend</h2>
+                <div class="flex items-center gap-4 mb-4">
+                    <select id="healthEntity" class="border rounded-lg px-3 py-2">
+                        <option value="">Select Brand</option>
+                    </select>
+                    <button onclick="loadHealthHistory()" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">Load History</button>
+                </div>
+                <canvas id="healthTrendChart" height="100"></canvas>
+            </div>
+        </div>
+
+        <!-- Reports & Exports Tab -->
+        <div id="content-reports" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <!-- Quick Export -->
+                <div class="card bg-white rounded-xl shadow p-6">
+                    <h2 class="text-lg font-semibold text-gray-800 mb-4">Quick Export</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm text-gray-600 mb-1">Report Type</label>
+                            <select id="exportType" class="w-full border rounded-lg px-3 py-2">
+                                <option value="overview">Overview Report</option>
+                                <option value="competitor">Competitor Analysis</option>
+                                <option value="sentiment">Sentiment Analysis</option>
+                                <option value="health">Brand Health</option>
+                                <option value="full">Full Report (Excel)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-600 mb-1">Period (days)</label>
+                            <input type="number" id="exportDays" value="7" min="1" max="90" class="w-full border rounded-lg px-3 py-2">
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="exportPDF()" class="flex-1 px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition">
+                                📄 Export PDF
+                            </button>
+                            <button onclick="exportExcel()" class="flex-1 px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition">
+                                📊 Export Excel
+                            </button>
+                            <button onclick="exportCSV()" class="flex-1 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">
+                                📝 Export CSV
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scheduled Reports -->
+                <div class="card bg-white rounded-xl shadow p-6">
+                    <h2 class="text-lg font-semibold text-gray-800 mb-4">Scheduled Reports</h2>
+                    <div id="scheduledReportsList" class="space-y-3 mb-4">
+                        <div class="text-center py-4 text-gray-400">No scheduled reports</div>
+                    </div>
+                    <button onclick="showCreateReportModal()" class="w-full px-4 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition">
+                        + Create Scheduled Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Report History -->
+            <div class="card bg-white rounded-xl shadow p-6">
+                <h2 class="text-lg font-semibold text-gray-800 mb-4">Report History</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="text-left text-gray-500 text-sm border-b">
+                                <th class="pb-3 font-medium">Date</th>
+                                <th class="pb-3 font-medium">Report</th>
+                                <th class="pb-3 font-medium">Type</th>
+                                <th class="pb-3 font-medium">Status</th>
+                                <th class="pb-3 font-medium">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportHistoryTable">
+                            <tr><td colspan="5" class="text-center py-8 text-gray-400">No report history</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Email Configuration -->
+            <div class="card bg-white rounded-xl shadow p-6 mt-6">
+                <h2 class="text-lg font-semibold text-gray-800 mb-4">Email Configuration</h2>
+                <div id="emailConfigStatus" class="mb-4">
+                    <span class="text-gray-400">Checking configuration...</span>
+                </div>
+                <button onclick="showEmailConfigModal()" class="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition">
+                    Configure Email
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Create Report Modal -->
+    <div id="createReportModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-xl p-6 w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold">Create Scheduled Report</h3>
+                <button onclick="closeModal('createReportModal')" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <form onsubmit="createScheduledReport(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">Report Name</label>
+                    <input type="text" id="reportName" required class="w-full border rounded-lg px-3 py-2" placeholder="Weekly Competitor Report">
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">Report Type</label>
+                    <select id="reportType" class="w-full border rounded-lg px-3 py-2">
+                        <option value="overview">Overview</option>
+                        <option value="competitor">Competitor Analysis</option>
+                        <option value="sentiment">Sentiment Analysis</option>
+                        <option value="health">Brand Health</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">Schedule</label>
+                    <select id="scheduleType" class="w-full border rounded-lg px-3 py-2">
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly">Monthly</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">Time (Hour)</label>
+                    <input type="number" id="scheduleHour" value="8" min="0" max="23" class="w-full border rounded-lg px-3 py-2">
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">Email Recipients (comma-separated)</label>
+                    <input type="text" id="reportEmails" class="w-full border rounded-lg px-3 py-2" placeholder="admin@example.com">
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeModal('createReportModal')" class="flex-1 px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition">Cancel</button>
+                    <button type="submit" class="flex-1 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Email Config Modal -->
+    <div id="emailConfigModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-xl p-6 w-full max-w-lg mx-4">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold">Email Configuration</h3>
+                <button onclick="closeModal('emailConfigModal')" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <form onsubmit="saveEmailConfig(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">Config Name</label>
+                    <input type="text" id="emailName" required class="w-full border rounded-lg px-3 py-2" value="Production SMTP">
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">SMTP Host</label>
+                    <input type="text" id="emailHost" required class="w-full border rounded-lg px-3 py-2" placeholder="smtp.gmail.com">
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">SMTP Port</label>
+                    <input type="number" id="emailPort" value="587" class="w-full border rounded-lg px-3 py-2">
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">SMTP Username</label>
+                    <input type="text" id="emailUser" class="w-full border rounded-lg px-3 py-2" placeholder="user@gmail.com">
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">SMTP Password</label>
+                    <input type="password" id="emailPassword" class="w-full border rounded-lg px-3 py-2" placeholder="app_password">
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">From Email</label>
+                    <input type="email" id="emailFrom" required class="w-full border rounded-lg px-3 py-2" placeholder="reports@yourdomain.com">
+                </div>
+                <div class="flex items-center gap-2">
+                    <input type="checkbox" id="emailTLS" checked class="rounded">
+                    <label class="text-sm text-gray-600">Use TLS</label>
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeModal('emailConfigModal')" class="flex-1 px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition">Cancel</button>
+                    <button type="submit" class="flex-1 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-gray-800 text-white px-4 py-3 rounded-lg shadow-lg hidden">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script>
+        const API_BASE = '/api';
+        let charts = {};
+        let currentTab = 'competitors';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initCharts();
+            loadEntities();
+            refreshAllData();
+            loadScheduledReports();
+            loadReportHistory();
+            checkEmailConfig();
+        });
+
+        function initCharts() {
+            // Share of Voice Chart
+            const sovCtx = document.getElementById('shareOfVoiceChart').getContext('2d');
+            charts.shareOfVoice = new Chart(sovCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        data: [],
+                        backgroundColor: [
+                            '#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6',
+                            '#ec4899', '#06b6d4', '#84cc16', '#f97316', '#6366f1'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'right' }
+                    }
+                }
+            });
+
+            // Sentiment Comparison Chart
+            const sentCtx = document.getElementById('sentimentComparisonChart').getContext('2d');
+            charts.sentimentComparison = new Chart(sentCtx, {
+                type: 'bar',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Average Sentiment',
+                        data: [],
+                        backgroundColor: '#3b82f6'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true, max: 1 }
+                    }
+                }
+            });
+
+            // Sentiment Trend Chart
+            const trendCtx = document.getElementById('sentimentTrendChart').getContext('2d');
+            charts.sentimentTrend = new Chart(trendCtx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: []
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'top' }
+                    },
+                    scales: {
+                        y: { beginAtZero: false }
+                    }
+                }
+            });
+
+            // Health Trend Chart
+            const healthCtx = document.getElementById('healthTrendChart').getContext('2d');
+            charts.healthTrend = new Chart(healthCtx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Health Score',
+                        data: [],
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true, max: 100 }
+                    }
+                }
+            });
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active', 'text-white');
+                btn.classList.add('bg-gray-200');
+            });
+            document.getElementById(`tab-${tab}`).classList.add('tab-active');
+            document.getElementById(`tab-${tab}`).classList.remove('bg-gray-200');
+            
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            document.getElementById(`content-${tab}`).classList.remove('hidden');
+        }
+
+        async function refreshAllData() {
+            const days = document.getElementById('timeRange').value;
+            
+            // Show loading
+            document.getElementById('refreshIcon').classList.add('loading-spinner');
+            
+            try {
+                await Promise.all([
+                    loadCompetitorComparator(),
+                    loadBrandHealth(),
+                    loadEmailConfig()
+                ]);
+            } catch (error) {
+                console.error('Error refreshing data:', error);
+                showToast('Error loading data', 'error');
+            }
+            
+            document.getElementById('refreshIcon').classList.remove('loading-spinner');
+        }
+
+        async function loadEntities() {
+            try {
+                const response = await fetch(`${API_BASE}/entities`);
+                const entities = await response.json();
+                
+                const entity1Select = document.getElementById('entity1');
+                const entity2Select = document.getElementById('entity2');
+                const sentimentSelect = document.getElementById('sentimentEntity');
+                const healthSelect = document.getElementById('healthEntity');
+                
+                entities.forEach(entity => {
+                    const option1 = new Option(entity.name, entity.name);
+                    const option2 = new Option(entity.name, entity.name);
+                    const option3 = new Option(entity.name, entity.name);
+                    const option4 = new Option(entity.name, entity.name);
+                    
+                    entity1Select.add(option1);
+                    entity2Select.add(option2);
+                    sentimentSelect.add(option3);
+                    healthSelect.add(option4);
+                });
+            } catch (error) {
+                console.error('Error loading entities:', error);
+            }
+        }
+
+        // Competitor Comparison
+        async function loadCompetitorComparator() {
+            const days = document.getElementById('timeRange').value;
+            
+            try {
+                const response = await fetch(`${API_BASE}/analytics/competitors/compare?days=${days}`);
+                const data = await response.json();
+                
+                if (!data.success) throw new Error(data.error);
+                
+                updateCompetitorTable(data.data.metrics);
+                updateShareOfVoiceChart(data.data.metrics);
+                updateSentimentComparisonChart(data.data.metrics);
+            } catch (error) {
+                console.error('Error loading competitor data:', error);
+            }
+        }
+
+        function updateCompetitorTable(metrics) {
+            const tbody = document.getElementById('competitorTable');
+            
+            if (!metrics || metrics.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center py-8 text-gray-400">No data available</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = metrics.map(m => `
+                <tr class="border-b hover:bg-gray-50">
+                    <td class="py-3 font-medium">${m.entity_name}</td>
+                    <td class="py-3">
+                        <span class="px-2 py-1 rounded-full text-xs ${getEntityBadgeClass(m.entity_name)}">${getEntityType(m.entity_name)}</span>
+                    </td>
+                    <td class="py-3 text-right">${m.mention_count.toLocaleString()}</td>
+                    <td class="py-3 text-right">
+                        <span class="${m.avg_sentiment > 0.3 ? 'text-green-600' : m.avg_sentiment < -0.3 ? 'text-red-600' : 'text-gray-600'}">${m.avg_sentiment.toFixed(2)}</span>
+                    </td>
+                    <td class="py-3 text-right">${m.total_engagement.toLocaleString()}</td>
+                    <td class="py-3 text-right">
+                        <span class="${m.mention_growth_rate >= 0 ? 'text-green-600' : 'text-red-600'}">${m.mention_growth_rate >= 0 ? '+' : ''}${m.mention_growth_rate.toFixed(1)}%</span>
+                    </td>
+                    <td class="py-3 text-right">${m.sentiment_velocity.toFixed(4)}</td>
+                </tr>
+            `).join('');
+        }
+
+        function getEntityType(name) {
+            const typeMap = {
+                'AZVIDI': 'brand', 'COKA CRM': 'brand',
+                'Phú Long': 'partner', 'Vạn Xuân Group': 'partner', 'Nam Group': 'partner',
+                'Wyndham': 'partner', 'Đất Xanh': 'partner',
+                'CEN': 'competitor', 'EcoPark': 'competitor', 'Vinhomes': 'competitor',
+                'Novaland': 'competitor', 'Hung Thinh': 'competitor'
+            };
+            return typeMap[name] || 'other';
+        }
+
+        function getEntityBadgeClass(name) {
+            const type = getEntityType(name);
+            switch(type) {
+                case 'brand': return 'bg-blue-100 text-blue-800';
+                case 'partner': return 'bg-green-100 text-green-800';
+                case 'competitor': return 'bg-red-100 text-red-800';
+                default: return 'bg-gray-100 text-gray-800';
+            }
+        }
+
+        function updateShareOfVoiceChart(metrics) {
+            const labels = metrics.map(m => m.entity_name);
+            const data = metrics.map(m => m.mention_count);
+            
+            charts.shareOfVoice.data.labels = labels;
+            charts.shareOfVoice.data.datasets[0].data = data;
+            charts.shareOfVoice.update();
+        }
+
+        function updateSentimentComparisonChart(metrics) {
+            const labels = metrics.map(m => m.entity_name);
+            const data = metrics.map(m => m.avg_sentiment);
+            
+            charts.sentimentComparison.data.labels = labels;
+            charts.sentimentComparison.data.datasets[0].data = data;
+            charts.sentimentComparison.update();
+        }
+
+        // Head-to-Head Comparison
+        async function runHeadToHead() {
+            const entity1 = document.getElementById('entity1').value;
+            const entity2 = document.getElementById('entity2').value;
+            const days = document.getElementById('timeRange').value;
+            
+            if (!entity1 || !entity2) {
+                showToast('Please select both entities', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/analytics/competitors/head-to-head?entity1=${encodeURIComponent(entity1)}&entity2=${encodeURIComponent(entity2)}&days=${days}`);
+                const data = await response.json();
+                
+                if (!data.success) throw new Error(data.error);
+                
+                displayHeadToHeadResult(data.data);
+            } catch (error) {
+                showToast('Error comparing entities', 'error');
+            }
+        }
+
+        function displayHeadToHeadResult(data) {
+            const container = document.getElementById('headToHeadResult');
+            container.classList.remove('hidden');
+            
+            const winners = data.winners;
+            const diffs = data.differences;
+            
+            container.innerHTML = `
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h4 class="font-medium text-gray-800 mb-2">${data.entity1.entity_name}</h4>
+                        <p class="text-sm text-gray-600">Mentions: ${data.entity1.mention_count}</p>
+                        <p class="text-sm text-gray-600">Sentiment: ${data.entity1.avg_sentiment.toFixed(2)}</p>
+                        <p class="text-sm text-gray-600">Engagement: ${data.entity1.total_engagement.toLocaleString()}</p>
+                        <p class="text-sm text-gray-600">Growth: ${data.entity1.mention_growth_rate.toFixed(1)}%</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h4 class="font-medium text-gray-800 mb-2">${data.entity2.entity_name}</h4>
+                        <p class="text-sm text-gray-600">Mentions: ${data.entity2.mention_count}</p>
+                        <p class="text-sm text-gray-600">Sentiment: ${data.entity2.avg_sentiment.toFixed(2)}</p>
+                        <p class="text-sm text-gray-600">Engagement: ${data.entity2.total_engagement.toLocaleString()}</p>
+                        <p class="text-sm text-gray-600">Growth: ${data.entity2.mention_growth_rate.toFixed(1)}%</p>
+                    </div>
+                </div>
+                <div class="mt-4 bg-blue-50 rounded-lg p-4">
+                    <h4 class="font-medium text-blue-800 mb-2">Comparison Winners</h4>
+                    <div class="grid grid-cols-2 gap-2 text-sm">
+                        <p>Mentions: <strong>${winners.mentions || 'tie'}</strong></p>
+                        <p>Sentiment: <strong>${winners.sentiment || 'tie'}</strong></p>
+                        <p>Engagement: <strong>${winners.engagement || 'tie'}</strong></p>
+                        <p>Growth: <strong>${winners.growth || 'tie'}</strong></p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Sentiment Trends
+        async function loadSentimentTrends() {
+            const entity = document.getElementById('sentimentEntity').value;
+            const granularity = document.getElementById('sentimentGranularity').value;
+            const days = document.getElementById('timeRange').value;
+            
+            try {
+                let url = `${API_BASE}/analytics/sentiment/trends?days=${days}&granularity=${granularity}`;
+                if (entity) url += `&entity=${encodeURIComponent(entity)}`;
+                
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (!data.success) throw new Error(data.error);
+                
+                updateSentimentTrendChart(data.data);
+            } catch (error) {
+                showToast('Error loading sentiment trends', 'error');
+            }
+        }
+
+        function updateSentimentTrendChart(trends) {
+            // Group by brand
+            const brandData = {};
+            trends.forEach(t => {
+                if (!brandData[t.brand]) {
+                    brandData[t.brand] = { labels: [], values: [] };
+                }
+                brandData[t.brand].labels.push(t.period);
+                brandData[t.brand].values.push(t.avg_sentiment);
+            });
+            
+            const colors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#06b6d4'];
+            let colorIndex = 0;
+            
+            charts.sentimentTrend.data.labels = [...new Set(trends.map(t => t.period))].sort();
+            charts.sentimentTrend.data.datasets = Object.keys(brandData).map(brand => {
+                const color = colors[colorIndex++ % colors.length];
+                return {
+                    label: brand,
+                    data: brandData[brand].values,
+                    borderColor: color,
+                    backgroundColor: color + '20',
+                    fill: false,
+                    tension: 0.3
+                };
+            });
+            
+            charts.sentimentTrend.update();
+        }
+
+        async function detectAnomalies() {
+            const entity = document.getElementById('sentimentEntity').value;
+            const threshold = document.getElementById('anomalyThreshold').value;
+            const days = document.getElementById('timeRange').value;
+            
+            try {
+                let url = `${API_BASE}/analytics/sentiment/anomalies?days=${days}&threshold=${threshold}`;
+                if (entity) url += `&entity=${encodeURIComponent(entity)}`;
+                
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (!data.success) throw new Error(data.error);
+                
+                displayAnomalies(data.data);
+            } catch (error) {
+                showToast('Error detecting anomalies', 'error');
+            }
+        }
+
+        function displayAnomalies(anomalies) {
+            const container = document.getElementById('anomaliesList');
+            
+            if (!anomalies || anomalies.length === 0) {
+                container.innerHTML = '<div class="text-center py-8 text-green-600">No anomalies detected in the selected period</div>';
+                return;
+            }
+            
+            container.innerHTML = anomalies.map(a => `
+                <div class="p-4 rounded-lg bg-gray-50 anomaly-${a.severity}">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-medium text-gray-800">${a.brand}</span>
+                        <span class="px-2 py-1 rounded text-xs ${a.severity === 'critical' ? 'bg-red-100 text-red-800' : a.severity === 'high' ? 'bg-orange-100 text-orange-800' : 'bg-yellow-100 text-yellow-800'}">${a.severity.toUpperCase()}</span>
+                    </div>
+                    <p class="text-sm text-gray-600">${a.date}</p>
+                    <p class="text-sm">Sentiment: <span class="${a.sentiment > a.expected_sentiment ? 'text-green-600' : 'text-red-600'}">${a.sentiment.toFixed(2)}</span> (expected: ${a.expected_sentiment.toFixed(2)})</p>
+                    <p class="text-xs text-gray-500 mt-1">Z-score: ${a.z_score.toFixed(2)} | Direction: ${a.direction}</p>
+                </div>
+            `).join('');
+        }
+
+        // Brand Health
+        async function loadBrandHealth() {
+            const days = document.getElementById('timeRange').value;
+            
+            try {
+                const response = await fetch(`${API_BASE}/analytics/brand-health?days=${days}`);
+                const data = await response.json();
+                
+                if (!data.success) throw new Error(data.error);
+                
+                displayHealthCards(data.data);
+            } catch (error) {
+                console.error('Error loading brand health:', error);
+            }
+        }
+
+        function displayHealthCards(healthScores) {
+            const container = document.getElementById('healthCards');
+            
+            if (!healthScores || healthScores.length === 0) {
+                container.innerHTML = '<div class="col-span-full text-center py-8 text-gray-400">No health data available</div>';
+                return;
+            }
+            
+            container.innerHTML = healthScores.map(h => `
+                <div class="rounded-xl p-4 cursor-pointer transition hover:shadow-lg health-${h.health_category}" onclick="showBrandDetail('${h.name}')">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-white text-lg">${h.name}</span>
+                        <span class="px-2 py-1 rounded text-xs bg-white/20 text-white">${h.type}</span>
+                    </div>
+                    <div class="text-center my-4">
+                        <span class="text-5xl font-bold text-white">${Math.round(h.health_score)}</span>
+                    </div>
+                    <div class="flex items-center justify-between text-sm text-white/80">
+                        <span>${h.health_category}</span>
+                        ${h.alerts > 0 ? `<span class="bg-white/20 px-2 py-1 rounded">${h.alerts} alert${h.alerts > 1 ? 's' : ''}</span>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function showBrandDetail(brandName) {
+            const days = document.getElementById('timeRange').value;
+            
+            try {
+                const response = await fetch(`${API_BASE}/analytics/brand-health?entity=${encodeURIComponent(brandName)}&days=${days}`);
+                const data = await response.json();
+                
+                if (!data.success) throw new Error(data.error);
+                
+                const healthData = data.data;
+                document.getElementById('selectedBrandName').textContent = `${brandName} - Health Score: ${Math.round(healthData.health_score)}`;
+                
+                // Display components
+                const components = healthData.components;
+                document.getElementById('healthComponents').innerHTML = `
+                    <div class="text-center p-3 bg-blue-50 rounded-lg">
+                        <div class="text-2xl font-bold text-blue-600">${Math.round(components.volume_score)}</div>
+                        <div class="text-xs text-gray-600">Volume (25%)</div>
+                    </div>
+                    <div class="text-center p-3 bg-green-50 rounded-lg">
+                        <div class="text-2xl font-bold text-green-600">${Math.round(components.sentiment_score)}</div>
+                        <div class="text-xs text-gray-600">Sentiment (30%)</div>
+                    </div>
+                    <div class="text-center p-3 bg-yellow-50 rounded-lg">
+                        <div class="text-2xl font-bold text-yellow-600">${Math.round(components.engagement_score)}</div>
+                        <div class="text-xs text-gray-600">Engagement (20%)</div>
+                    </div>
+                    <div class="text-center p-3 bg-purple-50 rounded-lg">
+                        <div class="text-2xl font-bold text-purple-600">${Math.round(components.trend_score)}</div>
+                        <div class="text-xs text-gray-600">Trend (25%)</div>
+                    </div>
+                `;
+                
+                // Display alerts
+                const alerts = healthData.alerts || [];
+                if (alerts.length > 0) {
+                    document.getElementById('healthAlerts').innerHTML = `
+                        <h4 class="font-medium text-gray-800 mb-2">Alerts</h4>
+                        ${alerts.map(a => `
+                            <div class="flex items-center gap-2 text-sm ${a.severity === 'critical' ? 'text-red-600' : a.severity === 'warning' ? 'text-orange-600' : 'text-blue-600'}">
+                                <span>⚠️</span> ${a.message}
+                            </div>
+                        `).join('')}
+                    `;
+                } else {
+                    document.getElementById('healthAlerts').innerHTML = '<div class="text-center text-green-600">No alerts</div>';
+                }
+                
+                document.getElementById('selectedBrandDetail').classList.remove('hidden');
+            } catch (error) {
+                showToast('Error loading brand details', 'error');
+            }
+        }
+
+        function closeBrandDetail() {
+            document.getElementById('selectedBrandDetail').classList.add('hidden');
+        }
+
+        async function loadHealthHistory() {
+            const entity = document.getElementById('healthEntity').value;
+            if (!entity) {
+                showToast('Please select a brand', 'error');
+                return;
+            }
+            
+            const days = document.getElementById('timeRange').value;
+            
+            try {
+                const response = await fetch(`${API_BASE}/analytics/brand-health/history?entity=${encodeURIComponent(entity)}&days=${days}`);
+                const data = await response.json();
+                
+                if (!data.success) throw new Error(data.error);
+                
+                const history = data.data;
+                charts.healthTrend.data.labels = history.map(h => h.date);
+                charts.healthTrend.data.datasets[0].data = history.map(h => h.health_score);
+                charts.healthTrend.update();
+            } catch (error) {
+                showToast('Error loading health history', 'error');
+            }
+        }
+
+        // Reports & Exports
+        async function exportPDF() {
+            const type = document.getElementById('exportType').value;
+            const days = document.getElementById('exportDays').value;
+            
+            showToast('Generating PDF report...');
+            
+            try {
+                const response = await fetch(`${API_BASE}/reports/export/pdf?type=${type}&days=${days}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    showToast(`PDF generated: ${data.file_path}`);
+                } else {
+                    showToast(data.error || 'Error generating PDF', 'error');
+                }
+            } catch (error) {
+                showToast('Error generating PDF', 'error');
+            }
+        }
+
+        async function exportExcel() {
+            const type = document.getElementById('exportType').value;
+            const days = document.getElementById('exportDays').value;
+            
+            showToast('Generating Excel export...');
+            
+            try {
+                const response = await fetch(`${API_BASE}/reports/export/excel?type=${type}&days=${days}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    showToast(`Excel generated: ${data.file_path}`);
+                } else {
+                    showToast(data.error || 'Error generating Excel', 'error');
+                }
+            } catch (error) {
+                showToast('Error generating Excel', 'error');
+            }
+        }
+
+        async function exportCSV() {
+            const type = document.getElementById('exportType').value === 'full' ? 'mentions' : document.getElementById('exportType').value;
+            const days = document.getElementById('exportDays').value;
+            
+            try {
+                const response = await fetch(`${API_BASE}/reports/export/csv?type=${type}&days=${days}`);
+                const csv = await response.text();
+                
+                // Download CSV
+                const blob = new Blob([csv], { type: 'text/csv' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `export_${new Date().toISOString().slice(0,10)}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                
+                showToast('CSV downloaded');
+            } catch (error) {
+                showToast('Error generating CSV', 'error');
+            }
+        }
+
+        async function loadScheduledReports() {
+            try {
+                const response = await fetch(`${API_BASE}/reports`);
+                const data = await response.json();
+                
+                if (!data.success) throw new Error(data.error);
+                
+                const container = document.getElementById('scheduledReportsList');
+                
+                if (!data.data || data.data.length === 0) {
+                    container.innerHTML = '<div class="text-center py-4 text-gray-400">No scheduled reports</div>';
+                    return;
+                }
+                
+                container.innerHTML = data.data.map(r => `
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div>
+                            <div class="font-medium text-gray-800">${r.name}</div>
+                            <div class="text-xs text-gray-500">${r.schedule_type} | ${r.report_type}</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs ${r.is_active ? 'text-green-600' : 'text-red-600'}">${r.is_active ? 'Active' : 'Inactive'}</span>
+                            <button onclick="executeReport(${r.id})" class="text-xs bg-blue-500 text-white px-2 py-1 rounded">Run</button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading scheduled reports:', error);
+            }
+        }
+
+        async function loadReportHistory() {
+            try {
+                const response = await fetch(`${API_BASE}/reports/history?limit=20`);
+                const data = await response.json();
+                
+                if (!data.success) throw new Error(data.error);
+                
+                const tbody = document.getElementById('reportHistoryTable');
+                
+                if (!data.data || data.data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-gray-400">No report history</td></tr>';
+                    return;
+                }
+                
+                tbody.innerHTML = data.data.map(h => `
+                    <tr class="border-b hover:bg-gray-50">
+                        <td class="py-3">${new Date(h.generated_at).toLocaleString()}</td>
+                        <td class="py-3">${h.report_type}</td>
+                        <td class="py-3">${h.file_format || 'N/A'}</td>
+                        <td class="py-3">
+                            <span class="px-2 py-1 rounded text-xs ${h.status === 'completed' ? 'bg-green-100 text-green-800' : h.status === 'failed' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800'}">${h.status}</span>
+                        </td>
+                        <td class="py-3">
+                            ${h.file_path ? `<a href="${h.file_path}" class="text-blue-500 hover:underline">Download</a>` : 'N/A'}
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading report history:', error);
+            }
+        }
+
+        async function executeReport(reportId) {
+            showToast('Executing report...');
+            
+            try {
+                const response = await fetch(`${API_BASE}/reports/${reportId}/execute`, { method: 'POST' });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showToast('Report executed successfully!');
+                    loadReportHistory();
+                } else {
+                    showToast(data.error || 'Error executing report', 'error');
+                }
+            } catch (error) {
+                showToast('Error executing report', 'error');
+            }
+        }
+
+        function showCreateReportModal() {
+            document.getElementById('createReportModal').classList.remove('hidden');
+            document.getElementById('createReportModal').classList.add('flex');
+        }
+
+        async function createScheduledReport(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('reportName').value;
+            const reportType = document.getElementById('reportType').value;
+            const scheduleType = document.getElementById('scheduleType').value;
+            const scheduleHour = parseInt(document.getElementById('scheduleHour').value);
+            const emails = document.getElementById('reportEmails').value.split(',').map(e => e.trim()).filter(e => e);
+            
+            try {
+                const response = await fetch(`${API_BASE}/reports`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name,
+                        report_type: reportType,
+                        schedule_type: scheduleType,
+                        schedule_config: scheduleType === 'daily' ? { hour: scheduleHour } : { hour: scheduleHour, day_of_week: 'monday' },
+                        email_recipients: emails
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showToast('Report scheduled successfully!');
+                    closeModal('createReportModal');
+                    loadScheduledReports();
+                } else {
+                    showToast(data.error || 'Error creating report', 'error');
+                }
+            } catch (error) {
+                showToast('Error creating report', 'error');
+            }
+        }
+
+        async function checkEmailConfig() {
+            try {
+                const response = await fetch(`${API_BASE}/email/config`);
+                const data = await response.json();
+                
+                const container = document.getElementById('emailConfigStatus');
+                
+                if (data.configured) {
+                    container.innerHTML = `<span class="text-green-600">✓ Email configured (${data.data.name})</span>`;
+                } else {
+                    container.innerHTML = `<span class="text-orange-600">⚠ Email not configured</span>`;
+                }
+            } catch (error) {
+                console.error('Error checking email config:', error);
+            }
+        }
+
+        function showEmailConfigModal() {
+            document.getElementById('emailConfigModal').classList.remove('hidden');
+            document.getElementById('emailConfigModal').classList.add('flex');
+        }
+
+        async function saveEmailConfig(event) {
+            event.preventDefault();
+            
+            const config = {
+                name: document.getElementById('emailName').value,
+                smtp_host: document.getElementById('emailHost').value,
+                smtp_port: parseInt(document.getElementById('emailPort').value),
+                smtp_user: document.getElementById('emailUser').value,
+                smtp_password: document.getElementById('emailPassword').value,
+                from_email: document.getElementById('emailFrom').value,
+                use_tls: document.getElementById('emailTLS').checked,
+                is_default: true
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE}/email/config`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(config)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showToast('Email configuration saved!');
+                    closeModal('emailConfigModal');
+                    checkEmailConfig();
+                } else {
+                    showToast(data.error || 'Error saving config', 'error');
+                }
+            } catch (error) {
+                showToast('Error saving config', 'error');
+            }
+        }
+
+        function exportCompetitorData() {
+            const days = document.getElementById('timeRange').value;
+            window.location.href = `${API_BASE}/reports/export/csv?type=mentions&days=${days}`;
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+            document.getElementById(modalId).classList.remove('flex');
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.className = `fixed bottom-4 right-4 px-4 py-3 rounded-lg shadow-lg ${type === 'error' ? 'bg-red-500' : type === 'warning' ? 'bg-yellow-500' : 'bg-green-500'} text-white`;
+            toast.classList.remove('hidden');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Event listeners
+        document.getElementById('timeRange').addEventListener('change', refreshAllData);
+    </script>
+</body>
+</html>

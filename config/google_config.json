@@ -1,0 +1,174 @@
+{
+  "enabled": true,
+  
+  "brand_keywords": [
+    "AZVIDI",
+    "AZVIDI Vietnam",
+    "AZViDi",
+    "A Z Vi Di",
+    "Phú Long",
+    "Phú Long Group",
+    "Phú Long Developer",
+    "Vạn Xuân",
+    "Vạn Xuân Group",
+    "Vạn Xuân Developer",
+    "Nam Group",
+    "NamGroup",
+    "Wyndham",
+    "Wyndham Hotels",
+    "Wyndham Resorts",
+    "Đất Xanh",
+    "Dat Xanh",
+    "Dat Xanh Group",
+    "COKA CRM",
+    "COKA AI CRM",
+    "Coka CRM"
+  ],
+  
+  "competitor_keywords": [
+    "CEN",
+    "CEN Group",
+    "Vinhomes",
+    "Novaland",
+    "Nova Group",
+    "Hung Thinh",
+    "Hung Thinh Group",
+    "EcoPark",
+    "Eco Park",
+    "Masterise Homes",
+    "Capitaland",
+    "Gamuda Land",
+    "Keppel Land"
+  ],
+  
+  "project_keywords": [
+    "Phú Long Grand",
+    "Phú Long Diamond",
+    "Phú Long City",
+    "Vạn Xuân Garden",
+    "Vạn Xuân Riverside",
+    "Vạn Xuân City",
+    "The Infinity",
+    "Imperial Place",
+    "Imperial Oasis",
+    "Nam Long",
+    "Nam Long Plaza",
+    "Đất Xanh City",
+    "Wyndham Resort",
+    "Vinhomes Central Park",
+    "Vinhomes Golden River",
+    "Vinhomes Riverside",
+    "Vinhomes Ocean Park",
+    "Vinhomes Smart City",
+    "Vinhomes Grand Park",
+    "Novaland Gardens",
+    "EcoPark City",
+    "EcoPark Premium",
+    "Hung Thinh Plaza"
+  ],
+  
+  "search_queries": {
+    "brand_queries": [
+      "{brand} đánh giá",
+      "{brand} review",
+      "{brand} dự án",
+      "{brand} chính sách",
+      "{brand} uy tín",
+      "{brand} đầu tư",
+      "{brand} bất động sản",
+      "{brand} marketing",
+      "{brand} công nghệ",
+      "AZVIDI marketing bất động sản",
+      "AZVIDI công nghệ BĐS",
+      "Phú Long dự án",
+      "Vạn Xuân dự án",
+      "Nam Group dự án",
+      "COKA CRM review",
+      "COKA CRM bất động sản"
+    ],
+    "competitor_queries": [
+      "{brand} bất động sản",
+      "{brand} dự án mới",
+      "{brand} giá",
+      "{brand} review",
+      "{brand} đánh giá",
+      "{brand} đầu tư"
+    ],
+    "project_queries": [
+      "{project} review",
+      "{project} giá",
+      "{project} vị trí",
+      "{project} pháp lý",
+      "{project} tiến độ",
+      "{project} chính sách"
+    ]
+  },
+  
+  "search_settings": {
+    "max_results_per_query": 50,
+    "max_results_total": 500,
+    "default_days_back": 30,
+    "include_videos": true,
+    "include_news": true,
+    "include_images": false,
+    "language": "vi",
+    "country": "vn",
+    "safe_search": "off"
+  },
+  
+  "rate_limit": {
+    "requests_per_minute": 10,
+    "min_delay_seconds": 3,
+    "max_delay_seconds": 10,
+    "retry_attempts": 3,
+    "retry_delay_seconds": 30,
+    "backoff_multiplier": 2
+  },
+  
+  "user_agents": [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Safari/605.1.15",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 17_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+    "Mozilla/5.0 (iPad; CPU OS 17_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+  ],
+  
+  "collection": {
+    "schedule_hours": 12,
+    "deduplicate_by_url": true,
+    "deduplicate_by_content_similarity": true,
+    "content_similarity_threshold": 0.9,
+    "extract_content_snippet": true,
+    "max_snippet_length": 500
+  },
+  
+  "filters": {
+    "exclude_domains": [
+      "facebook.com",
+      "m.facebook.com",
+      "youtube.com",
+      "tiktok.com",
+      "instagram.com"
+    ],
+    "include_domains": [],
+    "min_content_length": 50,
+    "require_all_keywords": false
+  },
+  
+  "proxy": {
+    "enabled": false,
+    "url": "",
+    "username": "",
+    "password": ""
+  },
+  
+  "_instructions": {
+    "usage": "This collector scrapes Google Search results (no API key required)",
+    "rate_limiting": "Be careful with rate limiting - use delays between requests to avoid being blocked",
+    "deduplication": "Results are deduplicated by URL to avoid storing duplicate mentions",
+    "user_agents": "User agents rotate randomly to appear as different browsers"
+  }
+}

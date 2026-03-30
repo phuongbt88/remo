@@ -1,0 +1,2425 @@
+{
+  "report_info": {
+    "type": "monthly_benchmark",
+    "period": "2026-02",
+    "period_start": "2026-02-01",
+    "period_end": "2026-02-28",
+    "generated_at": "2026-03-28T11:01:32.749162"
+  },
+  "share_of_voice": {
+    "period_days": 28,
+    "total_mentions": 690,
+    "share_of_voice": [
+      {
+        "brand": "Nam Group",
+        "type": "partner",
+        "mentions": 103,
+        "share_of_voice": 14.93,
+        "avg_sentiment": 0.224,
+        "total_engagement": 26271
+      },
+      {
+        "brand": "Đất Xanh",
+        "type": "partner",
+        "mentions": 96,
+        "share_of_voice": 13.91,
+        "avg_sentiment": 0.168,
+        "total_engagement": 22222
+      },
+      {
+        "brand": "Novaland",
+        "type": "competitor",
+        "mentions": 88,
+        "share_of_voice": 12.75,
+        "avg_sentiment": 0.173,
+        "total_engagement": 22075
+      },
+      {
+        "brand": "Hung Thinh",
+        "type": "competitor",
+        "mentions": 86,
+        "share_of_voice": 12.46,
+        "avg_sentiment": 0.051,
+        "total_engagement": 19600
+      },
+      {
+        "brand": "CEN",
+        "type": "competitor",
+        "mentions": 86,
+        "share_of_voice": 12.46,
+        "avg_sentiment": 0.171,
+        "total_engagement": 21509
+      },
+      {
+        "brand": "Vinhomes",
+        "type": "competitor",
+        "mentions": 83,
+        "share_of_voice": 12.03,
+        "avg_sentiment": 0.13,
+        "total_engagement": 20124
+      },
+      {
+        "brand": "Vạn Xuân",
+        "type": "unknown",
+        "mentions": 36,
+        "share_of_voice": 5.22,
+        "avg_sentiment": 0.027,
+        "total_engagement": 820
+      },
+      {
+        "brand": "VAN XUAN",
+        "type": "unknown",
+        "mentions": 30,
+        "share_of_voice": 4.35,
+        "avg_sentiment": 0,
+        "total_engagement": 0
+      },
+      {
+        "brand": "COKA",
+        "type": "unknown",
+        "mentions": 25,
+        "share_of_voice": 3.62,
+        "avg_sentiment": -0.108,
+        "total_engagement": 0
+      },
+      {
+        "brand": "Phú Long",
+        "type": "partner",
+        "mentions": 19,
+        "share_of_voice": 2.75,
+        "avg_sentiment": 0.459,
+        "total_engagement": 4139
+      },
+      {
+        "brand": "Wyndham",
+        "type": "partner",
+        "mentions": 17,
+        "share_of_voice": 2.46,
+        "avg_sentiment": 0.824,
+        "total_engagement": 3997
+      },
+      {
+        "brand": "AZVIDI",
+        "type": "brand",
+        "mentions": 11,
+        "share_of_voice": 1.59,
+        "avg_sentiment": 0.404,
+        "total_engagement": 2264
+      },
+      {
+        "brand": "Vạn Xuân Group",
+        "type": "partner",
+        "mentions": 10,
+        "share_of_voice": 1.45,
+        "avg_sentiment": 0.2,
+        "total_engagement": 1968
+      }
+    ],
+    "by_type": {
+      "partner": {
+        "mentions": 245,
+        "share": 35.5,
+        "entities": [
+          "Nam Group",
+          "Đất Xanh",
+          "Phú Long",
+          "Wyndham",
+          "Vạn Xuân Group"
+        ]
+      },
+      "competitor": {
+        "mentions": 343,
+        "share": 49.7,
+        "entities": [
+          "Novaland",
+          "Hung Thinh",
+          "CEN",
+          "Vinhomes"
+        ]
+      },
+      "unknown": {
+        "mentions": 91,
+        "share": 13.190000000000001,
+        "entities": [
+          "Vạn Xuân",
+          "VAN XUAN",
+          "COKA"
+        ]
+      },
+      "brand": {
+        "mentions": 11,
+        "share": 1.59,
+        "entities": [
+          "AZVIDI"
+        ]
+      }
+    },
+    "generated_at": "2026-03-28T11:01:32.723003"
+  },
+  "sentiment_analysis": {
+    "period_days": 28,
+    "entities_analyzed": 10,
+    "comparison": [
+      {
+        "entity": "Wyndham",
+        "avg_sentiment": 0.824,
+        "sentiment_stdev": 0.393,
+        "sentiment_distribution": {
+          "positive": 14,
+          "neutral": 3,
+          "negative": 0,
+          "percentages": {
+            "positive": 82.4,
+            "neutral": 17.6,
+            "negative": 0.0
+          }
+        },
+        "sentiment_velocity": 0.0,
+        "mention_count": 17,
+        "sentiment_trend": [
+          {
+            "date": "2026-03-24",
+            "sentiment": 0.824
+          }
+        ]
+      },
+      {
+        "entity": "Phú Long",
+        "avg_sentiment": 0.459,
+        "sentiment_stdev": 0.59,
+        "sentiment_distribution": {
+          "positive": 11,
+          "neutral": 7,
+          "negative": 1,
+          "percentages": {
+            "positive": 57.9,
+            "neutral": 36.8,
+            "negative": 5.3
+          }
+        },
+        "sentiment_velocity": -0.112,
+        "mention_count": 19,
+        "sentiment_trend": [
+          {
+            "date": "2026-03-24",
+            "sentiment": 0.471
+          },
+          {
+            "date": "2026-03-28",
+            "sentiment": 0.359
+          }
+        ]
+      },
+      {
+        "entity": "AZVIDI",
+        "avg_sentiment": 0.404,
+        "sentiment_stdev": 0.436,
+        "sentiment_distribution": {
+          "positive": 6,
+          "neutral": 5,
+          "negative": 0,
+          "percentages": {
+            "positive": 54.5,
+            "neutral": 45.5,
+            "negative": 0.0
+          }
+        },
+        "sentiment_velocity": 0.105,
+        "mention_count": 11,
+        "sentiment_trend": [
+          {
+            "date": "2026-03-24",
+            "sentiment": 0.375
+          },
+          {
+            "date": "2026-03-28",
+            "sentiment": 0.48
+          }
+        ]
+      },
+      {
+        "entity": "Nam Group",
+        "avg_sentiment": 0.224,
+        "sentiment_stdev": 0.391,
+        "sentiment_distribution": {
+          "positive": 70,
+          "neutral": 11,
+          "negative": 22,
+          "percentages": {
+            "positive": 68.0,
+            "neutral": 10.7,
+            "negative": 21.4
+          }
+        },
+        "sentiment_velocity": 0.0005,
+        "mention_count": 103,
+        "sentiment_trend": [
+          {
+            "date": "2026-02-28",
+            "sentiment": 0.237
+          },
+          {
+            "date": "2026-03-01",
+            "sentiment": 0.199
+          },
+          {
+            "date": "2026-03-02",
+            "sentiment": 0.206
+          },
+          {
+            "date": "2026-03-03",
+            "sentiment": 0.053
+          },
+          {
+            "date": "2026-03-04",
+            "sentiment": 0.302
+          },
+          {
+            "date": "2026-03-05",
+            "sentiment": 0.129
+          },
+          {
+            "date": "2026-03-06",
+            "sentiment": 0.257
+          },
+          {
+            "date": "2026-03-07",
+            "sentiment": 0.281
+          },
+          {
+            "date": "2026-03-08",
+            "sentiment": 0.317
+          },
+          {
+            "date": "2026-03-09",
+            "sentiment": 0.196
+          },
+          {
+            "date": "2026-03-10",
+            "sentiment": 0.467
+          },
+          {
+            "date": "2026-03-11",
+            "sentiment": 0.252
+          },
+          {
+            "date": "2026-03-12",
+            "sentiment": 0.287
+          },
+          {
+            "date": "2026-03-13",
+            "sentiment": 0.078
+          },
+          {
+            "date": "2026-03-14",
+            "sentiment": 0.119
+          },
+          {
+            "date": "2026-03-15",
+            "sentiment": 0.415
+          },
+          {
+            "date": "2026-03-16",
+            "sentiment": 0.453
+          },
+          {
+            "date": "2026-03-17",
+            "sentiment": 0.148
+          },
+          {
+            "date": "2026-03-18",
+            "sentiment": 0.234
+          },
+          {
+            "date": "2026-03-19",
+            "sentiment": 0.158
+          },
+          {
+            "date": "2026-03-20",
+            "sentiment": 0.123
+          },
+          {
+            "date": "2026-03-21",
+            "sentiment": 0.348
+          },
+          {
+            "date": "2026-03-22",
+            "sentiment": 0.394
+          },
+          {
+            "date": "2026-03-23",
+            "sentiment": 0.07
+          },
+          {
+            "date": "2026-03-24",
+            "sentiment": 0.24
+          },
+          {
+            "date": "2026-03-25",
+            "sentiment": 0.466
+          },
+          {
+            "date": "2026-03-28",
+            "sentiment": -0.022
+          }
+        ]
+      },
+      {
+        "entity": "Vạn Xuân Group",
+        "avg_sentiment": 0.2,
+        "sentiment_stdev": 0.789,
+        "sentiment_distribution": {
+          "positive": 4,
+          "neutral": 4,
+          "negative": 2,
+          "percentages": {
+            "positive": 40.0,
+            "neutral": 40.0,
+            "negative": 20.0
+          }
+        },
+        "sentiment_velocity": 0.0,
+        "mention_count": 10,
+        "sentiment_trend": [
+          {
+            "date": "2026-03-24",
+            "sentiment": 0.2
+          }
+        ]
+      },
+      {
+        "entity": "Novaland",
+        "avg_sentiment": 0.173,
+        "sentiment_stdev": 0.281,
+        "sentiment_distribution": {
+          "positive": 49,
+          "neutral": 24,
+          "negative": 15,
+          "percentages": {
+            "positive": 55.7,
+            "neutral": 27.3,
+            "negative": 17.0
+          }
+        },
+        "sentiment_velocity": -0.0038,
+        "mention_count": 88,
+        "sentiment_trend": [
+          {
+            "date": "2026-02-28",
+            "sentiment": 0.231
+          },
+          {
+            "date": "2026-03-01",
+            "sentiment": 0.07
+          },
+          {
+            "date": "2026-03-02",
+            "sentiment": 0.747
+          },
+          {
+            "date": "2026-03-03",
+            "sentiment": 0.19
+          },
+          {
+            "date": "2026-03-04",
+            "sentiment": 0.092
+          },
+          {
+            "date": "2026-03-05",
+            "sentiment": 0.451
+          },
+          {
+            "date": "2026-03-06",
+            "sentiment": 0.111
+          },
+          {
+            "date": "2026-03-07",
+            "sentiment": 0.347
+          },
+          {
+            "date": "2026-03-08",
+            "sentiment": -0.048
+          },
+          {
+            "date": "2026-03-09",
+            "sentiment": 0.289
+          },
+          {
+            "date": "2026-03-10",
+            "sentiment": 0.283
+          },
+          {
+            "date": "2026-03-11",
+            "sentiment": 0.005
+          },
+          {
+            "date": "2026-03-12",
+            "sentiment": 0.22
+          },
+          {
+            "date": "2026-03-13",
+            "sentiment": -0.115
+          },
+          {
+            "date": "2026-03-14",
+            "sentiment": 0.444
+          },
+          {
+            "date": "2026-03-15",
+            "sentiment": -0.169
+          },
+          {
+            "date": "2026-03-16",
+            "sentiment": 0.005
+          },
+          {
+            "date": "2026-03-17",
+            "sentiment": 0.033
+          },
+          {
+            "date": "2026-03-18",
+            "sentiment": 0.108
+          },
+          {
+            "date": "2026-03-19",
+            "sentiment": 0.204
+          },
+          {
+            "date": "2026-03-20",
+            "sentiment": 0.065
+          },
+          {
+            "date": "2026-03-21",
+            "sentiment": 0.153
+          },
+          {
+            "date": "2026-03-22",
+            "sentiment": 0.302
+          },
+          {
+            "date": "2026-03-23",
+            "sentiment": 0.3
+          },
+          {
+            "date": "2026-03-24",
+            "sentiment": -0.007
+          },
+          {
+            "date": "2026-03-25",
+            "sentiment": 0.495
+          }
+        ]
+      },
+      {
+        "entity": "CEN",
+        "avg_sentiment": 0.171,
+        "sentiment_stdev": 0.335,
+        "sentiment_distribution": {
+          "positive": 52,
+          "neutral": 21,
+          "negative": 13,
+          "percentages": {
+            "positive": 60.5,
+            "neutral": 24.4,
+            "negative": 15.1
+          }
+        },
+        "sentiment_velocity": -0.0049,
+        "mention_count": 86,
+        "sentiment_trend": [
+          {
+            "date": "2026-02-28",
+            "sentiment": 0.334
+          },
+          {
+            "date": "2026-03-01",
+            "sentiment": 0.147
+          },
+          {
+            "date": "2026-03-02",
+            "sentiment": 0.202
+          },
+          {
+            "date": "2026-03-03",
+            "sentiment": 0.364
+          },
+          {
+            "date": "2026-03-04",
+            "sentiment": 0.646
+          },
+          {
+            "date": "2026-03-05",
+            "sentiment": -0.027
+          },
+          {
+            "date": "2026-03-06",
+            "sentiment": 0.162
+          },
+          {
+            "date": "2026-03-07",
+            "sentiment": 0.217
+          },
+          {
+            "date": "2026-03-08",
+            "sentiment": 0.26
+          },
+          {
+            "date": "2026-03-09",
+            "sentiment": 0.314
+          },
+          {
+            "date": "2026-03-10",
+            "sentiment": 0.345
+          },
+          {
+            "date": "2026-03-11",
+            "sentiment": -0.141
+          },
+          {
+            "date": "2026-03-12",
+            "sentiment": 0.063
+          },
+          {
+            "date": "2026-03-13",
+            "sentiment": -0.164
+          },
+          {
+            "date": "2026-03-14",
+            "sentiment": 0.215
+          },
+          {
+            "date": "2026-03-15",
+            "sentiment": 0.058
+          },
+          {
+            "date": "2026-03-16",
+            "sentiment": 0.313
+          },
+          {
+            "date": "2026-03-17",
+            "sentiment": 0.271
+          },
+          {
+            "date": "2026-03-18",
+            "sentiment": 0.151
+          },
+          {
+            "date": "2026-03-19",
+            "sentiment": 0.401
+          },
+          {
+            "date": "2026-03-20",
+            "sentiment": 0.231
+          },
+          {
+            "date": "2026-03-21",
+            "sentiment": 0.364
+          },
+          {
+            "date": "2026-03-22",
+            "sentiment": 0.147
+          },
+          {
+            "date": "2026-03-23",
+            "sentiment": 0.178
+          },
+          {
+            "date": "2026-03-24",
+            "sentiment": -0.095
+          },
+          {
+            "date": "2026-03-25",
+            "sentiment": 0.264
+          },
+          {
+            "date": "2026-03-27",
+            "sentiment": 0.0
+          }
+        ]
+      },
+      {
+        "entity": "Đất Xanh",
+        "avg_sentiment": 0.168,
+        "sentiment_stdev": 0.448,
+        "sentiment_distribution": {
+          "positive": 59,
+          "neutral": 20,
+          "negative": 17,
+          "percentages": {
+            "positive": 61.5,
+            "neutral": 20.8,
+            "negative": 17.7
+          }
+        },
+        "sentiment_velocity": -0.0127,
+        "mention_count": 96,
+        "sentiment_trend": [
+          {
+            "date": "2026-02-28",
+            "sentiment": 0.525
+          },
+          {
+            "date": "2026-03-01",
+            "sentiment": 0.475
+          },
+          {
+            "date": "2026-03-02",
+            "sentiment": 0.016
+          },
+          {
+            "date": "2026-03-03",
+            "sentiment": 0.091
+          },
+          {
+            "date": "2026-03-04",
+            "sentiment": 0.394
+          },
+          {
+            "date": "2026-03-05",
+            "sentiment": 0.316
+          },
+          {
+            "date": "2026-03-06",
+            "sentiment": 0.199
+          },
+          {
+            "date": "2026-03-07",
+            "sentiment": 0.18
+          },
+          {
+            "date": "2026-03-08",
+            "sentiment": 0.474
+          },
+          {
+            "date": "2026-03-09",
+            "sentiment": 0.424
+          },
+          {
+            "date": "2026-03-10",
+            "sentiment": 0.238
+          },
+          {
+            "date": "2026-03-11",
+            "sentiment": 0.381
+          },
+          {
+            "date": "2026-03-12",
+            "sentiment": 0.458
+          },
+          {
+            "date": "2026-03-13",
+            "sentiment": 0.368
+          },
+          {
+            "date": "2026-03-14",
+            "sentiment": 0.084
+          },
+          {
+            "date": "2026-03-15",
+            "sentiment": 0.206
+          },
+          {
+            "date": "2026-03-16",
+            "sentiment": 0.321
+          },
+          {
+            "date": "2026-03-17",
+            "sentiment": 0.154
+          },
+          {
+            "date": "2026-03-18",
+            "sentiment": 0.467
+          },
+          {
+            "date": "2026-03-19",
+            "sentiment": 0.2
+          },
+          {
+            "date": "2026-03-20",
+            "sentiment": 0.183
+          },
+          {
+            "date": "2026-03-21",
+            "sentiment": 0.054
+          },
+          {
+            "date": "2026-03-22",
+            "sentiment": 0.166
+          },
+          {
+            "date": "2026-03-23",
+            "sentiment": 0.271
+          },
+          {
+            "date": "2026-03-24",
+            "sentiment": -0.555
+          },
+          {
+            "date": "2026-03-25",
+            "sentiment": -0.136
+          },
+          {
+            "date": "2026-03-28",
+            "sentiment": 0.278
+          }
+        ]
+      },
+      {
+        "entity": "Vinhomes",
+        "avg_sentiment": 0.13,
+        "sentiment_stdev": 0.299,
+        "sentiment_distribution": {
+          "positive": 42,
+          "neutral": 25,
+          "negative": 16,
+          "percentages": {
+            "positive": 50.6,
+            "neutral": 30.1,
+            "negative": 19.3
+          }
+        },
+        "sentiment_velocity": -0.0007,
+        "mention_count": 83,
+        "sentiment_trend": [
+          {
+            "date": "2026-02-28",
+            "sentiment": 0.307
+          },
+          {
+            "date": "2026-03-01",
+            "sentiment": 0.057
+          },
+          {
+            "date": "2026-03-02",
+            "sentiment": 0.198
+          },
+          {
+            "date": "2026-03-03",
+            "sentiment": 0.334
+          },
+          {
+            "date": "2026-03-04",
+            "sentiment": -0.212
+          },
+          {
+            "date": "2026-03-05",
+            "sentiment": 0.432
+          },
+          {
+            "date": "2026-03-06",
+            "sentiment": -0.454
+          },
+          {
+            "date": "2026-03-07",
+            "sentiment": -0.005
+          },
+          {
+            "date": "2026-03-08",
+            "sentiment": 0.304
+          },
+          {
+            "date": "2026-03-09",
+            "sentiment": 0.176
+          },
+          {
+            "date": "2026-03-10",
+            "sentiment": 0.175
+          },
+          {
+            "date": "2026-03-11",
+            "sentiment": 0.112
+          },
+          {
+            "date": "2026-03-12",
+            "sentiment": 0.117
+          },
+          {
+            "date": "2026-03-13",
+            "sentiment": -0.01
+          },
+          {
+            "date": "2026-03-14",
+            "sentiment": -0.046
+          },
+          {
+            "date": "2026-03-15",
+            "sentiment": 0.062
+          },
+          {
+            "date": "2026-03-16",
+            "sentiment": 0.257
+          },
+          {
+            "date": "2026-03-17",
+            "sentiment": 0.287
+          },
+          {
+            "date": "2026-03-18",
+            "sentiment": 0.305
+          },
+          {
+            "date": "2026-03-19",
+            "sentiment": 0.191
+          },
+          {
+            "date": "2026-03-20",
+            "sentiment": 0.181
+          },
+          {
+            "date": "2026-03-21",
+            "sentiment": 0.06
+          },
+          {
+            "date": "2026-03-22",
+            "sentiment": 0.207
+          },
+          {
+            "date": "2026-03-23",
+            "sentiment": 0.319
+          },
+          {
+            "date": "2026-03-24",
+            "sentiment": 0.055
+          },
+          {
+            "date": "2026-03-25",
+            "sentiment": -0.138
+          },
+          {
+            "date": "2026-03-27",
+            "sentiment": 0.0
+          }
+        ]
+      },
+      {
+        "entity": "Hung Thinh",
+        "avg_sentiment": 0.051,
+        "sentiment_stdev": 0.386,
+        "sentiment_distribution": {
+          "positive": 37,
+          "neutral": 22,
+          "negative": 27,
+          "percentages": {
+            "positive": 43.0,
+            "neutral": 25.6,
+            "negative": 31.4
+          }
+        },
+        "sentiment_velocity": -0.0046,
+        "mention_count": 86,
+        "sentiment_trend": [
+          {
+            "date": "2026-02-28",
+            "sentiment": 0.089
+          },
+          {
+            "date": "2026-03-01",
+            "sentiment": 0.288
+          },
+          {
+            "date": "2026-03-02",
+            "sentiment": -0.074
+          },
+          {
+            "date": "2026-03-03",
+            "sentiment": 0.138
+          },
+          {
+            "date": "2026-03-04",
+            "sentiment": 0.217
+          },
+          {
+            "date": "2026-03-05",
+            "sentiment": 0.228
+          },
+          {
+            "date": "2026-03-06",
+            "sentiment": 0.108
+          },
+          {
+            "date": "2026-03-07",
+            "sentiment": 0.119
+          },
+          {
+            "date": "2026-03-08",
+            "sentiment": -0.27
+          },
+          {
+            "date": "2026-03-09",
+            "sentiment": -0.169
+          },
+          {
+            "date": "2026-03-10",
+            "sentiment": -0.294
+          },
+          {
+            "date": "2026-03-11",
+            "sentiment": 0.177
+          },
+          {
+            "date": "2026-03-12",
+            "sentiment": 0.49
+          },
+          {
+            "date": "2026-03-13",
+            "sentiment": 0.21
+          },
+          {
+            "date": "2026-03-14",
+            "sentiment": -0.073
+          },
+          {
+            "date": "2026-03-15",
+            "sentiment": 0.131
+          },
+          {
+            "date": "2026-03-16",
+            "sentiment": 0.048
+          },
+          {
+            "date": "2026-03-17",
+            "sentiment": 0.092
+          },
+          {
+            "date": "2026-03-18",
+            "sentiment": -0.193
+          },
+          {
+            "date": "2026-03-19",
+            "sentiment": 0.121
+          },
+          {
+            "date": "2026-03-20",
+            "sentiment": -0.241
+          },
+          {
+            "date": "2026-03-21",
+            "sentiment": 0.211
+          },
+          {
+            "date": "2026-03-22",
+            "sentiment": 0.189
+          },
+          {
+            "date": "2026-03-23",
+            "sentiment": 0.208
+          },
+          {
+            "date": "2026-03-24",
+            "sentiment": -0.191
+          },
+          {
+            "date": "2026-03-25",
+            "sentiment": -0.098
+          }
+        ]
+      }
+    ],
+    "generated_at": "2026-03-28T11:01:32.729308"
+  },
+  "brand_health": [
+    {
+      "entity": "Nam Group",
+      "type": "partner",
+      "health_score": 82.1,
+      "health_category": "excellent",
+      "components": {
+        "volume_score": 100,
+        "sentiment_score": 61.2,
+        "engagement_score": 100,
+        "trend_score": 75
+      },
+      "alerts": []
+    },
+    {
+      "entity": "Đất Xanh",
+      "type": "partner",
+      "health_score": 79.6,
+      "health_category": "good",
+      "components": {
+        "volume_score": 93.2,
+        "sentiment_score": 58.4,
+        "engagement_score": 100,
+        "trend_score": 75
+      },
+      "alerts": []
+    },
+    {
+      "entity": "Novaland",
+      "type": "competitor",
+      "health_score": 77.7,
+      "health_category": "good",
+      "components": {
+        "volume_score": 85.4,
+        "sentiment_score": 58.7,
+        "engagement_score": 100,
+        "trend_score": 75
+      },
+      "alerts": []
+    },
+    {
+      "entity": "CEN",
+      "type": "competitor",
+      "health_score": 77.2,
+      "health_category": "good",
+      "components": {
+        "volume_score": 83.5,
+        "sentiment_score": 58.6,
+        "engagement_score": 100,
+        "trend_score": 75
+      },
+      "alerts": []
+    },
+    {
+      "entity": "Vinhomes",
+      "type": "competitor",
+      "health_score": 75.8,
+      "health_category": "good",
+      "components": {
+        "volume_score": 80.6,
+        "sentiment_score": 56.5,
+        "engagement_score": 100,
+        "trend_score": 75
+      },
+      "alerts": []
+    },
+    {
+      "entity": "Hung Thinh",
+      "type": "competitor",
+      "health_score": 75.4,
+      "health_category": "good",
+      "components": {
+        "volume_score": 83.5,
+        "sentiment_score": 52.5,
+        "engagement_score": 100,
+        "trend_score": 75
+      },
+      "alerts": []
+    },
+    {
+      "entity": "Wyndham",
+      "type": "partner",
+      "health_score": 64.0,
+      "health_category": "good",
+      "components": {
+        "volume_score": 16.5,
+        "sentiment_score": 91.2,
+        "engagement_score": 100,
+        "trend_score": 50.0
+      },
+      "alerts": []
+    },
+    {
+      "entity": "AZVIDI",
+      "type": "brand",
+      "health_score": 58.7,
+      "health_category": "fair",
+      "components": {
+        "volume_score": 10.7,
+        "sentiment_score": 70.2,
+        "engagement_score": 100,
+        "trend_score": 60.0
+      },
+      "alerts": []
+    },
+    {
+      "entity": "Phú Long",
+      "type": "partner",
+      "health_score": 56.5,
+      "health_category": "fair",
+      "components": {
+        "volume_score": 18.4,
+        "sentiment_score": 73.0,
+        "engagement_score": 100,
+        "trend_score": 40.0
+      },
+      "alerts": [
+        {
+          "type": "sentiment_declining",
+          "severity": "info",
+          "message": "Sentiment is trending downward"
+        }
+      ]
+    },
+    {
+      "entity": "Vạn Xuân Group",
+      "type": "partner",
+      "health_score": 52.9,
+      "health_category": "fair",
+      "components": {
+        "volume_score": 9.7,
+        "sentiment_score": 60.0,
+        "engagement_score": 100,
+        "trend_score": 50.0
+      },
+      "alerts": []
+    },
+    {
+      "entity": "Vạn Xuân",
+      "type": "unknown",
+      "health_score": 43.7,
+      "health_category": "fair",
+      "components": {
+        "volume_score": 35.0,
+        "sentiment_score": 51.3,
+        "engagement_score": 22.8,
+        "trend_score": 60.0
+      },
+      "alerts": []
+    },
+    {
+      "entity": "VAN XUAN",
+      "type": "unknown",
+      "health_score": 34.8,
+      "health_category": "poor",
+      "components": {
+        "volume_score": 29.1,
+        "sentiment_score": 50.0,
+        "engagement_score": 0.0,
+        "trend_score": 50.0
+      },
+      "alerts": [
+        {
+          "type": "health_low",
+          "severity": "critical",
+          "message": "Brand health score is low (35)"
+        }
+      ]
+    },
+    {
+      "entity": "COKA",
+      "type": "unknown",
+      "health_score": 31.9,
+      "health_category": "poor",
+      "components": {
+        "volume_score": 24.3,
+        "sentiment_score": 44.6,
+        "engagement_score": 0.0,
+        "trend_score": 50.0
+      },
+      "alerts": [
+        {
+          "type": "health_low",
+          "severity": "critical",
+          "message": "Brand health score is low (32)"
+        }
+      ]
+    }
+  ],
+  "rankings": {
+    "sov_ranking": [
+      {
+        "brand": "Nam Group",
+        "type": "partner",
+        "mentions": 103,
+        "share_of_voice": 14.93,
+        "avg_sentiment": 0.224,
+        "total_engagement": 26271
+      },
+      {
+        "brand": "Đất Xanh",
+        "type": "partner",
+        "mentions": 96,
+        "share_of_voice": 13.91,
+        "avg_sentiment": 0.168,
+        "total_engagement": 22222
+      },
+      {
+        "brand": "Novaland",
+        "type": "competitor",
+        "mentions": 88,
+        "share_of_voice": 12.75,
+        "avg_sentiment": 0.173,
+        "total_engagement": 22075
+      },
+      {
+        "brand": "Hung Thinh",
+        "type": "competitor",
+        "mentions": 86,
+        "share_of_voice": 12.46,
+        "avg_sentiment": 0.051,
+        "total_engagement": 19600
+      },
+      {
+        "brand": "CEN",
+        "type": "competitor",
+        "mentions": 86,
+        "share_of_voice": 12.46,
+        "avg_sentiment": 0.171,
+        "total_engagement": 21509
+      },
+      {
+        "brand": "Vinhomes",
+        "type": "competitor",
+        "mentions": 83,
+        "share_of_voice": 12.03,
+        "avg_sentiment": 0.13,
+        "total_engagement": 20124
+      },
+      {
+        "brand": "Vạn Xuân",
+        "type": "unknown",
+        "mentions": 36,
+        "share_of_voice": 5.22,
+        "avg_sentiment": 0.027,
+        "total_engagement": 820
+      },
+      {
+        "brand": "VAN XUAN",
+        "type": "unknown",
+        "mentions": 30,
+        "share_of_voice": 4.35,
+        "avg_sentiment": 0,
+        "total_engagement": 0
+      },
+      {
+        "brand": "COKA",
+        "type": "unknown",
+        "mentions": 25,
+        "share_of_voice": 3.62,
+        "avg_sentiment": -0.108,
+        "total_engagement": 0
+      },
+      {
+        "brand": "Phú Long",
+        "type": "partner",
+        "mentions": 19,
+        "share_of_voice": 2.75,
+        "avg_sentiment": 0.459,
+        "total_engagement": 4139
+      }
+    ],
+    "sentiment_ranking": [
+      {
+        "entity": "Wyndham",
+        "avg_sentiment": 0.824,
+        "sentiment_stdev": 0.393,
+        "sentiment_distribution": {
+          "positive": 14,
+          "neutral": 3,
+          "negative": 0,
+          "percentages": {
+            "positive": 82.4,
+            "neutral": 17.6,
+            "negative": 0.0
+          }
+        },
+        "sentiment_velocity": 0.0,
+        "mention_count": 17,
+        "sentiment_trend": [
+          {
+            "date": "2026-03-24",
+            "sentiment": 0.824
+          }
+        ]
+      },
+      {
+        "entity": "Phú Long",
+        "avg_sentiment": 0.459,
+        "sentiment_stdev": 0.59,
+        "sentiment_distribution": {
+          "positive": 11,
+          "neutral": 7,
+          "negative": 1,
+          "percentages": {
+            "positive": 57.9,
+            "neutral": 36.8,
+            "negative": 5.3
+          }
+        },
+        "sentiment_velocity": -0.112,
+        "mention_count": 19,
+        "sentiment_trend": [
+          {
+            "date": "2026-03-24",
+            "sentiment": 0.471
+          },
+          {
+            "date": "2026-03-28",
+            "sentiment": 0.359
+          }
+        ]
+      },
+      {
+        "entity": "AZVIDI",
+        "avg_sentiment": 0.404,
+        "sentiment_stdev": 0.436,
+        "sentiment_distribution": {
+          "positive": 6,
+          "neutral": 5,
+          "negative": 0,
+          "percentages": {
+            "positive": 54.5,
+            "neutral": 45.5,
+            "negative": 0.0
+          }
+        },
+        "sentiment_velocity": 0.105,
+        "mention_count": 11,
+        "sentiment_trend": [
+          {
+            "date": "2026-03-24",
+            "sentiment": 0.375
+          },
+          {
+            "date": "2026-03-28",
+            "sentiment": 0.48
+          }
+        ]
+      },
+      {
+        "entity": "Nam Group",
+        "avg_sentiment": 0.224,
+        "sentiment_stdev": 0.391,
+        "sentiment_distribution": {
+          "positive": 70,
+          "neutral": 11,
+          "negative": 22,
+          "percentages": {
+            "positive": 68.0,
+            "neutral": 10.7,
+            "negative": 21.4
+          }
+        },
+        "sentiment_velocity": 0.0005,
+        "mention_count": 103,
+        "sentiment_trend": [
+          {
+            "date": "2026-02-28",
+            "sentiment": 0.237
+          },
+          {
+            "date": "2026-03-01",
+            "sentiment": 0.199
+          },
+          {
+            "date": "2026-03-02",
+            "sentiment": 0.206
+          },
+          {
+            "date": "2026-03-03",
+            "sentiment": 0.053
+          },
+          {
+            "date": "2026-03-04",
+            "sentiment": 0.302
+          },
+          {
+            "date": "2026-03-05",
+            "sentiment": 0.129
+          },
+          {
+            "date": "2026-03-06",
+            "sentiment": 0.257
+          },
+          {
+            "date": "2026-03-07",
+            "sentiment": 0.281
+          },
+          {
+            "date": "2026-03-08",
+            "sentiment": 0.317
+          },
+          {
+            "date": "2026-03-09",
+            "sentiment": 0.196
+          },
+          {
+            "date": "2026-03-10",
+            "sentiment": 0.467
+          },
+          {
+            "date": "2026-03-11",
+            "sentiment": 0.252
+          },
+          {
+            "date": "2026-03-12",
+            "sentiment": 0.287
+          },
+          {
+            "date": "2026-03-13",
+            "sentiment": 0.078
+          },
+          {
+            "date": "2026-03-14",
+            "sentiment": 0.119
+          },
+          {
+            "date": "2026-03-15",
+            "sentiment": 0.415
+          },
+          {
+            "date": "2026-03-16",
+            "sentiment": 0.453
+          },
+          {
+            "date": "2026-03-17",
+            "sentiment": 0.148
+          },
+          {
+            "date": "2026-03-18",
+            "sentiment": 0.234
+          },
+          {
+            "date": "2026-03-19",
+            "sentiment": 0.158
+          },
+          {
+            "date": "2026-03-20",
+            "sentiment": 0.123
+          },
+          {
+            "date": "2026-03-21",
+            "sentiment": 0.348
+          },
+          {
+            "date": "2026-03-22",
+            "sentiment": 0.394
+          },
+          {
+            "date": "2026-03-23",
+            "sentiment": 0.07
+          },
+          {
+            "date": "2026-03-24",
+            "sentiment": 0.24
+          },
+          {
+            "date": "2026-03-25",
+            "sentiment": 0.466
+          },
+          {
+            "date": "2026-03-28",
+            "sentiment": -0.022
+          }
+        ]
+      },
+      {
+        "entity": "Vạn Xuân Group",
+        "avg_sentiment": 0.2,
+        "sentiment_stdev": 0.789,
+        "sentiment_distribution": {
+          "positive": 4,
+          "neutral": 4,
+          "negative": 2,
+          "percentages": {
+            "positive": 40.0,
+            "neutral": 40.0,
+            "negative": 20.0
+          }
+        },
+        "sentiment_velocity": 0.0,
+        "mention_count": 10,
+        "sentiment_trend": [
+          {
+            "date": "2026-03-24",
+            "sentiment": 0.2
+          }
+        ]
+      },
+      {
+        "entity": "Novaland",
+        "avg_sentiment": 0.173,
+        "sentiment_stdev": 0.281,
+        "sentiment_distribution": {
+          "positive": 49,
+          "neutral": 24,
+          "negative": 15,
+          "percentages": {
+            "positive": 55.7,
+            "neutral": 27.3,
+            "negative": 17.0
+          }
+        },
+        "sentiment_velocity": -0.0038,
+        "mention_count": 88,
+        "sentiment_trend": [
+          {
+            "date": "2026-02-28",
+            "sentiment": 0.231
+          },
+          {
+            "date": "2026-03-01",
+            "sentiment": 0.07
+          },
+          {
+            "date": "2026-03-02",
+            "sentiment": 0.747
+          },
+          {
+            "date": "2026-03-03",
+            "sentiment": 0.19
+          },
+          {
+            "date": "2026-03-04",
+            "sentiment": 0.092
+          },
+          {
+            "date": "2026-03-05",
+            "sentiment": 0.451
+          },
+          {
+            "date": "2026-03-06",
+            "sentiment": 0.111
+          },
+          {
+            "date": "2026-03-07",
+            "sentiment": 0.347
+          },
+          {
+            "date": "2026-03-08",
+            "sentiment": -0.048
+          },
+          {
+            "date": "2026-03-09",
+            "sentiment": 0.289
+          },
+          {
+            "date": "2026-03-10",
+            "sentiment": 0.283
+          },
+          {
+            "date": "2026-03-11",
+            "sentiment": 0.005
+          },
+          {
+            "date": "2026-03-12",
+            "sentiment": 0.22
+          },
+          {
+            "date": "2026-03-13",
+            "sentiment": -0.115
+          },
+          {
+            "date": "2026-03-14",
+            "sentiment": 0.444
+          },
+          {
+            "date": "2026-03-15",
+            "sentiment": -0.169
+          },
+          {
+            "date": "2026-03-16",
+            "sentiment": 0.005
+          },
+          {
+            "date": "2026-03-17",
+            "sentiment": 0.033
+          },
+          {
+            "date": "2026-03-18",
+            "sentiment": 0.108
+          },
+          {
+            "date": "2026-03-19",
+            "sentiment": 0.204
+          },
+          {
+            "date": "2026-03-20",
+            "sentiment": 0.065
+          },
+          {
+            "date": "2026-03-21",
+            "sentiment": 0.153
+          },
+          {
+            "date": "2026-03-22",
+            "sentiment": 0.302
+          },
+          {
+            "date": "2026-03-23",
+            "sentiment": 0.3
+          },
+          {
+            "date": "2026-03-24",
+            "sentiment": -0.007
+          },
+          {
+            "date": "2026-03-25",
+            "sentiment": 0.495
+          }
+        ]
+      },
+      {
+        "entity": "CEN",
+        "avg_sentiment": 0.171,
+        "sentiment_stdev": 0.335,
+        "sentiment_distribution": {
+          "positive": 52,
+          "neutral": 21,
+          "negative": 13,
+          "percentages": {
+            "positive": 60.5,
+            "neutral": 24.4,
+            "negative": 15.1
+          }
+        },
+        "sentiment_velocity": -0.0049,
+        "mention_count": 86,
+        "sentiment_trend": [
+          {
+            "date": "2026-02-28",
+            "sentiment": 0.334
+          },
+          {
+            "date": "2026-03-01",
+            "sentiment": 0.147
+          },
+          {
+            "date": "2026-03-02",
+            "sentiment": 0.202
+          },
+          {
+            "date": "2026-03-03",
+            "sentiment": 0.364
+          },
+          {
+            "date": "2026-03-04",
+            "sentiment": 0.646
+          },
+          {
+            "date": "2026-03-05",
+            "sentiment": -0.027
+          },
+          {
+            "date": "2026-03-06",
+            "sentiment": 0.162
+          },
+          {
+            "date": "2026-03-07",
+            "sentiment": 0.217
+          },
+          {
+            "date": "2026-03-08",
+            "sentiment": 0.26
+          },
+          {
+            "date": "2026-03-09",
+            "sentiment": 0.314
+          },
+          {
+            "date": "2026-03-10",
+            "sentiment": 0.345
+          },
+          {
+            "date": "2026-03-11",
+            "sentiment": -0.141
+          },
+          {
+            "date": "2026-03-12",
+            "sentiment": 0.063
+          },
+          {
+            "date": "2026-03-13",
+            "sentiment": -0.164
+          },
+          {
+            "date": "2026-03-14",
+            "sentiment": 0.215
+          },
+          {
+            "date": "2026-03-15",
+            "sentiment": 0.058
+          },
+          {
+            "date": "2026-03-16",
+            "sentiment": 0.313
+          },
+          {
+            "date": "2026-03-17",
+            "sentiment": 0.271
+          },
+          {
+            "date": "2026-03-18",
+            "sentiment": 0.151
+          },
+          {
+            "date": "2026-03-19",
+            "sentiment": 0.401
+          },
+          {
+            "date": "2026-03-20",
+            "sentiment": 0.231
+          },
+          {
+            "date": "2026-03-21",
+            "sentiment": 0.364
+          },
+          {
+            "date": "2026-03-22",
+            "sentiment": 0.147
+          },
+          {
+            "date": "2026-03-23",
+            "sentiment": 0.178
+          },
+          {
+            "date": "2026-03-24",
+            "sentiment": -0.095
+          },
+          {
+            "date": "2026-03-25",
+            "sentiment": 0.264
+          },
+          {
+            "date": "2026-03-27",
+            "sentiment": 0.0
+          }
+        ]
+      },
+      {
+        "entity": "Đất Xanh",
+        "avg_sentiment": 0.168,
+        "sentiment_stdev": 0.448,
+        "sentiment_distribution": {
+          "positive": 59,
+          "neutral": 20,
+          "negative": 17,
+          "percentages": {
+            "positive": 61.5,
+            "neutral": 20.8,
+            "negative": 17.7
+          }
+        },
+        "sentiment_velocity": -0.0127,
+        "mention_count": 96,
+        "sentiment_trend": [
+          {
+            "date": "2026-02-28",
+            "sentiment": 0.525
+          },
+          {
+            "date": "2026-03-01",
+            "sentiment": 0.475
+          },
+          {
+            "date": "2026-03-02",
+            "sentiment": 0.016
+          },
+          {
+            "date": "2026-03-03",
+            "sentiment": 0.091
+          },
+          {
+            "date": "2026-03-04",
+            "sentiment": 0.394
+          },
+          {
+            "date": "2026-03-05",
+            "sentiment": 0.316
+          },
+          {
+            "date": "2026-03-06",
+            "sentiment": 0.199
+          },
+          {
+            "date": "2026-03-07",
+            "sentiment": 0.18
+          },
+          {
+            "date": "2026-03-08",
+            "sentiment": 0.474
+          },
+          {
+            "date": "2026-03-09",
+            "sentiment": 0.424
+          },
+          {
+            "date": "2026-03-10",
+            "sentiment": 0.238
+          },
+          {
+            "date": "2026-03-11",
+            "sentiment": 0.381
+          },
+          {
+            "date": "2026-03-12",
+            "sentiment": 0.458
+          },
+          {
+            "date": "2026-03-13",
+            "sentiment": 0.368
+          },
+          {
+            "date": "2026-03-14",
+            "sentiment": 0.084
+          },
+          {
+            "date": "2026-03-15",
+            "sentiment": 0.206
+          },
+          {
+            "date": "2026-03-16",
+            "sentiment": 0.321
+          },
+          {
+            "date": "2026-03-17",
+            "sentiment": 0.154
+          },
+          {
+            "date": "2026-03-18",
+            "sentiment": 0.467
+          },
+          {
+            "date": "2026-03-19",
+            "sentiment": 0.2
+          },
+          {
+            "date": "2026-03-20",
+            "sentiment": 0.183
+          },
+          {
+            "date": "2026-03-21",
+            "sentiment": 0.054
+          },
+          {
+            "date": "2026-03-22",
+            "sentiment": 0.166
+          },
+          {
+            "date": "2026-03-23",
+            "sentiment": 0.271
+          },
+          {
+            "date": "2026-03-24",
+            "sentiment": -0.555
+          },
+          {
+            "date": "2026-03-25",
+            "sentiment": -0.136
+          },
+          {
+            "date": "2026-03-28",
+            "sentiment": 0.278
+          }
+        ]
+      },
+      {
+        "entity": "Vinhomes",
+        "avg_sentiment": 0.13,
+        "sentiment_stdev": 0.299,
+        "sentiment_distribution": {
+          "positive": 42,
+          "neutral": 25,
+          "negative": 16,
+          "percentages": {
+            "positive": 50.6,
+            "neutral": 30.1,
+            "negative": 19.3
+          }
+        },
+        "sentiment_velocity": -0.0007,
+        "mention_count": 83,
+        "sentiment_trend": [
+          {
+            "date": "2026-02-28",
+            "sentiment": 0.307
+          },
+          {
+            "date": "2026-03-01",
+            "sentiment": 0.057
+          },
+          {
+            "date": "2026-03-02",
+            "sentiment": 0.198
+          },
+          {
+            "date": "2026-03-03",
+            "sentiment": 0.334
+          },
+          {
+            "date": "2026-03-04",
+            "sentiment": -0.212
+          },
+          {
+            "date": "2026-03-05",
+            "sentiment": 0.432
+          },
+          {
+            "date": "2026-03-06",
+            "sentiment": -0.454
+          },
+          {
+            "date": "2026-03-07",
+            "sentiment": -0.005
+          },
+          {
+            "date": "2026-03-08",
+            "sentiment": 0.304
+          },
+          {
+            "date": "2026-03-09",
+            "sentiment": 0.176
+          },
+          {
+            "date": "2026-03-10",
+            "sentiment": 0.175
+          },
+          {
+            "date": "2026-03-11",
+            "sentiment": 0.112
+          },
+          {
+            "date": "2026-03-12",
+            "sentiment": 0.117
+          },
+          {
+            "date": "2026-03-13",
+            "sentiment": -0.01
+          },
+          {
+            "date": "2026-03-14",
+            "sentiment": -0.046
+          },
+          {
+            "date": "2026-03-15",
+            "sentiment": 0.062
+          },
+          {
+            "date": "2026-03-16",
+            "sentiment": 0.257
+          },
+          {
+            "date": "2026-03-17",
+            "sentiment": 0.287
+          },
+          {
+            "date": "2026-03-18",
+            "sentiment": 0.305
+          },
+          {
+            "date": "2026-03-19",
+            "sentiment": 0.191
+          },
+          {
+            "date": "2026-03-20",
+            "sentiment": 0.181
+          },
+          {
+            "date": "2026-03-21",
+            "sentiment": 0.06
+          },
+          {
+            "date": "2026-03-22",
+            "sentiment": 0.207
+          },
+          {
+            "date": "2026-03-23",
+            "sentiment": 0.319
+          },
+          {
+            "date": "2026-03-24",
+            "sentiment": 0.055
+          },
+          {
+            "date": "2026-03-25",
+            "sentiment": -0.138
+          },
+          {
+            "date": "2026-03-27",
+            "sentiment": 0.0
+          }
+        ]
+      },
+      {
+        "entity": "Hung Thinh",
+        "avg_sentiment": 0.051,
+        "sentiment_stdev": 0.386,
+        "sentiment_distribution": {
+          "positive": 37,
+          "neutral": 22,
+          "negative": 27,
+          "percentages": {
+            "positive": 43.0,
+            "neutral": 25.6,
+            "negative": 31.4
+          }
+        },
+        "sentiment_velocity": -0.0046,
+        "mention_count": 86,
+        "sentiment_trend": [
+          {
+            "date": "2026-02-28",
+            "sentiment": 0.089
+          },
+          {
+            "date": "2026-03-01",
+            "sentiment": 0.288
+          },
+          {
+            "date": "2026-03-02",
+            "sentiment": -0.074
+          },
+          {
+            "date": "2026-03-03",
+            "sentiment": 0.138
+          },
+          {
+            "date": "2026-03-04",
+            "sentiment": 0.217
+          },
+          {
+            "date": "2026-03-05",
+            "sentiment": 0.228
+          },
+          {
+            "date": "2026-03-06",
+            "sentiment": 0.108
+          },
+          {
+            "date": "2026-03-07",
+            "sentiment": 0.119
+          },
+          {
+            "date": "2026-03-08",
+            "sentiment": -0.27
+          },
+          {
+            "date": "2026-03-09",
+            "sentiment": -0.169
+          },
+          {
+            "date": "2026-03-10",
+            "sentiment": -0.294
+          },
+          {
+            "date": "2026-03-11",
+            "sentiment": 0.177
+          },
+          {
+            "date": "2026-03-12",
+            "sentiment": 0.49
+          },
+          {
+            "date": "2026-03-13",
+            "sentiment": 0.21
+          },
+          {
+            "date": "2026-03-14",
+            "sentiment": -0.073
+          },
+          {
+            "date": "2026-03-15",
+            "sentiment": 0.131
+          },
+          {
+            "date": "2026-03-16",
+            "sentiment": 0.048
+          },
+          {
+            "date": "2026-03-17",
+            "sentiment": 0.092
+          },
+          {
+            "date": "2026-03-18",
+            "sentiment": -0.193
+          },
+          {
+            "date": "2026-03-19",
+            "sentiment": 0.121
+          },
+          {
+            "date": "2026-03-20",
+            "sentiment": -0.241
+          },
+          {
+            "date": "2026-03-21",
+            "sentiment": 0.211
+          },
+          {
+            "date": "2026-03-22",
+            "sentiment": 0.189
+          },
+          {
+            "date": "2026-03-23",
+            "sentiment": 0.208
+          },
+          {
+            "date": "2026-03-24",
+            "sentiment": -0.191
+          },
+          {
+            "date": "2026-03-25",
+            "sentiment": -0.098
+          }
+        ]
+      }
+    ],
+    "health_ranking": [
+      {
+        "entity": "Nam Group",
+        "type": "partner",
+        "health_score": 82.1,
+        "health_category": "excellent",
+        "components": {
+          "volume_score": 100,
+          "sentiment_score": 61.2,
+          "engagement_score": 100,
+          "trend_score": 75
+        },
+        "alerts": []
+      },
+      {
+        "entity": "Đất Xanh",
+        "type": "partner",
+        "health_score": 79.6,
+        "health_category": "good",
+        "components": {
+          "volume_score": 93.2,
+          "sentiment_score": 58.4,
+          "engagement_score": 100,
+          "trend_score": 75
+        },
+        "alerts": []
+      },
+      {
+        "entity": "Novaland",
+        "type": "competitor",
+        "health_score": 77.7,
+        "health_category": "good",
+        "components": {
+          "volume_score": 85.4,
+          "sentiment_score": 58.7,
+          "engagement_score": 100,
+          "trend_score": 75
+        },
+        "alerts": []
+      },
+      {
+        "entity": "CEN",
+        "type": "competitor",
+        "health_score": 77.2,
+        "health_category": "good",
+        "components": {
+          "volume_score": 83.5,
+          "sentiment_score": 58.6,
+          "engagement_score": 100,
+          "trend_score": 75
+        },
+        "alerts": []
+      },
+      {
+        "entity": "Vinhomes",
+        "type": "competitor",
+        "health_score": 75.8,
+        "health_category": "good",
+        "components": {
+          "volume_score": 80.6,
+          "sentiment_score": 56.5,
+          "engagement_score": 100,
+          "trend_score": 75
+        },
+        "alerts": []
+      },
+      {
+        "entity": "Hung Thinh",
+        "type": "competitor",
+        "health_score": 75.4,
+        "health_category": "good",
+        "components": {
+          "volume_score": 83.5,
+          "sentiment_score": 52.5,
+          "engagement_score": 100,
+          "trend_score": 75
+        },
+        "alerts": []
+      },
+      {
+        "entity": "Wyndham",
+        "type": "partner",
+        "health_score": 64.0,
+        "health_category": "good",
+        "components": {
+          "volume_score": 16.5,
+          "sentiment_score": 91.2,
+          "engagement_score": 100,
+          "trend_score": 50.0
+        },
+        "alerts": []
+      },
+      {
+        "entity": "AZVIDI",
+        "type": "brand",
+        "health_score": 58.7,
+        "health_category": "fair",
+        "components": {
+          "volume_score": 10.7,
+          "sentiment_score": 70.2,
+          "engagement_score": 100,
+          "trend_score": 60.0
+        },
+        "alerts": []
+      },
+      {
+        "entity": "Phú Long",
+        "type": "partner",
+        "health_score": 56.5,
+        "health_category": "fair",
+        "components": {
+          "volume_score": 18.4,
+          "sentiment_score": 73.0,
+          "engagement_score": 100,
+          "trend_score": 40.0
+        },
+        "alerts": [
+          {
+            "type": "sentiment_declining",
+            "severity": "info",
+            "message": "Sentiment is trending downward"
+          }
+        ]
+      },
+      {
+        "entity": "Vạn Xuân Group",
+        "type": "partner",
+        "health_score": 52.9,
+        "health_category": "fair",
+        "components": {
+          "volume_score": 9.7,
+          "sentiment_score": 60.0,
+          "engagement_score": 100,
+          "trend_score": 50.0
+        },
+        "alerts": []
+      }
+    ]
+  },
+  "historical_comparison": null,
+  "insights": [
+    {
+      "type": "sov_leader",
+      "priority": "high",
+      "message": "Nam Group leads Share of Voice at 14.9%",
+      "data": {
+        "brand": "Nam Group",
+        "type": "partner",
+        "mentions": 103,
+        "share_of_voice": 14.93,
+        "avg_sentiment": 0.224,
+        "total_engagement": 26271
+      }
+    },
+    {
+      "type": "sentiment_leader",
+      "priority": "high",
+      "message": "Wyndham has highest sentiment (0.82)",
+      "data": {
+        "entity": "Wyndham",
+        "sentiment": 0.824
+      }
+    },
+    {
+      "type": "health_average",
+      "priority": "medium",
+      "message": "Average brand health score: 62.3/100",
+      "data": {
+        "average": 62.33076923076923
+      }
+    },
+    {
+      "type": "health_warning",
+      "priority": "high",
+      "message": "VAN XUAN has low health score (35)",
+      "data": {
+        "entity": "VAN XUAN",
+        "type": "unknown",
+        "health_score": 34.8,
+        "health_category": "poor",
+        "components": {
+          "volume_score": 29.1,
+          "sentiment_score": 50.0,
+          "engagement_score": 0.0,
+          "trend_score": 50.0
+        },
+        "alerts": [
+          {
+            "type": "health_low",
+            "severity": "critical",
+            "message": "Brand health score is low (35)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "health_warning",
+      "priority": "high",
+      "message": "COKA has low health score (32)",
+      "data": {
+        "entity": "COKA",
+        "type": "unknown",
+        "health_score": 31.9,
+        "health_category": "poor",
+        "components": {
+          "volume_score": 24.3,
+          "sentiment_score": 44.6,
+          "engagement_score": 0.0,
+          "trend_score": 50.0
+        },
+        "alerts": [
+          {
+            "type": "health_low",
+            "severity": "critical",
+            "message": "Brand health score is low (32)"
+          }
+        ]
+      }
+    }
+  ],
+  "recommendations": [
+    {
+      "entity": "VAN XUAN",
+      "priority": "high",
+      "category": "health",
+      "recommendation": "Investigate negative factors affecting VAN XUAN's brand health. Focus on engagement increase.",
+      "action_items": [
+        "Monitor VAN XUAN's mentions more frequently",
+        "Address any emerging negative trends",
+        "Evaluate marketing campaign effectiveness"
+      ]
+    },
+    {
+      "entity": "COKA",
+      "priority": "high",
+      "category": "health",
+      "recommendation": "Investigate negative factors affecting COKA's brand health. Focus on sentiment improvement.",
+      "action_items": [
+        "Monitor COKA's mentions more frequently",
+        "Address any emerging negative trends",
+        "Evaluate marketing campaign effectiveness"
+      ]
+    },
+    {
+      "entity": "Vạn Xuân",
+      "priority": "medium",
+      "category": "visibility",
+      "recommendation": "Vạn Xuân has low Share of Voice (5.2%). Consider increasing content marketing efforts.",
+      "action_items": [
+        "Increase social media content frequency",
+        "Engage with user-generated content",
+        "Monitor competitor strategies for inspiration"
+      ]
+    },
+    {
+      "entity": "VAN XUAN",
+      "priority": "medium",
+      "category": "visibility",
+      "recommendation": "VAN XUAN has low Share of Voice (4.3%). Consider increasing content marketing efforts.",
+      "action_items": [
+        "Increase social media content frequency",
+        "Engage with user-generated content",
+        "Monitor competitor strategies for inspiration"
+      ]
+    },
+    {
+      "entity": "COKA",
+      "priority": "medium",
+      "category": "visibility",
+      "recommendation": "COKA has low Share of Voice (3.6%). Consider increasing content marketing efforts.",
+      "action_items": [
+        "Increase social media content frequency",
+        "Engage with user-generated content",
+        "Monitor competitor strategies for inspiration"
+      ]
+    }
+  ]
+}

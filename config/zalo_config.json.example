@@ -1,0 +1,20 @@
+{
+  "oa_id": "YOUR_ZALO_OA_ID",
+  "oa_access_token": "YOUR_OA_ACCESS_TOKEN",
+  "refresh_token": "YOUR_REFRESH_TOKEN_OPTIONAL",
+  
+  "group_ids": [],
+  "brand_keywords": ["AZVIDI", "COKA", "Phú Long", "Vạn Xuân", "Nam Group", "Đất Xanh"],
+  
+  "collection": {
+    "message_limit": 100,
+    "include_articles": true,
+    "include_messages": true,
+    "schedule_hours": 6
+  },
+  
+  "auto_response": {
+    "enabled": false,
+    "welcome_message": "Cảm ơn bạn đã liên hệ AZVIDI!"
+  }
+}

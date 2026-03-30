@@ -1,0 +1,17 @@
+{
+  "client_key": "YOUR_TIKTOK_CLIENT_KEY",
+  "client_secret": "YOUR_TIKTOK_CLIENT_SECRET",
+  "access_token": "YOUR_ACCESS_TOKEN",
+  "refresh_token": "YOUR_REFRESH_TOKEN",
+  "advertiser_id": "YOUR_ADVERTISER_ID_OPTIONAL",
+  
+  "hashtags": ["AZVIDI", "PhuLong", "BatDongSan", "NhaDep", "DiaOc"],
+  "usernames": [],
+  "brand_keywords": ["AZVIDI", "COKA", "Phú Long", "Vạn Xuân", "Nam Group"],
+  
+  "collection": {
+    "videos_per_hashtag": 50,
+    "comments_per_video": 100,
+    "schedule_hours": 6
+  }
+}

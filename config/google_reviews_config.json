@@ -1,0 +1,89 @@
+{
+  "enabled": true,
+  "api_key": null,
+  "projects": {
+    "Happy One Central": {
+      "google_place_id": null,
+      "google_maps_url": "https://www.google.com/maps/place/Happy+One+Central/@10.975556,106.671389,17z/",
+      "search_query": "Happy One Central Thủ Dầu Một Bình Dương",
+      "keywords": ["happy one central", "happy one", "thủ dầu một", "bình dương"],
+      "developer": "Phú Long"
+    },
+    "Celesta Rise": {
+      "google_place_id": null,
+      "google_maps_url": null,
+      "search_query": "Celesta Rise Nhà Bè Hồ Chí Minh",
+      "keywords": ["celesta rise", "celestà", "nhà bè", "phú long"],
+      "developer": "Phú Long"
+    },
+    "Celesta Heights": {
+      "google_place_id": null,
+      "google_maps_url": "https://www.google.com/maps/place/Celesta+Heights/@10.695556,106.701389,17z/",
+      "search_query": "Celesta Heights Nguyễn Hữu Thọ Nhà Bè Hồ Chí Minh",
+      "keywords": ["celesta heights", "nhà bè", "nguyễn hữu thọ", "phú long"],
+      "developer": "Phú Long"
+    },
+    "Gem Sky World": {
+      "google_place_id": null,
+      "google_maps_url": "https://www.google.com/maps/place/Gem+Sky+World/@10.755556,106.981389,17z/",
+      "search_query": "Gem Sky World Long Đức Đồng Nai",
+      "keywords": ["gem sky world", "gem sky", "long đức", "đồng nai", "đất xanh"],
+      "developer": "Đất Xanh"
+    },
+    "Thanh Long Bay": {
+      "google_place_id": null,
+      "google_maps_url": "https://www.google.com/maps/place/Thanh+Long+Bay/@10.785556,107.951389,17z/",
+      "search_query": "Thanh Long Bay Mũi Kê Gà Bình Thuận",
+      "keywords": ["thanh long bay", "mũi kê gà", "bình thuận", "phú long"],
+      "developer": "Phú Long"
+    },
+    "Mailand Hanoi City": {
+      "google_place_id": null,
+      "google_maps_url": "https://www.google.com/maps/place/Mailand+Hanoi+City/@21.011667,105.721389,17z/",
+      "search_query": "Mailand Hanoi City An Khánh Hoài Đức Hà Nội",
+      "keywords": ["mailand hanoi city", "mailand", "an khánh", "hoài đức", "hà nội"],
+      "developer": "Unknown"
+    },
+    "Dragon City South Saigon": {
+      "google_place_id": null,
+      "google_maps_url": "https://www.google.com/maps/place/Dragon+City/@10.705556,106.701389,17z/",
+      "search_query": "Dragon City South Saigon Nguyễn Hữu Thọ Nhà Bè",
+      "keywords": ["dragon city", "south saigon", "nhà bè", "nguyễn hữu thọ"],
+      "developer": "Unknown"
+    }
+  },
+  "high_intent_keywords": {
+    "transactional": [
+      "mua căn hộ",
+      "bảng giá dự án",
+      "chính sách thanh toán",
+      "căn hộ mẫu",
+      "đặt cọc"
+    ],
+    "commercial": [
+      "so sánh dự án",
+      "đánh giá dự án",
+      "uy tín không",
+      "có nên mua",
+      "review"
+    ],
+    "progress_trust": [
+      "tiến độ xây dựng",
+      "tiến độ dự án",
+      "hình ảnh thực tế",
+      "sổ hồng",
+      "pháp lý"
+    ]
+  },
+  "scraper_settings": {
+    "max_reviews_per_project": 100,
+    "min_delay_seconds": 2,
+    "max_delay_seconds": 6,
+    "retry_attempts": 3
+  },
+  "user_agents": [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2 Safari/605.1.15",
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+  ]
+}

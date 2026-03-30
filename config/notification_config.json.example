@@ -1,0 +1,26 @@
+{
+  "email": {
+    "enabled": true,
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 587,
+    "smtp_user": "your-email@gmail.com",
+    "smtp_password": "your-app-password",
+    "from_email": "alerts@azvidi.com",
+    "recipients": ["team@azvidi.com"],
+    "severity_filter": ["high", "critical"]
+  },
+  "telegram": {
+    "enabled": true,
+    "bot_token": "YOUR_TELEGRAM_BOT_TOKEN",
+    "chat_ids": ["CHAT_ID_1", "CHAT_ID_2"],
+    "severity_filter": ["medium", "high", "critical"]
+  },
+  "webhook": {
+    "enabled": false,
+    "url": "https://your-webhook.com/alerts",
+    "headers": {
+      "Authorization": "Bearer YOUR_TOKEN"
+    },
+    "severity_filter": ["critical"]
+  }
+}

@@ -1,0 +1,25 @@
+{
+    "app_id": "YOUR_FACEBOOK_APP_ID",
+    "app_secret": "YOUR_FACEBOOK_APP_SECRET",
+    "page_access_token": "YOUR_PAGE_ACCESS_TOKEN",
+    "user_access_token": "YOUR_USER_ACCESS_TOKEN_OPTIONAL",
+    "page_tokens": {
+        "PAGE_ID_1": "PAGE_ACCESS_TOKEN_1"
+    },
+    "pages_to_monitor": [],
+    "brand_keywords": [
+        "AZVIDI",
+        "Phú Long",
+        "Vạn Xuân",
+        "Nam Group",
+        "Wyndham",
+        "Đất Xanh",
+        "CEN",
+        "Vinhomes"
+    ],
+    "collection": {
+        "days_back": 7,
+        "max_posts_per_page": 50,
+        "schedule_hours": 6
+    }
+}

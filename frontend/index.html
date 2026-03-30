@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Listening Dashboard - AZVIDI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --accent-blue: #3b82f6;
+            --accent-blue-light: #60a5fa;
+            --accent-green: #22c55e;
+            --accent-red: #ef4444;
+            --accent-yellow: #eab308;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: rgba(148, 163, 184, 0.1);
+            --shadow-lg: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            background-image: 
+                radial-gradient(ellipse at top left, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(30, 41, 59, 0.8) 100%);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px -3px rgba(59, 130, 246, 0.4);
+        }
+        
+        .logo-icon i {
+            font-size: 1.25rem;
+            color: white;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-blue-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .time-selector {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            color: var(--accent-blue-light);
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .time-selector:hover {
+            background: rgba(59, 130, 246, 0.2);
+        }
+        
+        .time-selector option {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        
+        .refresh-btn {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+        
+        .refresh-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px -3px rgba(59, 130, 246, 0.5);
+        }
+        
+        .refresh-btn.loading i {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .last-update {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        
+        .last-update span {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--bg-card) 0%, rgba(30, 41, 59, 0.5) 100%);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--stat-color, var(--accent-blue)), transparent);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+        
+        .stat-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            background: var(--stat-bg, rgba(59, 130, 246, 0.15));
+            color: var(--stat-color, var(--accent-blue));
+        }
+        
+        .stat-trend {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.5rem;
+            border-radius: 20px;
+        }
+        
+        .stat-trend.up {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+        }
+        
+        .stat-trend.down {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+        
+        .stat-trend.neutral {
+            background: rgba(148, 163, 184, 0.15);
+            color: var(--text-muted);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-blue-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        /* Stat card color variants */
+        .stat-card.blue { --stat-color: #3b82f6; --stat-bg: rgba(59, 130, 246, 0.15); }
+        .stat-card.green { --stat-color: #22c55e; --stat-bg: rgba(34, 197, 94, 0.15); }
+        .stat-card.red { --stat-color: #ef4444; --stat-bg: rgba(239, 68, 68, 0.15); }
+        .stat-card.purple { --stat-color: #8b5cf6; --stat-bg: rgba(139, 92, 246, 0.15); }
+        .stat-card.cyan { --stat-color: #06b6d4; --stat-bg: rgba(6, 182, 212, 0.15); }
+        .stat-card.yellow { --stat-color: #eab308; --stat-bg: rgba(234, 179, 8, 0.15); }
+        
+        /* Charts Grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .chart-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .chart-card:hover {
+            border-color: rgba(59, 130, 246, 0.2);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .chart-card.full-width {
+            grid-column: span 2;
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .chart-title {
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .chart-title i {
+            color: var(--accent-blue);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 280px;
+        }
+        
+        .chart-container.small {
+            height: 200px;
+        }
+        
+        /* Brands/Entities Section */
+        .brands-section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .brands-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+        
+        .brand-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .brand-item:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+        
+        .brand-name {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        
+        .brand-label {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .brand-label.positive {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+        }
+        
+        .brand-label.negative {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+        
+        .brand-label.neutral {
+            background: rgba(148, 163, 184, 0.15);
+            color: var(--text-muted);
+        }
+        
+        .brand-stats {
+            text-align: right;
+            font-size: 0.875rem;
+        }
+        
+        .brand-mentions {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .brand-sentiment {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        
+        /* Competitors Table */
+        .competitors-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 0.875rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        th {
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        tr:hover td {
+            background: rgba(59, 130, 246, 0.05);
+        }
+        
+        td {
+            font-size: 0.875rem;
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .status-badge.positive {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+        }
+        
+        .status-badge.negative {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+        
+        .status-badge.neutral {
+            background: rgba(148, 163, 184, 0.15);
+            color: var(--text-muted);
+        }
+        
+        /* Mentions Feed */
+        .mentions-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+        
+        .mentions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .mentions-filter {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+        }
+        
+        .mentions-filter option {
+            background: var(--bg-secondary);
+        }
+        
+        .mention-item {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+        
+        .mention-item:hover {
+            border-color: rgba(59, 130, 246, 0.3);
+            background: rgba(59, 130, 246, 0.05);
+        }
+        
+        .mention-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .mention-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .mention-author {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .mention-platform {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.125rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-blue-light);
+        }
+        
+        .mention-brand {
+            padding: 0.125rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            background: rgba(139, 92, 246, 0.15);
+            color: #a78bfa;
+        }
+        
+        .mention-sentiment {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        
+        .mention-sentiment.positive {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+        }
+        
+        .mention-sentiment.negative {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+        
+        .mention-sentiment.neutral {
+            background: rgba(148, 163, 184, 0.15);
+            color: var(--text-muted);
+        }
+        
+        .mention-content {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .mention-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.75rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        
+        .mention-link {
+            color: var(--accent-blue-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .mention-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        /* Platform Icons */
+        .platform-icon {
+            width: 20px;
+            height: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 3px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.5);
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 2rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-card.full-width {
+                grid-column: span 1;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .brands-section {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .header-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .last-update {
+                display: none;
+            }
+            
+            .chart-container {
+                height: 220px;
+            }
+        }
+        
+        /* Loading Animation */
+        .loading-spinner {
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+        
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.2s ease;
+        }
+        
+        .tab-btn:hover {
+            color: var(--text-primary);
+            background: rgba(59, 130, 246, 0.1);
+        }
+        
+        .tab-btn.active {
+            color: var(--accent-blue-light);
+            background: rgba(59, 130, 246, 0.15);
+            border-bottom: 2px solid var(--accent-blue);
+            margin-bottom: -0.5rem;
+        }
+        
+        /* Progress Bar */
+        .progress-bar-container {
+            margin-bottom: 1rem;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.25rem;
+            font-size: 0.875rem;
+        }
+        
+        .progress-label span:first-child {
+            color: var(--text-secondary);
+        }
+        
+        .progress-label span:last-child {
+            color: var(--text-muted);
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-fill.blue { background: linear-gradient(90deg, var(--accent-blue), #60a5fa); }
+        .progress-fill.green { background: linear-gradient(90deg, var(--accent-green), #4ade80); }
+        .progress-fill.red { background: linear-gradient(90deg, var(--accent-red), #f87171); }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Social Listening</span>
+                    <span class="logo-subtitle">AZVIDI Real Estate</span>
+                </div>
+            </div>
+            
+            <div class="header-controls">
+                <select id="timeRange" class="time-selector">
+                    <option value="7">7 ngày qua</option>
+                    <option value="14">14 ngày qua</option>
+                    <option value="30">30 ngày qua</option>
+                </select>
+                <select id="brandFilter" class="time-selector">
+                    <option value="">Tất cả thương hiệu</option>
+                </select>
+                <button onclick="refreshData()" class="refresh-btn" id="refreshBtn">
+                    <i class="fas fa-sync-alt"></i>
+                    <span>Refresh</span>
+                </button>
+                <a href="response-assistant.html" class="refresh-btn" style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); text-decoration: none;">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Response</span>
+                </a>
+            </div>
+            
+            <div class="last-update">
+                <span>Cập nhật lần cuối</span>
+                <span id="lastUpdate">--:--</span>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Stats Overview -->
+        <div class="stats-grid">
+            <div class="stat-card blue">
+                <div class="stat-card-header">
+                    <div class="stat-card-icon">
+                        <i class="fas fa-comment-dots"></i>
+                    </div>
+                    <div class="stat-trend neutral" id="mentionsTrend">
+                        <i class="fas fa-minus"></i> 0%
+                    </div>
+                </div>
+                <div class="stat-value" id="totalMentions">-</div>
+                <div class="stat-label">Tổng Mention</div>
+            </div>
+            
+            <div class="stat-card green">
+                <div class="stat-card-header">
+                    <div class="stat-card-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="positiveCount">-</div>
+                <div class="stat-label">Mentions Tích cực</div>
+            </div>
+            
+            <div class="stat-card red">
+                <div class="stat-card-header">
+                    <div class="stat-card-icon">
+                        <i class="fas fa-frown"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="negativeCount">-</div>
+                <div class="stat-label">Mentions Tiêu cực</div>
+            </div>
+            
+            <div class="stat-card purple">
+                <div class="stat-card-header">
+                    <div class="stat-card-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="avgSentiment">-</div>
+                <div class="stat-label">Sentiment Score</div>
+            </div>
+        </div>
+        
+        <!-- Charts Row 1 -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <i class="fas fa-chart-line"></i>
+                        Xu hướng Mention theo thời gian
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="trendsChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <i class="fas fa-chart-pie"></i>
+                        Phân bố Sentiment
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="sentimentChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Charts Row 2 -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <i class="fas fa-chart-bar"></i>
+                        Mention theo Platform
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="platformChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <i class="fas fa-trophy"></i>
+                        Top Thương hiệu nổi bật
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="brandsChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Brands Section -->
+        <div class="brands-section">
+            <div class="brands-card">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <i class="fas fa-tags"></i>
+                        Thương hiệu theo dõi
+                    </div>
+                </div>
+                <div id="brandsList"></div>
+            </div>
+            
+            <div class="brands-card">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <i class="fas fa-building"></i>
+                        Platform Distribution
+                    </div>
+                </div>
+                <div id="platformList"></div>
+            </div>
+        </div>
+        
+        <!-- Competitor Analysis -->
+        <div class="competitors-card">
+            <div class="chart-header">
+                <div class="chart-title">
+                    <i class="fas fa-users"></i>
+                    Phân tích Đối thủ
+                </div>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Đối thủ</th>
+                            <th>Mentions</th>
+                            <th>Sentiment TB</th>
+                            <th>Xu hướng</th>
+                            <th>Đánh giá</th>
+                        </tr>
+                    </thead>
+                    <tbody id="competitorTable">
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Đang tải dữ liệu...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Recent Mentions -->
+        <div class="mentions-card">
+            <div class="mentions-header">
+                <div class="chart-title">
+                    <i class="fas fa-stream"></i>
+                    Mentions gần đây
+                </div>
+                <select id="mentionFilter" class="mentions-filter">
+                    <option value="">Tất cả</option>
+                    <option value="positive">Tích cực</option>
+                    <option value="negative">Tiêu cực</option>
+                    <option value="neutral">Trung lập</option>
+                </select>
+            </div>
+            <div id="mentionsList">
+                <div class="empty-state">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Đang tải dữ liệu...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        Social Listening Dashboard - AZVIDI © 2026 | Powered by AI Analytics
+    </footer>
+    
+    <script>
+        const API_BASE = '/api';
+        let charts = {};
+        let previousTrends = null;
+        
+        // Platform colors and icons
+        const platformConfig = {
+            'Facebook': { color: '#1877f2', icon: 'fab fa-facebook' },
+            'TikTok': { color: '#000000', icon: 'fab fa-tiktok' },
+            'YouTube': { color: '#ff0000', icon: 'fab fa-youtube' },
+            'Instagram': { color: '#e4405f', icon: 'fab fa-instagram' },
+            'Twitter': { color: '#1da1f2', icon: 'fab fa-twitter' },
+            'DuckDuckGo': { color: '#de5833', icon: 'fas fa-search' },
+            'Google': { color: '#4285f4', icon: 'fab fa-google' },
+            'News': { color: '#6b7280', icon: 'fas fa-newspaper' },
+            'RSS': { color: '#f26522', icon: 'fas fa-rss' },
+            'Zalo': { color: '#0068ff', icon: 'fas fa-comment' },
+            'default': { color: '#6b7280', icon: 'fas fa-globe' }
+        };
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initCharts();
+            refreshData();
+            setInterval(refreshData, 300000); // Refresh every 5 minutes
+        });
+        
+        function initCharts() {
+            // Trends Chart
+            const trendsCtx = document.getElementById('trendsChart').getContext('2d');
+            charts.trends = new Chart(trendsCtx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Mentions',
+                        data: [],
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#3b82f6'
+                    }, {
+                        label: 'Sentiment',
+                        data: [],
+                        borderColor: '#8b5cf6',
+                        backgroundColor: 'transparent',
+                        borderDash: [5, 5],
+                        tension: 0.4,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#8b5cf6',
+                        yAxisID: 'y1'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { 
+                            position: 'top',
+                            labels: { color: '#94a3b8' }
+                        }
+                    },
+                    scales: {
+                        x: { 
+                            grid: { color: 'rgba(148, 163, 184, 0.1)' },
+                            ticks: { color: '#94a3b8' }
+                        },
+                        y: { 
+                            beginAtZero: true,
+                            grid: { color: 'rgba(148, 163, 184, 0.1)' },
+                            ticks: { color: '#94a3b8' }
+                        },
+                        y1: {
+                            position: 'right',
+                            min: -1,
+                            max: 1,
+                            grid: { display: false },
+                            ticks: { color: '#8b5cf6' }
+                        }
+                    }
+                }
+            });
+            
+            // Sentiment Chart
+            const sentimentCtx = document.getElementById('sentimentChart').getContext('2d');
+            charts.sentiment = new Chart(sentimentCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Tích cực', 'Tiêu cực', 'Trung lập'],
+                    datasets: [{
+                        data: [0, 0, 0],
+                        backgroundColor: ['#22c55e', '#ef4444', '#6b7280'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { 
+                            position: 'bottom',
+                            labels: { color: '#94a3b8', padding: 20 }
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+            
+            // Platform Chart
+            const platformCtx = document.getElementById('platformChart').getContext('2d');
+            charts.platform = new Chart(platformCtx, {
+                type: 'bar',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Mentions',
+                        data: [],
+                        backgroundColor: [],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: { 
+                            beginAtZero: true,
+                            grid: { color: 'rgba(148, 163, 184, 0.1)' },
+                            ticks: { color: '#94a3b8' }
+                        },
+                        y: { 
+                            grid: { display: false },
+                            ticks: { color: '#94a3b8' }
+                        }
+                    }
+                }
+            });
+            
+            // Brands Chart
+            const brandsCtx = document.getElementById('brandsChart').getContext('2d');
+            charts.brands = new Chart(brandsCtx, {
+                type: 'bar',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Mentions',
+                        data: [],
+                        backgroundColor: [],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: { 
+                            beginAtZero: true,
+                            grid: { color: 'rgba(148, 163, 184, 0.1)' },
+                            ticks: { color: '#94a3b8' }
+                        },
+                        y: { 
+                            grid: { display: false },
+                            ticks: { color: '#94a3b8' }
+                        }
+                    }
+                }
+            });
+        }
+        
+        async function refreshData() {
+            const btn = document.getElementById('refreshBtn');
+            btn.classList.add('loading');
+            
+            const days = document.getElementById('timeRange').value;
+            const brand = document.getElementById('brandFilter').value;
+            document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString('vi-VN');
+            
+            try {
+                // Fetch all data in parallel
+                const [overview, trends, competitors, mentions] = await Promise.all([
+                    fetch(`${API_BASE}/analytics/overview?days=${days}`).then(r => r.json()),
+                    fetch(`${API_BASE}/analytics/trends?days=${days}`).then(r => r.json()),
+                    fetch(`${API_BASE}/analytics/competitors?days=${days}`).then(r => r.json()),
+                    fetch(`${API_BASE}/mentions?days=${days}&limit=20${brand ? '&brand=' + encodeURIComponent(brand) : ''}`).then(r => r.json())
+                ]);
+                
+                updateOverview(overview);
+                updateTrendsChart(trends);
+                updateCompetitorTable(competitors);
+                updateMentionsList(mentions);
+                updateBrandFilter(overview.top_brands);
+                
+            } catch (error) {
+                console.error('Error refreshing data:', error);
+                showError('Không thể tải dữ liệu. Vui lòng thử lại.');
+            } finally {
+                btn.classList.remove('loading');
+            }
+        }
+        
+        function updateOverview(data) {
+            // Stats
+            document.getElementById('totalMentions').textContent = (data.total_mentions || 0).toLocaleString('vi-VN');
+            document.getElementById('positiveCount').textContent = (data.sentiment_distribution?.positive || 0).toLocaleString('vi-VN');
+            document.getElementById('negativeCount').textContent = (data.sentiment_distribution?.negative || 0).toLocaleString('vi-VN');
+            
+            const avgSentiment = data.average_sentiment || 0;
+            const sentimentEl = document.getElementById('avgSentiment');
+            sentimentEl.textContent = avgSentiment.toFixed(2);
+            sentimentEl.style.color = avgSentiment > 0.3 ? '#4ade80' : avgSentiment < -0.3 ? '#f87171' : '#94a3b8';
+            
+            // Sentiment chart
+            charts.sentiment.data.datasets[0].data = [
+                data.sentiment_distribution?.positive || 0,
+                data.sentiment_distribution?.negative || 0,
+                data.sentiment_distribution?.neutral || 0
+            ];
+            charts.sentiment.update();
+            
+            // Platform chart
+            const platformData = data.by_platform || [];
+            charts.platform.data.labels = platformData.map(p => p.platform);
+            charts.platform.data.datasets[0].data = platformData.map(p => p.count);
+            charts.platform.data.datasets[0].backgroundColor = platformData.map(p => 
+                (platformConfig[p.platform] || platformConfig.default).color + '40'
+            );
+            charts.platform.update();
+            
+            // Brands chart
+            const brandsData = data.top_brands || [];
+            charts.brands.data.labels = brandsData.map(b => b.brand);
+            charts.brands.data.datasets[0].data = brandsData.map(b => b.mentions);
+            charts.brands.data.datasets[0].backgroundColor = brandsData.map(b => {
+                if (b.sentiment > 0.3) return 'rgba(34, 197, 94, 0.6)';
+                if (b.sentiment < -0.3) return 'rgba(239, 68, 68, 0.6)';
+                return 'rgba(148, 163, 184, 0.6)';
+            });
+            charts.brands.update();
+            
+            // Brands list
+            const brandsList = document.getElementById('brandsList');
+            if (brandsData.length === 0) {
+                brandsList.innerHTML = '<div class="empty-state"><i class="fas fa-tags"></i><p>Không có dữ liệu</p></div>';
+            } else {
+                brandsList.innerHTML = brandsData.slice(0, 8).map(b => {
+                    const sentimentClass = b.sentiment > 0.3 ? 'positive' : b.sentiment < -0.3 ? 'negative' : 'neutral';
+                    return `
+                        <div class="brand-item" onclick="filterByBrand('${b.brand}')">
+                            <div class="brand-name">
+                                <div class="brand-dot" style="background: ${b.sentiment > 0.3 ? '#22c55e' : b.sentiment < -0.3 ? '#ef4444' : '#6b7280'}"></div>
+                                <span>${b.brand}</span>
+                            </div>
+                            <div class="brand-stats">
+                                <div class="brand-mentions">${b.mentions}</div>
+                                <div class="brand-sentiment">sentiment: ${b.sentiment.toFixed(2)}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            
+            // Platform list
+            const platformList = document.getElementById('platformList');
+            if (platformData.length === 0) {
+                platformList.innerHTML = '<div class="empty-state"><i class="fas fa-globe"></i><p>Không có dữ liệu</p></div>';
+            } else {
+                const maxCount = Math.max(...platformData.map(p => p.count));
+                platformList.innerHTML = platformData.slice(0, 6).map(p => {
+                    const config = platformConfig[p.platform] || platformConfig.default;
+                    const percentage = ((p.count / maxCount) * 100).toFixed(0);
+                    return `
+                        <div class="progress-bar-container">
+                            <div class="progress-label">
+                                <span><i class="${config.icon}" style="color: ${config.color}; margin-right: 0.5rem;"></i>${p.platform}</span>
+                                <span>${p.count.toLocaleString('vi-VN')}</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill blue" style="width: ${percentage}%; background: ${config.color};"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+        
+        function updateTrendsChart(trends) {
+            if (!trends || trends.length === 0) return;
+            
+            // Calculate trend for mentions
+            const mentionsData = trends.map(t => t.mentions);
+            if (mentionsData.length >= 2 && previousTrends) {
+                const current = mentionsData[mentionsData.length - 1];
+                const previous = previousTrends[previousTrends.length - 1] || current;
+                const trendPercent = previous > 0 ? ((current - previous) / previous * 100).toFixed(0) : 0;
+                
+                const trendEl = document.getElementById('mentionsTrend');
+                if (trendPercent > 0) {
+                    trendEl.className = 'stat-trend up';
+                    trendEl.innerHTML = `<i class="fas fa-arrow-up"></i> ${Math.abs(trendPercent)}%`;
+                } else if (trendPercent < 0) {
+                    trendEl.className = 'stat-trend down';
+                    trendEl.innerHTML = `<i class="fas fa-arrow-down"></i> ${Math.abs(trendPercent)}%`;
+                } else {
+                    trendEl.className = 'stat-trend neutral';
+                    trendEl.innerHTML = `<i class="fas fa-minus"></i> 0%`;
+                }
+            }
+            previousTrends = mentionsData;
+            
+            charts.trends.data.labels = trends.map(t => {
+                const date = new Date(t.date);
+                return date.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
+            });
+            charts.trends.data.datasets[0].data = trends.map(t => t.mentions);
+            charts.trends.data.datasets[1].data = trends.map(t => t.sentiment);
+            charts.trends.update();
+        }
+        
+        function updateCompetitorTable(competitors) {
+            const table = document.getElementById('competitorTable');
+            
+            if (!competitors || competitors.length === 0) {
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            <i class="fas fa-users-slash"></i>
+                            <p>Không có dữ liệu đối thủ</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            table.innerHTML = competitors.map(c => {
+                const sentimentClass = c.avg_sentiment > 0.3 ? 'positive' : c.avg_sentiment < -0.3 ? 'negative' : 'neutral';
+                const assessment = c.avg_sentiment > 0.3 ? 'Tích cực' : c.avg_sentiment < -0.3 ? 'Tiêu cực' : 'Trung lập';
+                const trend = c.trend && c.trend > 0 
+                    ? '<span class="status-badge positive"><i class="fas fa-arrow-up"></i> Tăng</span>'
+                    : c.trend && c.trend < 0 
+                        ? '<span class="status-badge negative"><i class="fas fa-arrow-down"></i> Giảm</span>'
+                        : '<span class="status-badge neutral"><i class="fas fa-minus"></i> Ổn định</span>';
+                
+                return `
+                    <tr>
+                        <td><strong>${c.competitor}</strong></td>
+                        <td>${c.mentions.toLocaleString('vi-VN')}</td>
+                        <td>${c.avg_sentiment.toFixed(2)}</td>
+                        <td>${trend}</td>
+                        <td><span class="status-badge ${sentimentClass}">${assessment}</span></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        function updateMentionsList(mentions) {
+            const list = document.getElementById('mentionsList');
+            
+            if (!mentions || mentions.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>Chưa có mentions để hiển thị</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            list.innerHTML = mentions.slice(0, 10).map(m => {
+                const sentimentClass = m.sentiment > 0.3 ? 'positive' : m.sentiment < -0.3 ? 'negative' : 'neutral';
+                const sentimentText = m.sentiment > 0.3 ? 'Tích cực' : m.sentiment < -0.3 ? 'Tiêu cực' : 'Trung lập';
+                const platformConf = platformConfig[m.platform] || platformConfig.default;
+                const date = new Date(m.collected_at || m.posted_at);
+                
+                return `
+                    <div class="mention-item">
+                        <div class="mention-header">
+                            <div class="mention-meta">
+                                <span class="mention-author">${m.author || 'Ẩn danh'}</span>
+                                <span class="mention-platform">
+                                    <i class="${platformConf.icon}"></i>
+                                    ${m.platform}
+                                </span>
+                                ${m.brand ? `<span class="mention-brand">${m.brand}</span>` : ''}
+                                <span class="mention-sentiment ${sentimentClass}">${sentimentText}</span>
+                            </div>
+                        </div>
+                        <div class="mention-content">${m.content.substring(0, 200)}${m.content.length > 200 ? '...' : ''}</div>
+                        <div class="mention-footer">
+                            <span>${date.toLocaleDateString('vi-VN')} ${date.toLocaleTimeString('vi-VN', {hour: '2-digit', minute: '2-digit'})}</span>
+                            ${m.url ? `<a href="${m.url}" target="_blank" class="mention-link"><i class="fas fa-external-link-alt"></i> Xem chi tiết</a>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function updateBrandFilter(brands) {
+            const select = document.getElementById('brandFilter');
+            const currentValue = select.value;
+            
+            // Keep "Tất cả" option and add new brands
+            const defaultOption = select.options[0];
+            select.innerHTML = '';
+            select.appendChild(defaultOption);
+            
+            if (brands && brands.length > 0) {
+                brands.forEach(b => {
+                    const option = document.createElement('option');
+                    option.value = b.brand;
+                    option.textContent = b.brand;
+                    select.appendChild(option);
+                });
+            }
+            
+            // Restore previous selection if still valid
+            if (currentValue && Array.from(select.options).some(o => o.value === currentValue)) {
+                select.value = currentValue;
+            }
+        }
+        
+        function filterByBrand(brand) {
+            document.getElementById('brandFilter').value = brand;
+            refreshData();
+        }
+        
+        function showError(message) {
+            // Could add a toast notification here
+            console.error(message);
+        }
+        
+        // Event listeners
+        document.getElementById('timeRange').addEventListener('change', refreshData);
+        document.getElementById('brandFilter').addEventListener('change', refreshData);
+        document.getElementById('mentionFilter').addEventListener('change', async function() {
+            const days = document.getElementById('timeRange').value;
+            const filter = this.value;
+            const brand = document.getElementById('brandFilter').value;
+            
+            try {
+                let url = `${API_BASE}/mentions?days=${days}&limit=20`;
+                if (filter) url += `&sentiment=${filter}`;
+                if (brand) url += `&brand=${encodeURIComponent(brand)}`;
+                
+                const mentions = await fetch(url).then(r => r.json());
+                updateMentionsList(mentions);
+            } catch (error) {
+                console.error('Error filtering mentions:', error);
+            }
+        });
+    </script>
+</body>
+</html>

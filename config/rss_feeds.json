@@ -1,0 +1,421 @@
+{
+  "feeds": [
+    {
+      "id": "vnexpress_news",
+      "name": "VnExpress - Tin mới nhất",
+      "url": "https://vnexpress.net/rss/tin-moi-nhat.rss",
+      "category": "news",
+      "active": true,
+      "status": "working"
+    },
+    {
+      "id": "vnexpress_real_estate",
+      "name": "VnExpress - Bất động sản",
+      "url": "https://vnexpress.net/rss/bat-dong-san.rss",
+      "category": "real_estate",
+      "active": true,
+      "status": "working"
+    },
+    {
+      "id": "tuoitre_news",
+      "name": "Tuổi Trẻ - Tin mới nhất",
+      "url": "https://tuoitre.vn/rss/tin-moi-nhat.rss",
+      "category": "news",
+      "active": true,
+      "status": "working"
+    },
+    {
+      "id": "tuoitre_business",
+      "name": "Tuổi Trẻ - Kinh doanh",
+      "url": "https://tuoitre.vn/rss/kinh-doanh.rss",
+      "category": "business",
+      "active": true,
+      "status": "working"
+    },
+    {
+      "id": "dantri_news",
+      "name": "Dân Trí - Trang chủ",
+      "url": "https://dantri.com.vn/rss/home.rss",
+      "category": "news",
+      "active": true,
+      "status": "working"
+    },
+    {
+      "id": "dantri_real_estate",
+      "name": "Dân Trí - Bất động sản",
+      "url": "https://dantri.com.vn/rss/bat-dong-san.rss",
+      "category": "real_estate",
+      "active": true,
+      "status": "working"
+    },
+    {
+      "id": "dantri_business",
+      "name": "Dân Trí - Kinh doanh",
+      "url": "https://dantri.com.vn/rss/kinh-doanh.rss",
+      "category": "business",
+      "active": true,
+      "status": "working"
+    },
+    {
+      "id": "vietnamnet_real_estate",
+      "name": "VietNamNet - Bất động sản",
+      "url": "https://vietnamnet.vn/rss/bat-dong-san.rss",
+      "category": "real_estate",
+      "active": true,
+      "status": "working"
+    },
+    {
+      "id": "vietnamnet_news",
+      "name": "VietNamNet - Tin tức",
+      "url": "https://vietnamnet.vn/rss/tin-moi-nong.rss",
+      "category": "news",
+      "active": true,
+      "status": "working"
+    },
+    {
+      "id": "baodautu_business",
+      "name": "Báo Đầu Tư - Trang chủ",
+      "url": "https://baodautu.vn/rss/trang-chu.rss",
+      "category": "business",
+      "active": true,
+      "status": "working"
+    },
+    {
+      "id": "zing_news",
+      "name": "Zing News - Tài chính kinh doanh",
+      "url": "https://zingnews.vn/kinh-doanh-tai-chinh.rss",
+      "category": "business",
+      "active": false,
+      "status": "blocked",
+      "notes": "RSS not available, redirects to main page"
+    },
+    {
+      "id": "cafef_news",
+      "name": "CafeF - Tin tức",
+      "url": "https://cafef.vn/rss/tin-tu-chung.rss",
+      "category": "business",
+      "active": false,
+      "status": "blocked",
+      "notes": "Blocked by DDOS protection"
+    },
+    {
+      "id": "batdongsan_com_vn",
+      "name": "Batdongsan.com.vn - Tin tức",
+      "url": "https://batdongsan.com.vn/tin-tuc.rss",
+      "category": "real_estate",
+      "active": false,
+      "status": "not_found",
+      "notes": "404 - RSS feed not available"
+    },
+    {
+      "id": "alonhadat",
+      "name": "Alonhadat - Tin tức",
+      "url": "https://alonhadat.com.vn/rss.rss",
+      "category": "real_estate",
+      "active": false,
+      "status": "not_found",
+      "notes": "RSS feed not available"
+    },
+    {
+      "id": "nhadat247",
+      "name": "Nhadat247 - Tin tức",
+      "url": "https://nhadat247.com/rss/tin-tuc",
+      "category": "real_estate",
+      "active": false,
+      "status": "untested",
+      "notes": "Not tested yet"
+    },
+    {
+      "id": "dothi_net",
+      "name": "Dothi.net - Tin tức",
+      "url": "https://dothi.net/rss",
+      "category": "real_estate",
+      "active": false,
+      "status": "blocked",
+      "notes": "Blocked by Cloudflare"
+    },
+    {
+      "id": "propzy",
+      "name": "Propzy - Tin tức",
+      "url": "https://propzy.vn/rss",
+      "category": "real_estate",
+      "active": false,
+      "status": "untested",
+      "notes": "Not tested yet"
+    },
+    {
+      "id": "rever",
+      "name": "Rever - Tin tức",
+      "url": "https://rever.vn/rss",
+      "category": "real_estate",
+      "active": false,
+      "status": "untested",
+      "notes": "Not tested yet"
+    }
+  ],
+  "brand_keywords": [
+    "AZVIDI",
+    "azvidi",
+    "A Z Vi Di",
+    "AZViDi",
+    "Phú Long",
+    "phú long",
+    "Phu Long",
+    "PHÚ LONG",
+    "PHU LONG",
+    "Vạn Xuân",
+    "vạn xuân",
+    "Van Xuan",
+    "VẠN XUÂN",
+    "VAN XUAN",
+    "Nam Group",
+    "nam group",
+    "NAM GROUP",
+    "NamGroup",
+    "Wyndham",
+    "wyndham",
+    "WYNDHAM",
+    "Đất Xanh",
+    "đất xanh",
+    "Dat Xanh",
+    "ĐẤT XANH",
+    "DAT XANH",
+    "COKA CRM",
+    "coka crm",
+    "COKA",
+    "coka",
+    "Coka CRM"
+  ],
+  "brand_variations": {
+    "AZVIDI": [
+      "AZVIDI",
+      "azvidi",
+      "A Z Vi Di",
+      "AZViDi",
+      "AZVIDI Vietnam",
+      "AZVIDI Vietnam Ltd",
+      "AZVIDI Technology",
+      "AZVIDI JSC",
+      "AZVIDI Technology Team"
+    ],
+    "Phú Long": [
+      "Phú Long",
+      "phú long",
+      "Phu Long",
+      "PHÚ LONG",
+      "PHU LONG",
+      "Phú Long Group",
+      "Phu Long Group",
+      "Phú Long Developer",
+      "Phu Long Developer",
+      "Công ty Phú Long",
+      "Phu Long Real Estate",
+      "Phú Long Grand",
+      "Phu Long Grand",
+      "Phú Long Diamond",
+      "Phu Long Diamond",
+      "Phú Long City",
+      "Phu Long City",
+      "Địa ốc Phú Long",
+      "Dia oc Phu Long",
+      "Essensia Broadway"
+    ],
+    "Vạn Xuân": [
+      "Vạn Xuân",
+      "vạn xuân",
+      "Van Xuan",
+      "VẠN XUÂN",
+      "VAN XUAN",
+      "Vạn Xuân Group",
+      "Van Xuan Group",
+      "Vạn Xuân Developer",
+      "Van Xuan Developer",
+      "Công ty Vạn Xuân",
+      "Van Xuan Real Estate",
+      "Vạn Xuân Garden",
+      "Van Xuan Garden",
+      "Vạn Xuân Riverside",
+      "Van Xuan Riverside",
+      "Vạn Xuân City",
+      "Van Xuan City",
+      "Vạn Xuân Palace",
+      "Van Xuan Palace"
+    ],
+    "Nam Group": [
+      "Nam Group",
+      "nam group",
+      "NAM GROUP",
+      "NamGroup",
+      "Nam Group Corp",
+      "Công ty Nam Group",
+      "Nam Long",
+      "Nam Long Plaza"
+    ],
+    "Wyndham": [
+      "Wyndham",
+      "wyndham",
+      "WYNDHAM",
+      "Wyndham Hotels",
+      "Wyndham Hotels & Resorts",
+      "Wyndham Resort",
+      "Wyndham Vietnam"
+    ],
+    "Đất Xanh": [
+      "Đất Xanh",
+      "đất xanh",
+      "Dat Xanh",
+      "ĐẤT XANH",
+      "DAT XANH",
+      "Dat Xanh Group",
+      "Đất Xanh Group",
+      "Công ty Đất Xanh",
+      "Đất Xanh City",
+      "Dat Xanh City"
+    ],
+    "COKA CRM": [
+      "COKA CRM",
+      "coka crm",
+      "COKA",
+      "coka",
+      "Coka CRM",
+      "COKA AI CRM",
+      "COKA Real Estate CRM"
+    ],
+    "CEN": [
+      "CEN",
+      "cen",
+      "CEN Group",
+      "CEN Group Corp"
+    ],
+    "Vinhomes": [
+      "Vinhomes",
+      "vinhomes",
+      "VINHOMES",
+      "Vinhomes Group",
+      "Vinhomes Central Park",
+      "Vinhomes Golden River",
+      "Vinhomes Riverside",
+      "Vinhomes Ocean Park",
+      "Vinhomes Smart City",
+      "Vinhomes Grand Park",
+      "Vinhomes Green Paradise",
+      "Vinhomes Green City"
+    ],
+    "Novaland": [
+      "Novaland",
+      "novaland",
+      "NOVALAND",
+      "Nova Group",
+      "Novaland Gardens",
+      "Novaland Central"
+    ],
+    "Hung Thinh": [
+      "Hùng Thịnh",
+      "Hung Thinh",
+      "HUNG THINH",
+      "hùng thịnh",
+      "Hung Thinh Group",
+      "Hung Thinh Land",
+      "Hung Thinh Plaza"
+    ],
+    "EcoPark": [
+      "EcoPark",
+      "Ecopark",
+      "ECOPARK",
+      "Eco Park",
+      "EcoPark City",
+      "EcoPark Premium"
+    ],
+    "The Infinity": [
+      "The Infinity",
+      "the infinity",
+      "THE INFINITY"
+    ],
+    "Imperial": [
+      "Imperial Place",
+      "Imperial Oasis",
+      "Imperial"
+    ]
+  },
+  "project_keywords": [
+    "Phú Long Grand",
+    "Phu Long Grand",
+    "Phú Long Diamond",
+    "Phu Long Diamond",
+    "Phú Long City",
+    "Phu Long City",
+    "Vạn Xuân Garden",
+    "Van Xuan Garden",
+    "Vạn Xuân Riverside",
+    "Van Xuan Riverside",
+    "Vạn Xuân City",
+    "Van Xuan City",
+    "The Infinity",
+    "Imperial Place",
+    "Imperial Oasis",
+    "Nam Long",
+    "Nam Long Plaza",
+    "Đất Xanh City",
+    "Dat Xanh City",
+    "Wyndham Resort",
+    "Wyndham Vinhomes",
+    "Vinhomes Central Park",
+    "Vinhomes Golden River",
+    "Vinhomes Riverside",
+    "Vinhomes Ocean Park",
+    "Vinhomes Smart City",
+    "Vinhomes Grand Park",
+    "Novaland Gardens",
+    "Novaland Central",
+    "EcoPark City",
+    "EcoPark Premium",
+    "Hung Thinh Land",
+    "Hung Thinh Plaza",
+    "Essensia Broadway"
+  ],
+  "competitor_project_keywords": [
+    "Vinhomes Central Park",
+    "Vinhomes Golden River",
+    "Vinhomes Riverside",
+    "Vinhomes Ocean Park",
+    "Vinhomes Smart City",
+    "Vinhomes Grand Park",
+    "Vinhomes Green Paradise",
+    "Novaland Gardens",
+    "Novaland Central",
+    "EcoPark City",
+    "EcoPark Premium",
+    "Hung Thinh Land",
+    "Hung Thinh Plaza",
+    "CEN Land",
+    "CEN Building",
+    "Vinpearl",
+    "VinWonders",
+    "Melodia Residences",
+    "Akari City",
+    "Sala City",
+    "Canopy City"
+  ],
+  "collection": {
+    "hours_back": 24,
+    "max_articles_per_feed": 100,
+    "deduplicate_by_url": true,
+    "schedule_hours": 6
+  },
+  "_notes": {
+    "working_feeds": [
+      "VnExpress (news, real_estate)",
+      "Tuổi Trẻ (news, business)",
+      "Dân Trí (news, real_estate, business)",
+      "VietnamNet (news, real_estate)",
+      "Báo Đầu Tư (business)"
+    ],
+    "failed_feeds": [
+      "batdongsan.com.vn - RSS feed no longer available (404)",
+      "alonhadat.com.vn - RSS feed not available",
+      "dothi.net - Blocked by Cloudflare protection",
+      "cafef.vn - Blocked by DDOS protection (requires captcha)",
+      "zingnews.vn - Redirects to main page, RSS not available"
+    ]
+  }
+}

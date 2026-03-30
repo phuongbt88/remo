@@ -1,0 +1,47 @@
+{
+  "api_key": "PLACEHOLDER_API_KEY",
+  "enabled": true,
+  "quota_limit": 10000,
+  "rate_limit_delay": 1,
+  "collection": {
+    "max_results_per_search": 50,
+    "max_comments_per_video": 100,
+    "videos_per_channel": 25
+  },
+  "search_queries": [
+    "AZVIDI",
+    "Phú Long",
+    "Vạn Xuân",
+    "Nam Group",
+    "Wyndham Vietnam",
+    "Đất Xanh",
+    "CEN Group",
+    "Vinhomes",
+    "Novaland",
+    "Hung Thinh"
+  ],
+  "channel_ids": [],
+  "brand_keywords": [
+    "AZVIDI",
+    "COKA CRM",
+    "Phú Long",
+    "Phu Long",
+    "Vạn Xuân",
+    "Van Xuan",
+    "Nam Group",
+    "Wyndham",
+    "Đất Xanh",
+    "Dat Xanh"
+  ],
+  "competitor_keywords": [
+    "CEN",
+    "CEN Group",
+    "Vinhomes",
+    "Novaland",
+    "Hung Thinh",
+    "Hưng Thịnh",
+    "EcoPark",
+    "Eco Park"
+  ],
+  "_comment": "To get a YouTube API Key: 1) Go to https://console.cloud.google.com 2) Create a project 3) Enable YouTube Data API v3 4) Create credentials (API Key) 5) Add key to api_key field above"
+}

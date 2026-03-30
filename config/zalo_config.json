@@ -1,0 +1,116 @@
+{
+  "oa_id": "REQUIRED_ZALO_OA_ID",
+  "oa_access_token": "REQUIRED_ZALO_OA_ACCESS_TOKEN",
+  "refresh_token": "",
+  "group_ids": [],
+  "brand_keywords": [
+    "AZVIDI",
+    "COKA",
+    "Phú Long",
+    "Vạn Xuân",
+    "Nam Group",
+    "Đất Xanh",
+    "Happy One Central",
+    "Celesta Rise",
+    "Gem Sky World",
+    "Thanh Long Bay"
+  ],
+  "collection": {
+    "message_limit": 100,
+    "include_articles": true,
+    "include_messages": true,
+    "schedule_hours": 6
+  },
+  "auto_response": {
+    "enabled": true,
+    "welcome_message": "Xin chào! Em là trợ lý ảo AZVIDI 🏠 Em có thể giúp gì cho anh/chị?",
+    "keyword_responses": [
+      {
+        "name": "Legal/Papers",
+        "keywords": [
+          "sổ hồng",
+          "pháp lý",
+          "sổ đỏ",
+          "title deed",
+          "pap",
+          "sang tên",
+          "chuyển nhượng",
+          "hợp đồng mua bán"
+        ],
+        "template": "Về tình trạng pháp lý dự án [Tên Dự Án]:\n✅ Đã cấp sổ: [X] căn\n⏳ Đang xử lý: [Y] hồ sơ\n📅 Dự kiến hoàn thành: [Date]\n\nAnh/chị muốn tra cứu file cụ thể? Để lại SĐT hoặc số căn hộ, em kiểm tra ngay!",
+        "response_type": "text"
+      },
+      {
+        "name": "Pricing",
+        "keywords": [
+          "giá",
+          "bảng giá",
+          "chính sách",
+          "khuyến mãi",
+          "discount",
+          "giảm giá",
+          "ưu đãi"
+        ],
+        "template": "💰 Bảng giá dự án [Tên Dự Án] cập nhật mới nhất:\n\n📍 Vị trí căn: [Mô tả nhanh]\n💵 Giá niêm yết: [Giá]\n🎁 Ưu đãi hiện tại: [Khuyến mãi]\n\nMuốn nhận bảng giá chi tiết PDF? Comment email hoặc inbox em gửi ngay!",
+        "response_type": "text"
+      },
+      {
+        "name": "Project Progress",
+        "keywords": [
+          "tiến độ",
+          "xây dựng",
+          "bàn giao",
+          "handover",
+          "complete",
+          "khi nào bàn giao",
+          "hoàn thành"
+        ],
+        "template": "🏗️ Tiến độ dự án [Tên Dự Án] tháng này:\n\n✅ Đã hoàn thành: [List công việc]\n🔨 Đang thi công: [List công việc]\n📅 Dự kiến bàn giao: [Date]\n\nMuốn xem ảnh thực tế tiến độ? Em gửi link album nhé!",
+        "response_type": "text"
+      },
+      {
+        "name": "Contact/Sales",
+        "keywords": [
+          "liên hệ",
+          "hotline",
+          "tư vấn",
+          "mua",
+          "đặt cọc",
+          "sale",
+          "nhân viên"
+        ],
+        "template": "📞 Hotline AZVIDI: [Số điện thoại]\n\nĐể được tư vấn chi tiết về dự án [Tên Dự Án], anh/chị có thể:\n1. Gọi hotline trực tiếp\n2. Để lại SĐT, nhân viên sẽ gọi lại trong 5 phút\n3. Inbox để chat với tư vấn viên\n\nEm hỗ trợ gì thêm không ạ?",
+        "response_type": "text"
+      }
+    ],
+    "fallback_response": "Cảm ơn anh/chị đã liên hệ! Em đã ghi nhận tin nhắn và sẽ chuyển đến bộ phận phù hợp. Nếu cần hỗ trợ gấp, hãy gọi hotline [Số điện thoại] nhé!"
+  },
+  "project_mappings": {
+    "happy_one_central": {
+      "name": "Happy One Central",
+      "developer": "Vạn Xuân Group",
+      "hotline": "0929 009 555"
+    },
+    "celesta_rise": {
+      "name": "Celesta Rise",
+      "developer": "Phú Long",
+      "hotline": "1900 1899"
+    },
+    "gem_sky_world": {
+      "name": "Gem Sky World",
+      "developer": "Đất Xanh",
+      "hotline": "1900 0688"
+    },
+    "thanh_long_bay": {
+      "name": "Thanh Long Bay",
+      "developer": "Đất Xanh",
+      "hotline": "1900 8060"
+    }
+  },
+  "notes": [
+    "Replace 'REQUIRED_ZALO_OA_ID' and 'REQUIRED_ZALO_OA_ACCESS_TOKEN' with actual credentials",
+    "Replace [REQUIRED] in project_mappings.hotline with actual phone numbers",
+    "Each project may have its own Zalo OA - configure separately if needed",
+    "Enable 'auto_response.enabled' only after testing"
+  ]
+}

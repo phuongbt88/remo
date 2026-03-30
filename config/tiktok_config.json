@@ -1,0 +1,21 @@
+{
+  "api_key": "PLACEHOLDER_API_KEY",
+  "api_secret": "PLACEHOLDER_API_SECRET",
+  "client_key": "PLACEHOLDER_CLIENT_KEY",
+  "client_secret": "PLACEHOLDER_CLIENT_SECRET",
+  "access_token": null,
+  "refresh_token": null,
+  "advertiser_id": null,
+  "enabled": true,
+  "rate_limit_delay": 1,
+  
+  "hashtags": ["AZVIDI", "PhuLong", "BatDongSan", "NhaDep", "DiaOc"],
+  "usernames": [],
+  "brand_keywords": ["AZVIDI", "COKA", "Phú Long", "Vạn Xuân", "Nam Group"],
+  
+  "collection": {
+    "videos_per_hashtag": 50,
+    "comments_per_video": 100,
+    "schedule_hours": 6
+  }
+}

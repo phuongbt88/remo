@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Setup Guide - Social Listening Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            color: #e2e8f0;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+        .card {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+        .card h2 {
+            color: #3b82f6;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .card h2 .icon {
+            font-size: 1.5rem;
+        }
+        .step {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #3b82f6;
+        }
+        .step-number {
+            display: inline-block;
+            width: 2rem;
+            height: 2rem;
+            background: #3b82f6;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 2rem;
+            margin-right: 1rem;
+            font-weight: 600;
+        }
+        .step-title {
+            display: inline;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #e2e8f0;
+        }
+        .step-content {
+            margin-top: 1rem;
+            padding-left: 3rem;
+            color: #94a3b8;
+            line-height: 1.8;
+        }
+        .step-content ul {
+            margin-top: 0.5rem;
+            padding-left: 1.5rem;
+        }
+        .step-content li {
+            margin-bottom: 0.5rem;
+        }
+        .step-content code {
+            background: rgba(59, 130, 246, 0.2);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            color: #60a5fa;
+        }
+        .config-box {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        .config-box pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .tag-facebook { background: #1877f2; }
+        .tag-tiktok { background: #ff0050; }
+        .tag-youtube { background: #ff0000; }
+        .tag-optional { background: #6b7280; }
+        .alert {
+            background: rgba(234, 179, 8, 0.1);
+            border: 1px solid rgba(234, 179, 8, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            color: #fbbf24;
+        }
+        .alert::before {
+            content: "⚠️ ";
+        }
+        .success {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #4ade80;
+        }
+        .success::before {
+            content: "✅ ";
+        }
+        .nav {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .nav button {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        .nav button:hover, .nav button.active {
+            background: #3b82f6;
+            color: white;
+        }
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 API Setup Guide</h1>
+            <p>Social Listening - Thiết lập kết nối API với các nền tảng</p>
+        </div>
+        
+        <div class="nav">
+            <button class="active" onclick="showSection('facebook')">📘 Facebook</button>
+            <button onclick="showSection('tiktok')">🎵 TikTok</button>
+            <button onclick="showSection('youtube')">📺 YouTube</button>
+            <button onclick="showSection('config')">⚙️ Cấu hình</button>
+        </div>
+        
+        <!-- Facebook Section -->
+        <div id="facebook" class="section active">
+            <div class="card">
+                <h2><span class="icon">📘</span> Facebook Graph API Setup</h2>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Tạo Facebook Developer Account</span>
+                    <div class="step-content">
+                        <ul>
+                            <li>Truy cập <a href="https://developers.facebook.com" target="_blank" style="color: #60a5fa;">developers.facebook.com</a></li>
+                            <li>Đăng nhập bằng tài khoản Facebook</li>
+                            <li>Vào <strong>My Apps</strong> → <strong>Create App</strong></li>
+                            <li>Chọn loại <strong>Business</strong></li>
+                            <li>Điền thông tin ứng dụng</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Cài đặt App ID và App Secret</span>
+                    <div class="step-content">
+                        <ul>
+                            <li>Vào <strong>Settings</strong> → <strong>Basic</strong></li>
+                            <li>Sao chép <code>App ID</code> và <code>App Secret</code></li>
+                            <li>Lưu ý: App Secret chỉ hiện 1 lần!</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Cấu hình Permissions</span>
+                    <div class="step-content">
+                        <p>Cần các permissions sau:</p>
+                        <ul>
+                            <li><code>pages_search</code> - Tìm kiếm pages</li>
+                            <li><code>pages_read_engagement</code> - Đọc tương tác</li>
+                            <li><code>pages_read_user_content</code> - Đọc nội dung user</li>
+                            <li><code>instagram_basic</code> - InstagramBasic Profile API</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span class="step-title">Tạo Access Token</span>
+                    <div class="step-content">
+                        <ul>
+                            <li>Vào <strong>Tools</strong> → <strong>Graph API Explorer</strong></li>
+                            <li>Chọn App và Permissions cần thiết</li>
+                            <li>Generate <strong>User Access Token</strong></li>
+                            <li>Token có hạn sử dụng 60 ngày</li>
+                        </ul>
+                        <div class="alert">Access Token ngắn hạn (60 ngày) cần được thay thế định kỳ!</div>
+                    </div>
+                </div>
+                
+                <div class="config-box">
+                    <pre>{
+  "app_id": "1234567890123456",
+  "app_secret": "your-app-secret-here",
+  "access_token": "your-access-token-here",
+  "api_version": "v18.0"
+}</pre>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TikTok Section -->
+        <div id="tiktok" class="section">
+            <div class="card">
+                <h2><span class="icon">🎵</span> TikTok API Setup</h2>
+                
+                <div class="alert">
+                    TikTok Research API yêu cầu đăng ký và được phê duyệt. Có thể dùng Web Scraping thay thế.
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Đăng ký TikTok Developer</span>
+                    <div class="step-content">
+                        <ul>
+                            <li>Truy cập <a href="https://developers.tiktok.com" target="_blank" style="color: #ff0050;">developers.tiktok.com</a></li>
+                            <li>Đăng ký tài khoản Developer</li>
+                            <li>Tạo Project mới</li>
+                            <li>Chọn API cần thiết:</li>
+                            <ul>
+                                <li>Research API (cần phê duyệt)</li>
+                                <li>Login Kit</li>
+                                <li>Share Kit</li>
+                            </ul>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Lấy API Key</span>
+                    <div class="step-content">
+                        <ul>
+                            <li>Vào <strong>Project Settings</strong></li>
+                            <li>Sao chép <code>Client Key</code> và <code>Client Secret</code></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Alternative: Web Scraping</span>
+                    <div class="step-content">
+                        <p>Nếu không có API Key, có thể dùng:</p>
+                        <ul>
+                            <li>Puppeteer/Playwright cho Node.js</li>
+                            <li>Selenium cho Python</li>
+                            <li>Third-party APIs (Apify, RapidAPI)</li>
+                        </ul>
+                        <div class="alert">Web scraping có vi phạm ToS. Tham khảo luật local trước khi sử dụng.</div>
+                    </div>
+                </div>
+                
+                <div class="config-box">
+                    <pre>{
+  "api_key": "your-tiktok-api-key",
+  "api_secret": "your-tiktok-api-secret",
+  "rate_limit": {
+    "requests_per_hour": 100
+  }
+}</pre>
+                </div>
+            </div>
+        </div>
+        
+        <!-- YouTube Section -->
+        <div id="youtube" class="section">
+            <div class="card">
+                <h2><span class="icon">📺</span> YouTube Data API Setup</h2>
+                
+                <div class="success">
+                    YouTube Data API v3 là API dễ thiết lập nhất và có free tier 10,000 requests/ngày.
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Tạo Google Cloud Project</span>
+                    <div class="step-content">
+                        <ul>
+                            <li>Truy cập <a href="https://console.cloud.google.com" target="_blank" style="color: #ff0000;">console.cloud.google.com</a></li>
+                            <li>Tạo Project mới hoặc dùng Project hiện có</li>
+                            <li>Ghi nhớ <strong>Project ID</strong></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Enable YouTube Data API v3</span>
+                    <div class="step-content">
+                        <ul>
+                            <li>Vào <strong>APIs & Services</strong> → <strong>Library</strong></li>
+                            <li>Tìm <strong>YouTube Data API v3</strong></li>
+                            <li>Click <strong>Enable</strong></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Tạo API Key</span>
+                    <div class="step-content">
+                        <ul>
+                            <li>Vào <strong>APIs & Services</strong> → <strong>Credentials</strong></li>
+                            <li>Click <strong>Create Credentials</strong> → <strong>API Key</strong></li>
+                            <li>Sao chép API Key</li>
+                            <li>Khuyến nghị: Restrict key to YouTube Data API only</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span class="step-title">Quota Limits</span>
+                    <div class="step-content">
+                        <p>Free Tier Limits:</p>
+                        <ul>
+                            <li><strong>10,000 units/day</strong> - Free quota</li>
+                            <li><strong>100 units/search</strong> - Mỗi search query</li>
+                            <li><strong>1 unit/video</strong> - Mỗi video details</li>
+                        </ul>
+                        <div class="alert">YouTube API có quota limit. Cần quản lý usage để không vượt giới hạn!</div>
+                    </div>
+                </div>
+                
+                <div class="config-box">
+                    <pre>{
+  "api_key": "AIzaSyXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+  "rate_limit": {
+    "requests_per_day": 10000,
+    "retry_attempts": 3
+  }
+}</pre>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Config Section -->
+        <div id="config" class="section">
+            <div class="card">
+                <h2><span class="icon">⚙️</span> Cấu hình trên Server</h2>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Vị trí file cấu hình</span>
+                    <div class="step-content">
+                        <div class="config-box">
+                            <pre>/root/.openclaw/workspace/social-listening/config/
+├── facebook_config.json
+├── tiktok_config.json
+└── youtube_config.json</pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Cập nhật file cấu hình</span>
+                    <div class="step-content">
+                        <p>Edit từng file và điền thông tin của bạn:</p>
+                        <pre># Facebook
+cd /root/.openclaw/workspace/social-listening/config
+nano facebook_config.json
+
+# TikTok
+nano tiktok_config.json
+
+# YouTube
+nano youtube_config.json</pre>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Restart Backend</span>
+                    <div class="step-content">
+                        <pre># Restart Social Listening Backend
+pkill -f "python.*app.py"
+cd /root/.openclaw/workspace/social-listening/backend
+python3 app.py &</pre>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span class="step-title">Test API Connection</span>
+                    <div class="step-content">
+                        <pre># Test Facebook API
+cd /root/.openclaw/workspace/social-listening/backend/collectors
+python3 facebook_collector.py
+
+# Test YouTube API
+python3 youtube_collector.py</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            // Remove active class from all buttons
+            document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

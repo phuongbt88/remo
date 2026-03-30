@@ -1,0 +1,53 @@
+{
+  "app_id": "YOUR_APP_ID",
+  "app_secret": "YOUR_APP_SECRET",
+  "access_token": "YOUR_ACCESS_TOKEN",
+  
+  "page_ids": [],
+  "pages_to_monitor": [],
+  "brand_keywords": ["AZVIDI", "Phú Long", "Vạn Xuân", "Nam Group", "Wyndham", "Đất Xanh"],
+  
+  "api_version": "v19.0",
+  
+  "rate_limit": {
+    "requests_per_hour": 200,
+    "retry_attempts": 3,
+    "retry_delay_seconds": 60,
+    "min_interval_ms": 100,
+    "backoff_multiplier": 2
+  },
+  
+  "collection": {
+    "days_back": 7,
+    "max_posts_per_page": 50,
+    "max_comments_per_post": 100,
+    "max_replies_per_comment": 50,
+    "schedule_hours": 6,
+    "include_reactions": true,
+    "include_attachments": true
+  },
+  
+  "filters": {
+    "min_engagement": 0,
+    "languages": ["vi", "en"],
+    "exclude_pages": [],
+    "exclude_keywords": []
+  },
+  
+  "webhooks": {
+    "enabled": false,
+    "verify_token": "",
+    "callback_url": ""
+  },
+  
+  "_instructions": {
+    "how_to_get_credentials": {
+      "step_1": "Go to https://developers.facebook.com/apps/",
+      "step_2": "Create a new app or select existing one",
+      "step_3": "In App Settings, find App ID and App Secret",
+      "step_4": "For Page Access Token: Go to Graph API Explorer, select your app, generate Page token with pages_read_engagement permission",
+      "step_5": "For long-lived tokens, exchange short-lived token using OAuth flow",
+      "permissions_needed": ["pages_read_engagement", "pages_read_user_content", "public_profile"]
+    }
+  }
+}
